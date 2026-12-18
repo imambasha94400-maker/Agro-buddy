@@ -1,0 +1,6 @@
+{
+  "name": "Agro Buddy",
+  "description": "Smart Agriculture Assistant for farmers and agricultural learners with AI Crop Doctor, crop encyclopedia, soil analyzer, weather spraying advisory, and mandi market profit estimator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

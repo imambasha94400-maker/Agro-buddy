@@ -1,0 +1,245 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // --- Validation Blueprints ---
+
+    function isValidCropPlan(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             data.cropId is string && data.cropId.size() >= 1 && data.cropId.size() <= 60 &&
+             data.cropName is string && data.cropName.size() >= 1 && data.cropName.size() <= 80 &&
+             data.plotName is string && data.plotName.size() >= 1 && data.plotName.size() <= 80 &&
+             data.acres is number && data.acres > 0 && data.acres <= 5000 &&
+             data.sowingDateEpochMs is int && data.sowingDateEpochMs > 0 &&
+             data.completedStages is list && data.completedStages.size() <= 20 &&
+             (data.completedStages.size() == 0 || data.completedStages[0] is string) &&
+             (!('notes' in data) || data.notes == null || (data.notes is string && data.notes.size() <= 400)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidKhataEntry(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             data.entryType in ['EXPENSE', 'INCOME'] &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 60 &&
+             data.cropName is string && data.cropName.size() >= 1 && data.cropName.size() <= 80 &&
+             data.amountInr is number && data.amountInr > 0 && data.amountInr <= 100000000 &&
+             data.entryDateEpochMs is int && data.entryDateEpochMs > 0 &&
+             (!('note' in data) || data.note == null || (data.note is string && data.note.size() <= 300)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidJournalEntry(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             data.entryKind in ['DIAGNOSIS', 'SOIL_TEST', 'FIELD_NOTE'] &&
+             data.plotName is string && data.plotName.size() >= 1 && data.plotName.size() <= 80 &&
+             data.cropName is string && data.cropName.size() >= 1 && data.cropName.size() <= 80 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.severity is string && data.severity.size() >= 1 && data.severity.size() <= 40 &&
+             data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 1000 &&
+             (!('treatmentPlan' in data) || data.treatmentPlan == null || (data.treatmentPlan is string && data.treatmentPlan.size() <= 1000)) &&
+             data.recoveryStatus in ['MONITORING', 'TREATING', 'RECOVERED'] &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidLivestockRecord(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             data.animalType in ['CATTLE', 'BUFFALO', 'GOAT', 'POULTRY'] &&
+             data.tagName is string && data.tagName.size() >= 1 && data.tagName.size() <= 80 &&
+             data.count is int && data.count >= 1 && data.count <= 50000 &&
+             data.avgWeightKg is number && data.avgWeightKg > 0 && data.avgWeightKg <= 2000 &&
+             data.dailyMilkLiters is number && data.dailyMilkLiters >= 0 && data.dailyMilkLiters <= 5000 &&
+             (!('lastVaccineName' in data) || data.lastVaccineName == null || (data.lastVaccineName is string && data.lastVaccineName.size() <= 100)) &&
+             data.nextVaccineDueEpochMs is int && data.nextVaccineDueEpochMs >= 0 &&
+             (!('healthNotes' in data) || data.healthNotes == null || (data.healthNotes is string && data.healthNotes.size() <= 500)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidCommunityPost(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 60 &&
+             data.postType in ['EQUIPMENT_RENTAL', 'MANDI_RATE', 'PEST_ALERT'] &&
+             data.district is string && data.district.size() >= 2 && data.district.size() <= 60 &&
+             data.state is string && data.state.size() >= 2 && data.state.size() <= 60 &&
+             data.title is string && data.title.size() >= 3 && data.title.size() <= 120 &&
+             data.details is string && data.details.size() >= 3 && data.details.size() <= 800 &&
+             (!('priceOrRate' in data) || data.priceOrRate == null || (data.priceOrRate is string && data.priceOrRate.size() <= 60)) &&
+             (!('locationNote' in data) || data.locationNote == null || (data.locationNote is string && data.locationNote.size() <= 100)) &&
+             data.visibility == 'DISTRICT' &&
+             data.status in ['ACTIVE', 'CLOSED'] &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    // --- User-Scoped Collections ---
+
+    match /users/{userId}/cropPlans/{planId} {
+      allow get: if isOwner(userId) && isValidId(planId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(planId) &&
+                       incoming().keys().hasAll(['userId', 'cropId', 'cropName', 'plotName', 'acres', 'sowingDateEpochMs', 'completedStages', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'cropId', 'cropName', 'plotName', 'acres', 'sowingDateEpochMs', 'completedStages', 'notes', 'createdAt', 'updatedAt']) &&
+                       isValidCropPlan(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(planId) &&
+                       isValidCropPlan(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         // Action: Toggle stage completion
+                         incoming().diff(existing()).affectedKeys().hasOnly(['completedStages', 'updatedAt']) ||
+                         // Action: Edit plan details
+                         incoming().diff(existing()).affectedKeys().hasOnly(['plotName', 'acres', 'sowingDateEpochMs', 'notes', 'updatedAt'])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(planId);
+    }
+
+    match /users/{userId}/khataEntries/{entryId} {
+      allow get: if isOwner(userId) && isValidId(entryId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(entryId) &&
+                       incoming().keys().hasAll(['userId', 'entryType', 'category', 'cropName', 'amountInr', 'entryDateEpochMs', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'entryType', 'category', 'cropName', 'amountInr', 'entryDateEpochMs', 'note', 'createdAt', 'updatedAt']) &&
+                       isValidKhataEntry(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(entryId) &&
+                       isValidKhataEntry(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         // Action: Edit ledger entry
+                         incoming().diff(existing()).affectedKeys().hasOnly(['entryType', 'category', 'cropName', 'amountInr', 'entryDateEpochMs', 'note', 'updatedAt'])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(entryId);
+    }
+
+    match /users/{userId}/journalEntries/{entryId} {
+      allow get: if isOwner(userId) && isValidId(entryId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(entryId) &&
+                       incoming().keys().hasAll(['userId', 'entryKind', 'plotName', 'cropName', 'title', 'severity', 'summary', 'recoveryStatus', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'entryKind', 'plotName', 'cropName', 'title', 'severity', 'summary', 'treatmentPlan', 'recoveryStatus', 'createdAt', 'updatedAt']) &&
+                       isValidJournalEntry(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(entryId) &&
+                       isValidJournalEntry(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         // Action: Update recovery status
+                         incoming().diff(existing()).affectedKeys().hasOnly(['recoveryStatus', 'updatedAt']) ||
+                         // Action: Edit journal details
+                         incoming().diff(existing()).affectedKeys().hasOnly(['plotName', 'title', 'summary', 'treatmentPlan', 'recoveryStatus', 'updatedAt'])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(entryId);
+    }
+
+    match /users/{userId}/livestock/{animalId} {
+      allow get: if isOwner(userId) && isValidId(animalId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(animalId) &&
+                       incoming().keys().hasAll(['userId', 'animalType', 'tagName', 'count', 'avgWeightKg', 'dailyMilkLiters', 'nextVaccineDueEpochMs', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'animalType', 'tagName', 'count', 'avgWeightKg', 'dailyMilkLiters', 'lastVaccineName', 'nextVaccineDueEpochMs', 'healthNotes', 'createdAt', 'updatedAt']) &&
+                       isValidLivestockRecord(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(animalId) &&
+                       isValidLivestockRecord(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         // Action: Log vaccination
+                         incoming().diff(existing()).affectedKeys().hasOnly(['lastVaccineName', 'nextVaccineDueEpochMs', 'updatedAt']) ||
+                         // Action: Update herd metrics & health notes
+                         incoming().diff(existing()).affectedKeys().hasOnly(['tagName', 'count', 'avgWeightKg', 'dailyMilkLiters', 'healthNotes', 'updatedAt'])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(animalId);
+    }
+
+    // --- Shared District Community Board ---
+
+    match /communityPosts/{postId} {
+      allow get: if isSignedIn() && isValidId(postId) &&
+                    (existing().visibility == 'DISTRICT' || existing().userId == request.auth.uid);
+
+      allow list: if isSignedIn() &&
+                     ((resource.data.visibility == 'DISTRICT' && resource.data.status == 'ACTIVE') ||
+                      resource.data.userId == request.auth.uid);
+
+      allow create: if isSignedIn() &&
+                       isValidId(postId) &&
+                       incoming().status == 'ACTIVE' &&
+                       incoming().keys().hasAll(['userId', 'authorName', 'postType', 'district', 'state', 'title', 'details', 'visibility', 'status', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'authorName', 'postType', 'district', 'state', 'title', 'details', 'priceOrRate', 'locationNote', 'visibility', 'status', 'createdAt', 'updatedAt']) &&
+                       isValidCommunityPost(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(postId) &&
+                       isValidCommunityPost(incoming()) &&
+                       existing().userId == request.auth.uid &&
+                       existing().status == 'ACTIVE' &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().visibility == existing().visibility &&
+                       (
+                         // Action: Edit active post
+                         (incoming().status == 'ACTIVE' &&
+                          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'details', 'priceOrRate', 'locationNote', 'updatedAt'])) ||
+                         // Action: Mark post closed (terminal state)
+                         (incoming().status == 'CLOSED' &&
+                          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+                       );
+
+      allow delete: if isSignedIn() && isValidId(postId) && existing().userId == request.auth.uid;
+    }
+  }
+}

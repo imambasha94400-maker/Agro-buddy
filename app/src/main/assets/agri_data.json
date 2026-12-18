@@ -1,0 +1,1101 @@
+{
+  "soils": [
+    {
+      "id": "black_cotton",
+      "nameEn": "Black Cotton",
+      "nameHi": "काली कपास मिट्टी",
+      "nameTe": "నల్ల రేగడి నేల",
+      "colorHex": "#3E322B",
+      "waterRetention": "High moisture retention; swells when wet",
+      "idealPhRange": "6.5 – 8.0",
+      "descriptionEn": "Rich in clay, calcium, magnesium, and potash. Holds deep moisture well for long-duration crops like cotton, sugarcane, and tur dal."
+    },
+    {
+      "id": "red_loamy",
+      "nameEn": "Red Loamy",
+      "nameHi": "लाल दोमट मिट्टी",
+      "nameTe": "ఎర్ర లోమీ నేల",
+      "colorHex": "#A8432A",
+      "waterRetention": "Moderate retention with good aeration",
+      "idealPhRange": "5.8 – 7.2",
+      "descriptionEn": "Well-drained, porous soil rich in iron oxides. Ideal for groundnut, chilli, tomato, maize, and pulses with organic compost."
+    },
+    {
+      "id": "alluvial",
+      "nameEn": "Alluvial",
+      "nameHi": "जलोढ़ मिट्टी",
+      "nameTe": "ఒండ్రు నేల",
+      "colorHex": "#7A6348",
+      "waterRetention": "Balanced retention and high fertility",
+      "idealPhRange": "6.0 – 7.8",
+      "descriptionEn": "River-deposited fertile soil rich in potash and lime. Best suited for paddy, wheat, sugarcane, maize, and vegetables."
+    },
+    {
+      "id": "sandy",
+      "nameEn": "Sandy",
+      "nameHi": "रेतीली मिट्टी",
+      "nameTe": "ఇసుక నేల",
+      "colorHex": "#C8A464",
+      "waterRetention": "Low retention; fast draining",
+      "idealPhRange": "5.5 – 7.0",
+      "descriptionEn": "Light, loose soil that warms quickly and drains rapidly. Suits groundnut, maize, and drip-irrigated chilli with frequent mulching."
+    }
+  ],
+  "crops": [
+    {
+      "id": "paddy",
+      "nameEn": "Paddy (Rice)",
+      "nameHi": "धान (चावल)",
+      "nameTe": "వరి",
+      "emoji": "🌾",
+      "category": "Cereal",
+      "season": "Kharif / Rabi",
+      "accentHex": "#2E7D32",
+      "soilIds": ["alluvial", "black_cotton"],
+      "soilRequirement": "Clayey loam or fertile alluvial soil capable of holding standing water with low seepage.",
+      "minPh": 5.5,
+      "maxPh": 7.2,
+      "minTempC": 21.0,
+      "maxTempC": 36.0,
+      "minMoisturePct": 70,
+      "maxMoisturePct": 95,
+      "seedRatePerAcre": "20 – 25 kg/acre (Transplanting) | 30 kg/acre (Direct seeding)",
+      "npkSchedule": [
+        "Basal (Day 0): 25 kg Urea + 50 kg DAP + 25 kg MOP per acre",
+        "Active Tillering (Day 25): 30 kg Urea + 10 kg Zinc Sulphate",
+        "Panicle Initiation (Day 50): 25 kg Urea + 15 kg MOP"
+      ],
+      "irrigationStages": [
+        "Transplanting to Establishment (Days 1–15): Maintain 2–3 cm shallow water",
+        "Tillering & Panicle Initiation (Days 20–65): Maintain 5 cm standing water",
+        "Flowering & Grain Filling (Days 70–100): Keep field continuously moist",
+        "Pre-Harvest (Days 105–120): Drain water 10 days before harvesting"
+      ],
+      "harvestTimeline": "115 – 130 days after sowing. Harvest when 80% of grains turn golden yellow.",
+      "mandiMarket": "Warangal / Karnal Mandi",
+      "mandiPricePerQuintal": 2380,
+      "previousPrice": 2310,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 24.0
+    },
+    {
+      "id": "cotton",
+      "nameEn": "Cotton",
+      "nameHi": "कपास",
+      "nameTe": "పత్తి",
+      "emoji": "🌿",
+      "category": "Fiber",
+      "season": "Kharif",
+      "accentHex": "#388E3C",
+      "soilIds": ["black_cotton", "alluvial"],
+      "soilRequirement": "Deep black cotton soil (regur) with good internal drainage and high calcium content.",
+      "minPh": 6.2,
+      "maxPh": 8.2,
+      "minTempC": 22.0,
+      "maxTempC": 38.0,
+      "minMoisturePct": 45,
+      "maxMoisturePct": 70,
+      "seedRatePerAcre": "450 – 900 g/acre (Bt Hybrid packets: 1–2 packets)",
+      "npkSchedule": [
+        "Basal (Sowing): 25 kg DAP + 15 kg MOP + 4 tons FYM compost",
+        "Square Formation (Day 30): 35 kg Urea + 15 kg MOP",
+        "Boll Development (Day 60): 35 kg Urea + 20 kg MOP + 1% Magnesium foliar spray"
+      ],
+      "irrigationStages": [
+        "Sowing & Germination (Days 1–15): Light moisture; avoid waterlogging",
+        "Square & Flowering (Days 40–75): Critical irrigation every 12–15 days",
+        "Boll Formation (Days 80–120): Regular drip or furrow irrigation",
+        "Boll Bursting (Days 130–160): Stop irrigation for clean white lint"
+      ],
+      "harvestTimeline": "150 – 175 days. Pick dry, fully burst bolls in 3–4 morning pickings.",
+      "mandiMarket": "Adilabad / Akola Mandi",
+      "mandiPricePerQuintal": 7450,
+      "previousPrice": 7280,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 10.5
+    },
+    {
+      "id": "groundnut",
+      "nameEn": "Groundnut",
+      "nameHi": "मूंगफली",
+      "nameTe": "వేరుశనగ",
+      "emoji": "🥜",
+      "category": "Oilseed",
+      "season": "Kharif / Rabi",
+      "accentHex": "#D97706",
+      "soilIds": ["red_loamy", "sandy"],
+      "soilRequirement": "Well-drained light red loamy or sandy loam soil so pegs can penetrate easily.",
+      "minPh": 5.8,
+      "maxPh": 7.0,
+      "minTempC": 22.0,
+      "maxTempC": 34.0,
+      "minMoisturePct": 40,
+      "maxMoisturePct": 65,
+      "seedRatePerAcre": "40 – 45 kg kernels/acre (treated with Trichoderma)",
+      "npkSchedule": [
+        "Basal (Sowing): 20 kg Urea + 50 kg SSP + 20 kg MOP per acre",
+        "Pegging Stage (Day 35): Apply 200 kg Gypsum near root zone",
+        "Pod Filling (Day 55): Foliar spray of 0.5% Borax for plump pods"
+      ],
+      "irrigationStages": [
+        "Germination (Days 1–10): Light pre-sowing irrigation",
+        "Flowering & Pegging (Days 25–45): Keep soil loose and moist",
+        "Pod Development (Days 50–80): Irrigate every 10 days",
+        "Maturity (Days 95–110): Withhold water 10 days before uprooting"
+      ],
+      "harvestTimeline": "105 – 120 days. Harvest when leaves yellow and inner pod shell shows dark veins.",
+      "mandiMarket": "Rajkot / Anantapur Mandi",
+      "mandiPricePerQuintal": 6620,
+      "previousPrice": 6710,
+      "trend": "DOWN",
+      "avgYieldQuintalsPerAcre": 9.0
+    },
+    {
+      "id": "chilli",
+      "nameEn": "Chilli",
+      "nameHi": "मिर्च",
+      "nameTe": "మిరప",
+      "emoji": "🌶️",
+      "category": "Spice",
+      "season": "Kharif / Rabi",
+      "accentHex": "#C62828",
+      "soilIds": ["red_loamy", "black_cotton", "alluvial"],
+      "soilRequirement": "Well-drained loamy or black soil rich in organic matter; sensitive to standing water.",
+      "minPh": 6.0,
+      "maxPh": 7.5,
+      "minTempC": 20.0,
+      "maxTempC": 33.0,
+      "minMoisturePct": 50,
+      "maxMoisturePct": 70,
+      "seedRatePerAcre": "200 – 250 g hybrid seeds (raised in nursery trays for 35 days)",
+      "npkSchedule": [
+        "Basal (Transplanting): 50 kg DAP + 25 kg MOP + 100 kg Neem Cake",
+        "Vegetative (Day 30): 30 kg Urea + 15 kg MOP",
+        "Flowering & Fruiting (Day 60 & 90): 25 kg Urea + 25 kg SOP (0-0-50)"
+      ],
+      "irrigationStages": [
+        "Transplanting (Days 1–10): Daily light drip or alternate-day furrow watering",
+        "Branching (Days 15–45): Irrigate every 5–7 days",
+        "Flowering & Pod Set (Days 50–120): Steady drip moisture prevents flower drop",
+        "Ripening (Days 125–160): Reduce frequency slightly for deep red color"
+      ],
+      "harvestTimeline": "Green chilli from Day 75; Red dry chilli pickings from Day 110 – 165.",
+      "mandiMarket": "Guntur / Byadgi Mandi",
+      "mandiPricePerQuintal": 16800,
+      "previousPrice": 16200,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 14.0
+    },
+    {
+      "id": "tomato",
+      "nameEn": "Tomato",
+      "nameHi": "टमाटर",
+      "nameTe": "టమోటా",
+      "emoji": "🍅",
+      "category": "Vegetable",
+      "season": "Rabi / All-Season",
+      "accentHex": "#D32F2F",
+      "soilIds": ["red_loamy", "alluvial", "sandy"],
+      "soilRequirement": "Well-drained sandy loam to red loam with raised beds and black plastic mulch.",
+      "minPh": 6.0,
+      "maxPh": 7.0,
+      "minTempC": 18.0,
+      "maxTempC": 30.0,
+      "minMoisturePct": 55,
+      "maxMoisturePct": 75,
+      "seedRatePerAcre": "60 – 80 g hybrid seed (approx. 5,500–6,000 seedlings/acre)",
+      "npkSchedule": [
+        "Basal (Raised Bed): 50 kg DAP + 25 kg MOP + 5 tons vermicompost",
+        "Flowering (Day 25): 25 kg Urea + 15 kg Calcium Nitrate",
+        "Fruit Sizing (Day 50): 19-19-19 + 0-52-34 fertigation weekly"
+      ],
+      "irrigationStages": [
+        "Post-Transplant (Days 1–12): Gentle daily watering via drip",
+        "Flowering (Days 25–45): Consistent moderate soil moisture",
+        "Fruit Bulking (Days 50–90): Avoid dry-wet swings to prevent fruit cracking",
+        "Harvesting (Days 70–115): Light frequent watering after each picking"
+      ],
+      "harvestTimeline": "First picking at 65 – 75 days; continues for 6 – 8 weeks.",
+      "mandiMarket": "Madanapalle / Nashik Mandi",
+      "mandiPricePerQuintal": 2150,
+      "previousPrice": 2400,
+      "trend": "DOWN",
+      "avgYieldQuintalsPerAcre": 110.0
+    },
+    {
+      "id": "maize",
+      "nameEn": "Maize (Corn)",
+      "nameHi": "मक्का",
+      "nameTe": "మొక్కజొన్న",
+      "emoji": "🌽",
+      "category": "Cereal",
+      "season": "Kharif / Rabi",
+      "accentHex": "#F59E0B",
+      "soilIds": ["alluvial", "red_loamy", "black_cotton", "sandy"],
+      "soilRequirement": "Deep fertile well-drained loamy or alluvial soil; never allow water stagnation.",
+      "minPh": 5.8,
+      "maxPh": 7.5,
+      "minTempC": 18.0,
+      "maxTempC": 35.0,
+      "minMoisturePct": 50,
+      "maxMoisturePct": 75,
+      "seedRatePerAcre": "8 kg hybrid seed/acre (spacing 60 x 20 cm)",
+      "npkSchedule": [
+        "Basal (Sowing): 25 kg Urea + 50 kg DAP + 25 kg MOP + 10 kg Zinc Sulphate",
+        "Knee-High Stage (Day 25): 35 kg Urea side-dressed",
+        "Tasseling Stage (Day 45): 35 kg Urea before irrigation"
+      ],
+      "irrigationStages": [
+        "Seedling (Days 1–15): Maintain moist ridge beds",
+        "Knee-High (Days 25–35): First critical irrigation",
+        "Tasseling & Silking (Days 48–65): Most critical stage for cob filling",
+        "Grain Hardening (Days 75–90): One final light irrigation"
+      ],
+      "harvestTimeline": "95 – 110 days. Harvest when cob husks dry and kernels form a hard black layer.",
+      "mandiMarket": "Davangere / Nizamabad Mandi",
+      "mandiPricePerQuintal": 2290,
+      "previousPrice": 2210,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 26.0
+    },
+    {
+      "id": "sugarcane",
+      "nameEn": "Sugarcane",
+      "nameHi": "गन्ना",
+      "nameTe": "చెరకు",
+      "emoji": "🎋",
+      "category": "Cash Crop",
+      "season": "Annual (12 Months)",
+      "accentHex": "#1B5E20",
+      "soilIds": ["alluvial", "black_cotton", "red_loamy"],
+      "soilRequirement": "Deep, rich loamy or heavy black soil with 1 meter root depth and proper drainage.",
+      "minPh": 6.5,
+      "maxPh": 8.0,
+      "minTempC": 20.0,
+      "maxTempC": 38.0,
+      "minMoisturePct": 65,
+      "maxMoisturePct": 85,
+      "seedRatePerAcre": "2.5 – 3.0 tons healthy 3-budded setts (approx. 12,000 setts/acre)",
+      "npkSchedule": [
+        "Basal (Planting): 60 kg SSP + 30 kg MOP + 8 tons FYM",
+        "Tillering (Day 45): 50 kg Urea + earthing up",
+        "Grand Growth (Day 90 & 120): 50 kg Urea + 30 kg MOP split dose"
+      ],
+      "irrigationStages": [
+        "Germination (Days 1–35): Irrigate every 7 days",
+        "Tillering (Days 36–100): Irrigate every 10 days",
+        "Grand Growth (Days 101–270): High water need; drip or furrow every 7–10 days",
+        "Ripening (Days 271–340): Stop irrigation 20 days prior to increase sugar Brix"
+      ],
+      "harvestTimeline": "11 – 12 months. Harvest when Brix reading exceeds 18° and leaves dry.",
+      "mandiMarket": "Kolhapur / Meerut Mandi",
+      "mandiPricePerQuintal": 365,
+      "previousPrice": 350,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 420.0
+    },
+    {
+      "id": "tur_dal",
+      "nameEn": "Tur Dal (Pigeon Pea)",
+      "nameHi": "अरहर (तूर दाल)",
+      "nameTe": "కంది పప్పు",
+      "emoji": "🫘",
+      "category": "Pulse",
+      "season": "Kharif",
+      "accentHex": "#B45309",
+      "soilIds": ["black_cotton", "red_loamy", "alluvial"],
+      "soilRequirement": "Well-drained black cotton or red loamy soil; deep taproot tolerates dry spells.",
+      "minPh": 6.0,
+      "maxPh": 7.8,
+      "minTempC": 20.0,
+      "maxTempC": 36.0,
+      "minMoisturePct": 35,
+      "maxMoisturePct": 60,
+      "seedRatePerAcre": "5 – 6 kg/acre (inoculate with Rhizobium culture)",
+      "npkSchedule": [
+        "Basal (Sowing): 40 kg DAP + 10 kg Sulphur per acre",
+        "Branching (Day 40): Foliar spray of 2% DAP solution",
+        "Pod Initiation (Day 85): Spray 0.5% Potassium Nitrate for heavy pod fill"
+      ],
+      "irrigationStages": [
+        "Vegetative (Days 1–50): Mostly rainfed; drain excess rainwater immediately",
+        "Flowering (Days 75–95): One protective irrigation boosts yield 30%",
+        "Pod Filling (Days 105–130): Second light irrigation if winter is dry"
+      ],
+      "harvestTimeline": "145 – 170 days. Harvest when 80% of pods turn brown and rattle.",
+      "mandiMarket": "Kalaburagi / Latur Mandi",
+      "mandiPricePerQuintal": 9850,
+      "previousPrice": 9600,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 7.5
+    },
+    {
+      "id": "wheat",
+      "nameEn": "Wheat",
+      "nameHi": "गेहूँ",
+      "nameTe": "గోధుమ",
+      "emoji": "🌾",
+      "category": "Cereal",
+      "season": "Rabi",
+      "accentHex": "#CA8A04",
+      "soilIds": ["alluvial", "black_cotton", "red_loamy"],
+      "soilRequirement": "Fertile well-drained clay loam or alluvial soil with cool winter climate.",
+      "minPh": 6.0,
+      "maxPh": 7.8,
+      "minTempC": 12.0,
+      "maxTempC": 26.0,
+      "minMoisturePct": 50,
+      "maxMoisturePct": 75,
+      "seedRatePerAcre": "40 – 45 kg/acre (line sowing at 20 cm spacing)",
+      "npkSchedule": [
+        "Basal (Sowing): 25 kg Urea + 50 kg DAP + 20 kg MOP",
+        "Crown Root Initiation (Day 21): 35 kg Urea after first irrigation",
+        "Booting Stage (Day 45): 25 kg Urea"
+      ],
+      "irrigationStages": [
+        "CRI Stage (Day 21): Most critical irrigation for root establishment",
+        "Tillering (Day 42): Supports productive ear-bearing shoots",
+        "Flowering (Day 65): Prevents sterile spikelets",
+        "Milking & Dough Stage (Days 85–100): Ensures heavy bold grains"
+      ],
+      "harvestTimeline": "120 – 135 days. Harvest when stalks turn straw-gold and grain moisture is under 14%.",
+      "mandiMarket": "Indore / Ludhiana Mandi",
+      "mandiPricePerQuintal": 2560,
+      "previousPrice": 2520,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 20.0
+    },
+    {
+      "id": "soybean",
+      "nameEn": "Soybean",
+      "nameHi": "सोयाबीन",
+      "nameTe": "సోయాబీన్",
+      "emoji": "🌱",
+      "category": "Oilseed / Pulse",
+      "season": "Kharif",
+      "accentHex": "#43A047",
+      "soilIds": ["black_cotton", "red_loamy", "alluvial"],
+      "soilRequirement": "Well-drained medium black or loamy soil with ridge-and-furrow sowing.",
+      "minPh": 6.0,
+      "maxPh": 7.5,
+      "minTempC": 20.0,
+      "maxTempC": 33.0,
+      "minMoisturePct": 45,
+      "maxMoisturePct": 70,
+      "seedRatePerAcre": "28 – 32 kg/acre (germination tested > 75%)",
+      "npkSchedule": [
+        "Basal (Sowing): 40 kg DAP + 15 kg MOP + 10 kg Sulphur",
+        "Flowering (Day 35): Spray 19-19-19 (1 kg in 200 L water)",
+        "Pod Filling (Day 55): Spray 0-52-34 for high oil and protein fill"
+      ],
+      "irrigationStages": [
+        "Germination (Days 1–12): Adequate monsoon soil moisture",
+        "Flowering (Days 35–50): Protective irrigation during dry spell",
+        "Pod Development (Days 55–75): Critical for seed weight"
+      ],
+      "harvestTimeline": "90 – 105 days. Harvest promptly when pods turn yellow-brown to avoid shattering.",
+      "mandiMarket": "Ujjain / Indore Mandi",
+      "mandiPricePerQuintal": 4780,
+      "previousPrice": 4840,
+      "trend": "DOWN",
+      "avgYieldQuintalsPerAcre": 9.5
+    }
+  ],
+  "diseases": [
+    {
+      "id": "paddy_blast",
+      "cropId": "paddy",
+      "nameEn": "Paddy Leaf Blast",
+      "nameHi": "धान का झुलसा (ब्लास्ट)",
+      "nameTe": "వరి అగ్గి తెగులు",
+      "severity": "High",
+      "symptoms": "Diamond-shaped grey-white spots with dark brown margins on leaves; neck rotting causes empty panicles.",
+      "organicRemedy": "Spray Pseudomonas fluorescens (5 g/liter) or Neem oil 1500 ppm (3 ml/liter) during early morning.",
+      "chemicalTreatment": "Tricyclazole 75% WP @ 0.6 g/liter (120 g in 200 L water per acre). Repeat after 12 days if needed. Wear gloves & mask.",
+      "preventionSteps": [
+        "Avoid excess nitrogen (urea) top-dressing.",
+        "Use blast-resistant seed varieties and treat seeds with Carbendazim 2 g/kg.",
+        "Keep bunds weed-free and avoid drying the field during cool, dewy nights."
+      ]
+    },
+    {
+      "id": "tomato_early_blight",
+      "cropId": "tomato",
+      "nameEn": "Tomato Early Blight",
+      "nameHi": "टमाटर अगेती झुलसा",
+      "nameTe": "టమోటా ఆకుమాడు తెగులు",
+      "severity": "Moderate",
+      "symptoms": "Dark brown circular lesions with concentric 'target-board' rings starting on older lower leaves, followed by yellowing.",
+      "organicRemedy": "Prune affected lower leaves and spray Trichoderma viride (5 g/liter) or Copper-free baking soda + neem oil emulsion.",
+      "chemicalTreatment": "Azoxystrobin 23% SC @ 1 ml/liter OR Mancozeb 75% WP @ 2.5 g/liter (500 g/acre in 200 L water). 7-day pre-harvest interval.",
+      "preventionSteps": [
+        "Stake tomato plants so lower leaves stay off wet soil.",
+        "Water via drip irrigation instead of overhead splashing.",
+        "Rotate crops away from potato, brinjal, and chilli for 2 seasons."
+      ]
+    },
+    {
+      "id": "chilli_leaf_curl",
+      "cropId": "chilli",
+      "nameEn": "Chilli Thrips & Leaf Curl",
+      "nameHi": "मिर्च थ्रिप्स व पर्ण कुंचन",
+      "nameTe": "మిరప తామర పురుగు & ముడత",
+      "severity": "High",
+      "symptoms": "Upward boat-shaped curling of young leaves, silvery streaks on undersides, stunted shoots, and flower drop.",
+      "organicRemedy": "Install 12 blue sticky traps/acre and spray Neem Seed Kernel Extract (NSKE 5%) or Verticillium lecanii (5 g/liter).",
+      "chemicalTreatment": "Spinosad 45% SC @ 0.3 ml/liter OR Fipronil 5% SC @ 2 ml/liter (400 ml/acre). Alternate insecticides to prevent resistance.",
+      "preventionSteps": [
+        "Raise seedlings under 40-mesh insect-proof nylon net.",
+        "Plant 2 border rows of maize around chilli fields to block thrips.",
+        "Remove and destroy severely virus-curled plants immediately."
+      ]
+    },
+    {
+      "id": "cotton_bollworm",
+      "cropId": "cotton",
+      "nameEn": "Cotton Pink Bollworm",
+      "nameHi": "कपास गुलाबी सुंडी",
+      "nameTe": "పత్తి గులాబీ రంగు పురుగు",
+      "severity": "High",
+      "symptoms": "Rosette-shaped closed flowers, bore holes in green bolls, pink larvae feeding inside seeds, and stained lint.",
+      "organicRemedy": "Install 5 pheromone traps/acre to monitor moths; release Trichogramma egg parasitoids and spray Neem oil 1500 ppm (3 ml/liter).",
+      "chemicalTreatment": "Emamectin Benzoate 5% SG @ 0.5 g/liter (100 g/acre) OR Profenofos 50% EC @ 2 ml/liter when trap catch exceeds 8 moths/night.",
+      "preventionSteps": [
+        "Complete crop harvest by December and avoid extending ratoon cotton.",
+        "Deep summer ploughing exposes pupae to sunlight and birds.",
+        "Destroy old cotton stalks and fallen bolls after final picking."
+      ]
+    },
+    {
+      "id": "groundnut_tikka",
+      "cropId": "groundnut",
+      "nameEn": "Groundnut Tikka Leaf Spot",
+      "nameHi": "मूंगफली टिक्का रोग",
+      "nameTe": "వేరుశనగ తిక్క ఆకుమచ్చ",
+      "severity": "Moderate",
+      "symptoms": "Dark brown to black circular spots surrounded by bright yellow halos on upper leaves, causing premature leaf fall.",
+      "organicRemedy": "Spray 5% Neem Seed Kernel Extract or buttermilk fermented with turmeric (50 ml/liter) at first symptom.",
+      "chemicalTreatment": "Tebuconazole 25.9% EC @ 1 ml/liter OR Carbendazim + Mancozeb @ 2 g/liter (400 g/acre in 200 L water).",
+      "preventionSteps": [
+        "Intercrop groundnut with pearl millet (bajra) or pigeon pea (4:1).",
+        "Remove volunteer groundnut plants and buried crop debris.",
+        "Ensure timely sowing with recommended spacing for airflow."
+      ]
+    },
+    {
+      "id": "maize_faw",
+      "cropId": "maize",
+      "nameEn": "Maize Fall Armyworm",
+      "nameHi": "मक्का फॉल आर्मीवर्म",
+      "nameTe": "మొక్కజొన్న కత్తెర పురుగు",
+      "severity": "High",
+      "symptoms": "Ragged shot-holes across emerging whorl leaves with sawdust-like larval frass packed deep inside the central funnel.",
+      "organicRemedy": "Apply dry sand + lime (9:1) pinch into affected whorls or spray Bacillus thuringiensis (Bt) 2 g/liter directly into whorls.",
+      "chemicalTreatment": "Chlorantraniliprole 18.5% SC @ 0.4 ml/liter (80 ml/acre) OR Emamectin Benzoate 5% SG @ 0.4 g/liter directed into leaf whorls.",
+      "preventionSteps": [
+        "Scout fields twice weekly starting 10 days after germination.",
+        "Install 4 FAW pheromone traps per acre immediately after sowing.",
+        "Intercrop maize with cowpea or black gram to attract natural wasps."
+      ]
+    },
+    {
+      "id": "sugarcane_red_rot",
+      "cropId": "sugarcane",
+      "nameEn": "Sugarcane Red Rot",
+      "nameHi": "गन्ना लाल सड़न रोग",
+      "nameTe": "చెరకు ఎర్రకుళ్ళు తెగులు",
+      "severity": "High",
+      "symptoms": "Drooping and yellowing of third and fourth leaves; splitting cane lengthwise shows red flesh with white cross-bands and sour smell.",
+      "organicRemedy": "Treat setts in Trichoderma harzianum slurry (10 g/liter) for 15 minutes before planting.",
+      "chemicalTreatment": "Sett dip in Carbendazim 50% WP @ 1 g/liter for 15 minutes prior to planting; drench adjacent clumps with Thiophanate Methyl 2 g/liter.",
+      "preventionSteps": [
+        "Always select certified disease-free seed setts from healthy nurseries.",
+        "Avoid ratooning infected fields and uproot diseased clumps promptly.",
+        "Provide field drainage channels so water does not flow from infected to healthy plots."
+      ]
+    },
+    {
+      "id": "tur_wilt",
+      "cropId": "tur_dal",
+      "nameEn": "Tur Dal Fusarium Wilt",
+      "nameHi": "अरहर उकठा (विल्ट) रोग",
+      "nameTe": "కంది ఎండు తెగులు",
+      "severity": "Moderate",
+      "symptoms": "Sudden drooping and yellowing of leaves on one side of the plant while stems show dark brown vascular streaks inside bark.",
+      "organicRemedy": "Enrich soil with 2 kg Trichoderma viride mixed in 100 kg well-rotted FYM compost per acre before sowing.",
+      "chemicalTreatment": "Seed treatment with Carbendazim 50% WP @ 2 g/kg seed; spot drench root zone of early affected plants with Copper Oxychloride 3 g/liter.",
+      "preventionSteps": [
+        "Intercrop Tur Dal with sorghum (jowar) which naturally suppresses Fusarium fungi.",
+        "Use wilt-resistant varieties like ICPL 87119 (Asha) or Maruti.",
+        "Practice 3-year crop rotation with cereals."
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "id": "tip_morning_spray",
+      "titleEn": "Spray Early Morning or Late Afternoon",
+      "titleHi": "सुबह या शाम को ही छिड़काव करें",
+      "titleTe": "ఉదయం లేదా సాయంత్రం మాత్రమే పిచికారీ చేయండి",
+      "bodyEn": "Apply bio-pesticides or sprays between 6–9 AM or 4–6 PM when wind is calm and honeybees are less active. Midday heat evaporates spray droplets quickly.",
+      "iconType": "spray"
+    },
+    {
+      "id": "tip_soil_test",
+      "titleEn": "Test Soil pH Before Applying Urea",
+      "titleHi": "यूरिया डालने से पहले मिट्टी का pH जांचें",
+      "titleTe": "యూరియా వేసే ముందు మట్టి pH పరీక్షించండి",
+      "bodyEn": "When soil pH is below 5.5 or above 8.0, roots cannot absorb up to 40% of applied NPK fertilizers. Correcting pH with lime or gypsum saves fertilizer cost.",
+      "iconType": "soil"
+    },
+    {
+      "id": "tip_mulching",
+      "titleEn": "Straw Mulching Cuts Water Use by 35%",
+      "titleHi": "पलवार (मल्चिंग) से 35% पानी बचाएं",
+      "titleTe": "మల్చింగ్ ద్వారా 35% నీరు ఆదా చేయండి",
+      "bodyEn": "Covering soil around tomato, chilli, and cotton rows with dry paddy straw keeps roots cool, blocks weeds, and preserves soil moisture during hot spells.",
+      "iconType": "water"
+    },
+    {
+      "id": "tip_seed_treatment",
+      "titleEn": "Always Treat Seeds Before Sowing",
+      "titleHi": "बुवाई से पहले बीज उपचार जरूर करें",
+      "titleTe": "విత్తే ముందు విత్తన శుద్ధి తప్పనిసరి",
+      "bodyEn": "Coating seeds with Trichoderma (4 g/kg) protects seedlings from root rot and wilt for the first 30 days at a fraction of fungicide spray costs.",
+      "iconType": "seed"
+    },
+    {
+      "id": "tip_yellow_traps",
+      "titleEn": "Use Yellow & Blue Sticky Traps",
+      "titleHi": "पीले और नीले स्टिकी ट्रैप लगाएं",
+      "titleTe": "పసుపు & నీలం జిగురు అట్టలు వాడండి",
+      "bodyEn": "Place 10–12 sticky cards per acre just above the crop canopy to catch whiteflies, aphids, and thrips early before viruses spread across your field.",
+      "iconType": "bug"
+    },
+    {
+      "id": "tip_drip_fertigation",
+      "titleEn": "Split Nitrogen into 3 Small Doses",
+      "titleHi": "नाइट्रोजन को 3 छोटे हिस्सों में डालें",
+      "titleTe": "నత్రజనిని 3 విడతలుగా వేయండి",
+      "bodyEn": "Applying all urea at once causes leaching and attracts sucking pests. Split urea across basal, vegetative, and flowering stages for greener, stronger yield.",
+      "iconType": "harvest"
+    }
+  ],
+  "districts": [
+    {
+      "id": "guntur",
+      "name": "Guntur, AP",
+      "state": "Andhra Pradesh",
+      "latitude": 16.3067,
+      "longitude": 80.4365,
+      "fallbackTempC": 31.0,
+      "fallbackHumidity": 66,
+      "fallbackWindKmh": 11.2,
+      "fallbackRainProb": 20
+    },
+    {
+      "id": "alluri_sitharama_raju",
+      "name": "Alluri Sitharama Raju (Paderu), AP",
+      "state": "Andhra Pradesh",
+      "latitude": 18.0833,
+      "longitude": 82.6606,
+      "fallbackTempC": 23.8,
+      "fallbackHumidity": 74,
+      "fallbackWindKmh": 8.6,
+      "fallbackRainProb": 28
+    },
+    {
+      "id": "anakapalli",
+      "name": "Anakapalli, AP",
+      "state": "Andhra Pradesh",
+      "latitude": 17.6913,
+      "longitude": 83.0039,
+      "fallbackTempC": 30.1,
+      "fallbackHumidity": 71,
+      "fallbackWindKmh": 12.4,
+      "fallbackRainProb": 24
+    },
+    {
+      "id": "anantapur",
+      "name": "Anantapur, AP",
+      "state": "Andhra Pradesh",
+      "latitude": 14.6819,
+      "longitude": 77.6006,
+      "fallbackTempC": 31.6,
+      "fallbackHumidity": 48,
+      "fallbackWindKmh": 11.8,
+      "fallbackRainProb": 12
+    },
+    {
+      "id": "annamayya",
+      "name": "Annamayya (Rayachoti), AP",
+      "state": "Andhra Pradesh",
+      "latitude": 14.0587,
+      "longitude": 78.7517,
+      "fallbackTempC": 29.4,
+      "fallbackHumidity": 54,
+      "fallbackWindKmh": 9.8,
+      "fallbackRainProb": 15
+    },
+    {
+      "id": "bapatla",
+      "name": "Bapatla, AP",
+      "state": "Andhra Pradesh",
+      "latitude": 15.9044,
+      "longitude": 80.4675,
+      "fallbackTempC": 30.8,
+      "fallbackHumidity": 72,
+      "fallbackWindKmh": 13.5,
+      "fallbackRainProb": 26
+    },
+    {
+      "id": "chittoor",
+      "name": "Chittoor, AP",
+      "state": "Andhra Pradesh",
+      "latitude": 13.2172,
+      "longitude": 79.1003,
+      "fallbackTempC": 28.9,
+      "fallbackHumidity": 62,
+      "fallbackWindKmh": 9.2,
+      "fallbackRainProb": 18
+    },
+    {
+      "id": "konaseema",
+      "name": "Dr. B.R. Ambedkar Konaseema, AP",
+      "state": "Andhra Pradesh",
+      "latitude": 16.5787,
+      "longitude": 82.0061,
+      "fallbackTempC": 30.4,
+      "fallbackHumidity": 76,
+      "fallbackWindKmh": 12.8,
+      "fallbackRainProb": 30
+    },
+    {
+      "id": "east_godavari",
+      "name": "East Godavari (Rajahmundry), AP",
+      "state": "Andhra Pradesh",
+      "latitude": 17.0005,
+      "longitude": 81.8040,
+      "fallbackTempC": 30.6,
+      "fallbackHumidity": 70,
+      "fallbackWindKmh": 10.6,
+      "fallbackRainProb": 22
+    },
+    {
+      "id": "eluru",
+      "name": "Eluru, AP",
+      "state": "Andhra Pradesh",
+      "latitude": 16.7107,
+      "longitude": 81.0952,
+      "fallbackTempC": 31.1,
+      "fallbackHumidity": 68,
+      "fallbackWindKmh": 10.4,
+      "fallbackRainProb": 20
+    },
+    {
+      "id": "kakinada",
+      "name": "Kakinada, AP",
+      "state": "Andhra Pradesh",
+      "latitude": 16.9891,
+      "longitude": 82.2475,
+      "fallbackTempC": 30.2,
+      "fallbackHumidity": 75,
+      "fallbackWindKmh": 14.4,
+      "fallbackRainProb": 28
+    },
+    {
+      "id": "krishna",
+      "name": "Krishna (Machilipatnam), AP",
+      "state": "Andhra Pradesh",
+      "latitude": 16.1875,
+      "longitude": 81.1389,
+      "fallbackTempC": 30.5,
+      "fallbackHumidity": 74,
+      "fallbackWindKmh": 13.8,
+      "fallbackRainProb": 25
+    },
+    {
+      "id": "kurnool",
+      "name": "Kurnool, AP",
+      "state": "Andhra Pradesh",
+      "latitude": 15.8281,
+      "longitude": 78.0373,
+      "fallbackTempC": 32.0,
+      "fallbackHumidity": 50,
+      "fallbackWindKmh": 11.5,
+      "fallbackRainProb": 14
+    },
+    {
+      "id": "nandyal",
+      "name": "Nandyal, AP",
+      "state": "Andhra Pradesh",
+      "latitude": 15.4777,
+      "longitude": 78.4836,
+      "fallbackTempC": 31.4,
+      "fallbackHumidity": 53,
+      "fallbackWindKmh": 10.2,
+      "fallbackRainProb": 16
+    },
+    {
+      "id": "ntr_vijayawada",
+      "name": "NTR (Vijayawada), AP",
+      "state": "Andhra Pradesh",
+      "latitude": 16.5062,
+      "longitude": 80.6480,
+      "fallbackTempC": 31.3,
+      "fallbackHumidity": 65,
+      "fallbackWindKmh": 10.8,
+      "fallbackRainProb": 18
+    },
+    {
+      "id": "palnadu",
+      "name": "Palnadu (Narasaraopet), AP",
+      "state": "Andhra Pradesh",
+      "latitude": 16.2359,
+      "longitude": 80.0496,
+      "fallbackTempC": 31.8,
+      "fallbackHumidity": 60,
+      "fallbackWindKmh": 11.0,
+      "fallbackRainProb": 16
+    },
+    {
+      "id": "parvathipuram_manyam",
+      "name": "Parvathipuram Manyam, AP",
+      "state": "Andhra Pradesh",
+      "latitude": 18.7836,
+      "longitude": 83.4255,
+      "fallbackTempC": 28.4,
+      "fallbackHumidity": 70,
+      "fallbackWindKmh": 9.1,
+      "fallbackRainProb": 24
+    },
+    {
+      "id": "prakasam",
+      "name": "Prakasam (Ongole), AP",
+      "state": "Andhra Pradesh",
+      "latitude": 15.5057,
+      "longitude": 80.0499,
+      "fallbackTempC": 31.2,
+      "fallbackHumidity": 64,
+      "fallbackWindKmh": 12.0,
+      "fallbackRainProb": 20
+    },
+    {
+      "id": "spsr_nellore",
+      "name": "SPSR Nellore, AP",
+      "state": "Andhra Pradesh",
+      "latitude": 14.4426,
+      "longitude": 79.9865,
+      "fallbackTempC": 30.7,
+      "fallbackHumidity": 72,
+      "fallbackWindKmh": 13.0,
+      "fallbackRainProb": 32
+    },
+    {
+      "id": "sri_sathya_sai",
+      "name": "Sri Sathya Sai (Puttaparthi), AP",
+      "state": "Andhra Pradesh",
+      "latitude": 14.1670,
+      "longitude": 77.8090,
+      "fallbackTempC": 29.8,
+      "fallbackHumidity": 52,
+      "fallbackWindKmh": 10.5,
+      "fallbackRainProb": 14
+    },
+    {
+      "id": "srikakulam",
+      "name": "Srikakulam, AP",
+      "state": "Andhra Pradesh",
+      "latitude": 18.2949,
+      "longitude": 83.8938,
+      "fallbackTempC": 29.9,
+      "fallbackHumidity": 74,
+      "fallbackWindKmh": 13.2,
+      "fallbackRainProb": 28
+    },
+    {
+      "id": "tirupati",
+      "name": "Tirupati, AP",
+      "state": "Andhra Pradesh",
+      "latitude": 13.6288,
+      "longitude": 79.4192,
+      "fallbackTempC": 29.5,
+      "fallbackHumidity": 66,
+      "fallbackWindKmh": 10.1,
+      "fallbackRainProb": 22
+    },
+    {
+      "id": "visakhapatnam",
+      "name": "Visakhapatnam, AP",
+      "state": "Andhra Pradesh",
+      "latitude": 17.6868,
+      "longitude": 83.2185,
+      "fallbackTempC": 29.6,
+      "fallbackHumidity": 76,
+      "fallbackWindKmh": 15.2,
+      "fallbackRainProb": 30
+    },
+    {
+      "id": "vizianagaram",
+      "name": "Vizianagaram, AP",
+      "state": "Andhra Pradesh",
+      "latitude": 18.1067,
+      "longitude": 83.3956,
+      "fallbackTempC": 29.8,
+      "fallbackHumidity": 72,
+      "fallbackWindKmh": 11.4,
+      "fallbackRainProb": 24
+    },
+    {
+      "id": "west_godavari",
+      "name": "West Godavari (Bhimavaram), AP",
+      "state": "Andhra Pradesh",
+      "latitude": 16.5449,
+      "longitude": 81.5212,
+      "fallbackTempC": 30.6,
+      "fallbackHumidity": 74,
+      "fallbackWindKmh": 11.6,
+      "fallbackRainProb": 25
+    },
+    {
+      "id": "ysr_kadapa",
+      "name": "YSR Kadapa, AP",
+      "state": "Andhra Pradesh",
+      "latitude": 14.4673,
+      "longitude": 78.8242,
+      "fallbackTempC": 31.9,
+      "fallbackHumidity": 51,
+      "fallbackWindKmh": 10.9,
+      "fallbackRainProb": 14
+    },
+    {
+      "id": "hyderabad",
+      "name": "Hyderabad, TS",
+      "state": "Telangana",
+      "latitude": 17.385,
+      "longitude": 78.4867,
+      "fallbackTempC": 28.5,
+      "fallbackHumidity": 58,
+      "fallbackWindKmh": 9.5,
+      "fallbackRainProb": 15
+    },
+    {
+      "id": "warangal",
+      "name": "Warangal, TS",
+      "state": "Telangana",
+      "latitude": 17.9689,
+      "longitude": 79.5941,
+      "fallbackTempC": 30.2,
+      "fallbackHumidity": 62,
+      "fallbackWindKmh": 11.0,
+      "fallbackRainProb": 20
+    },
+    {
+      "id": "pune",
+      "name": "Pune, MH",
+      "state": "Maharashtra",
+      "latitude": 18.5204,
+      "longitude": 73.8567,
+      "fallbackTempC": 26.8,
+      "fallbackHumidity": 52,
+      "fallbackWindKmh": 8.4,
+      "fallbackRainProb": 10
+    },
+    {
+      "id": "nashik",
+      "name": "Nashik, MH",
+      "state": "Maharashtra",
+      "latitude": 19.9975,
+      "longitude": 73.7898,
+      "fallbackTempC": 25.4,
+      "fallbackHumidity": 49,
+      "fallbackWindKmh": 10.2,
+      "fallbackRainProb": 12
+    },
+    {
+      "id": "indore",
+      "name": "Indore, MP",
+      "state": "Madhya Pradesh",
+      "latitude": 22.7196,
+      "longitude": 75.8577,
+      "fallbackTempC": 24.6,
+      "fallbackHumidity": 46,
+      "fallbackWindKmh": 12.6,
+      "fallbackRainProb": 18
+    },
+    {
+      "id": "ludhiana",
+      "name": "Ludhiana, PB",
+      "state": "Punjab",
+      "latitude": 30.901,
+      "longitude": 75.8573,
+      "fallbackTempC": 19.5,
+      "fallbackHumidity": 60,
+      "fallbackWindKmh": 7.8,
+      "fallbackRainProb": 10
+    },
+    {
+      "id": "coimbatore",
+      "name": "Coimbatore, TN",
+      "state": "Tamil Nadu",
+      "latitude": 11.0168,
+      "longitude": 76.9558,
+      "fallbackTempC": 29.0,
+      "fallbackHumidity": 72,
+      "fallbackWindKmh": 19.5,
+      "fallbackRainProb": 55
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "mandi_guntur",
+      "name": "Guntur Mirchi Yard (Asia's Largest Chilli Market)",
+      "type": "Mandi",
+      "cityState": "Guntur, Andhra Pradesh",
+      "latitude": 16.2991,
+      "longitude": 80.4225,
+      "services": "Red Chilli, Cotton & Pulse trading, grading & cold storage access",
+      "openHours": "5:30 AM – 7:00 PM"
+    },
+    {
+      "id": "mandi_madanapalle",
+      "name": "Madanapalle Tomato APMC Market",
+      "type": "Mandi",
+      "cityState": "Annamayya, Andhra Pradesh",
+      "latitude": 13.5503,
+      "longitude": 78.5029,
+      "services": "Major Tomato, Groundnut & Mango wholesale bidding yard",
+      "openHours": "5:00 AM – 6:30 PM"
+    },
+    {
+      "id": "mandi_adoni_kurnool",
+      "name": "Adoni Cotton & Groundnut APMC Yard",
+      "type": "Mandi",
+      "cityState": "Kurnool, Andhra Pradesh",
+      "latitude": 15.6279,
+      "longitude": 77.2750,
+      "services": "Cotton lint, Groundnut pods, Bengal gram & Red gram auctions",
+      "openHours": "6:30 AM – 6:00 PM"
+    },
+    {
+      "id": "mandi_anantapur",
+      "name": "Anantapur Groundnut & Sweet Orange Market",
+      "type": "Mandi",
+      "cityState": "Anantapur, Andhra Pradesh",
+      "latitude": 14.6856,
+      "longitude": 77.5950,
+      "services": "Groundnut, Banana, Pomegranate & Sweet Lime trading hub",
+      "openHours": "6:00 AM – 6:00 PM"
+    },
+    {
+      "id": "kvk_vijayawada_ntr",
+      "name": "ANGRAU Regional Soil Lab & KVK Garikapadu",
+      "type": "Soil Lab & KVK",
+      "cityState": "NTR (Vijayawada), Andhra Pradesh",
+      "latitude": 16.5193,
+      "longitude": 80.6305,
+      "services": "Soil Health Card testing, Paddy & Chilli certified seeds, IPM clinic",
+      "openHours": "9:30 AM – 5:00 PM"
+    },
+    {
+      "id": "mandi_anakapalli",
+      "name": "Anakapalle Jaggery & Sugarcane Market",
+      "type": "Mandi",
+      "cityState": "Anakapalli, Andhra Pradesh",
+      "latitude": 17.6896,
+      "longitude": 83.0024,
+      "services": "Sugarcane jaggery auction, Paddy & Cashew trading hub",
+      "openHours": "6:00 AM – 6:00 PM"
+    },
+    {
+      "id": "cold_storage_rajahmundry",
+      "name": "Godavari Delta Paddy & Cold Storage Hub",
+      "type": "Cold Storage",
+      "cityState": "East Godavari, Andhra Pradesh",
+      "latitude": 17.0052,
+      "longitude": 81.7777,
+      "services": "Paddy drying yards, Banana & Vegetable cold rooms, seed testing",
+      "openHours": "6:00 AM – 8:00 PM"
+    },
+    {
+      "id": "kvk_tirupati",
+      "name": "RARS Tirupati Soil Testing & Seed Center",
+      "type": "Soil Lab & KVK",
+      "cityState": "Tirupati, Andhra Pradesh",
+      "latitude": 13.6249,
+      "longitude": 79.4068,
+      "services": "Groundnut & Sugarcane research, soil & water testing lab, bio-agents",
+      "openHours": "9:30 AM – 5:00 PM"
+    },
+    {
+      "id": "cold_storage_nellore",
+      "name": "Nellore Paddy & Pulse Cold Chain Warehouse",
+      "type": "Cold Storage",
+      "cityState": "SPSR Nellore, Andhra Pradesh",
+      "latitude": 14.4494,
+      "longitude": 79.9874,
+      "services": "Sona Masoori rice storage, Citrus cold rooms & farmer pledge loans",
+      "openHours": "6:00 AM – 7:30 PM"
+    },
+    {
+      "id": "mandi_warangal",
+      "name": "Enumamula APMC Grain & Cotton Mandi",
+      "type": "Mandi",
+      "cityState": "Warangal, Telangana",
+      "latitude": 17.9912,
+      "longitude": 79.6227,
+      "services": "Cotton, Paddy, Chilli & Turmeric live auctions with electronic weighing",
+      "openHours": "6:00 AM – 6:00 PM"
+    },
+    {
+      "id": "kvk_hyderabad",
+      "name": "ICAR-CRIDA & Soil Testing KVK Hub",
+      "type": "Soil Lab & KVK",
+      "cityState": "Hyderabad, Telangana",
+      "latitude": 17.3478,
+      "longitude": 78.5045,
+      "services": "Soil Health Card testing (pH, NPK, Zinc), dryland crop training & seeds",
+      "openHours": "9:30 AM – 5:00 PM"
+    },
+    {
+      "id": "mandi_nashik",
+      "name": "Lasalgaon & Nashik APMC Vegetable Mandi",
+      "type": "Mandi",
+      "cityState": "Nashik, Maharashtra",
+      "latitude": 20.1456,
+      "longitude": 74.2371,
+      "services": "Tomato, Onion, Grapes & Maize wholesale auction yard",
+      "openHours": "7:00 AM – 6:00 PM"
+    },
+    {
+      "id": "mandi_indore",
+      "name": "Devi Ahilyabai Holkar Krishi Upaj Mandi",
+      "type": "Mandi",
+      "cityState": "Indore, Madhya Pradesh",
+      "latitude": 22.6879,
+      "longitude": 75.8648,
+      "services": "Soybean, Wheat, Gram & Maize MSP procurement and open bidding",
+      "openHours": "6:30 AM – 6:30 PM"
+    },
+    {
+      "id": "mandi_ludhiana",
+      "name": "PAU Grain Market & Seed Hub",
+      "type": "Mandi",
+      "cityState": "Ludhiana, Punjab",
+      "latitude": 30.9041,
+      "longitude": 75.8066,
+      "services": "Wheat, Paddy MSP center, certified seeds & PAU agronomy clinic",
+      "openHours": "7:00 AM – 6:00 PM"
+    },
+    {
+      "id": "cold_storage_coimbatore",
+      "name": "Coimbatore Agri Cold Chain & TNAU Lab",
+      "type": "Cold Storage",
+      "cityState": "Coimbatore, Tamil Nadu",
+      "latitude": 11.0123,
+      "longitude": 76.9355,
+      "services": "Temperature-controlled produce storage, soil testing & bio-fertilizers",
+      "openHours": "8:00 AM – 7:00 PM"
+    }
+  ]
+}

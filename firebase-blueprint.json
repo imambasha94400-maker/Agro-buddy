@@ -1,0 +1,120 @@
+{
+  "entities": {
+    "CropPlan": {
+      "title": "CropPlan",
+      "description": "A farmer's active crop calendar plan with sowing date and completed growth stages.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "cropId": { "type": "string", "description": "Crop identifier from catalog" },
+        "cropName": { "type": "string", "description": "Display name of the crop" },
+        "plotName": { "type": "string", "description": "Field or plot name" },
+        "acres": { "type": "number", "description": "Cultivated area in acres" },
+        "sowingDateEpochMs": { "type": "integer", "description": "Sowing date in epoch milliseconds" },
+        "completedStages": { "type": "array", "description": "List of completed stage indices as strings" },
+        "notes": { "type": "string", "description": "Optional plot notes" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "cropId", "cropName", "plotName", "acres", "sowingDateEpochMs", "completedStages", "createdAt", "updatedAt"]
+    },
+    "KhataEntry": {
+      "title": "KhataEntry",
+      "description": "An income or expense ledger entry in Farm Khata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "entryType": { "type": "string", "enum": ["EXPENSE", "INCOME"], "description": "Ledger transaction direction" },
+        "category": { "type": "string", "description": "Expense or income category" },
+        "cropName": { "type": "string", "description": "Associated crop name" },
+        "amountInr": { "type": "number", "description": "Transaction amount in Indian Rupees" },
+        "entryDateEpochMs": { "type": "integer", "description": "Transaction date in epoch milliseconds" },
+        "note": { "type": "string", "description": "Optional note" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "entryType", "category", "cropName", "amountInr", "entryDateEpochMs", "createdAt", "updatedAt"]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "A saved Crop Doctor diagnosis, Soil Analyzer test, or custom field note.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "entryKind": { "type": "string", "enum": ["DIAGNOSIS", "SOIL_TEST", "FIELD_NOTE"], "description": "Kind of journal record" },
+        "plotName": { "type": "string", "description": "Field or plot name" },
+        "cropName": { "type": "string", "description": "Crop name" },
+        "title": { "type": "string", "description": "Headline of diagnosis or note" },
+        "severity": { "type": "string", "description": "Risk or health level label" },
+        "summary": { "type": "string", "description": "Observed symptoms or readings summary" },
+        "treatmentPlan": { "type": "string", "description": "Optional treatment or amendment plan" },
+        "recoveryStatus": { "type": "string", "enum": ["MONITORING", "TREATING", "RECOVERED"], "description": "Current treatment recovery status" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "entryKind", "plotName", "cropName", "title", "severity", "summary", "recoveryStatus", "createdAt", "updatedAt"]
+    },
+    "LivestockRecord": {
+      "title": "LivestockRecord",
+      "description": "A livestock herd or poultry flock record with vaccination due date and milk metrics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "animalType": { "type": "string", "enum": ["CATTLE", "BUFFALO", "GOAT", "POULTRY"], "description": "Livestock category" },
+        "tagName": { "type": "string", "description": "Animal or flock label" },
+        "count": { "type": "integer", "description": "Number of animals" },
+        "avgWeightKg": { "type": "number", "description": "Average body weight in kg" },
+        "dailyMilkLiters": { "type": "number", "description": "Daily milk yield in liters" },
+        "lastVaccineName": { "type": "string", "description": "Optional last vaccine name" },
+        "nextVaccineDueEpochMs": { "type": "integer", "description": "Next vaccination due date in epoch milliseconds" },
+        "healthNotes": { "type": "string", "description": "Optional health notes" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "animalType", "tagName", "count", "avgWeightKg", "dailyMilkLiters", "nextVaccineDueEpochMs", "createdAt", "updatedAt"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "District community post for equipment rentals, local mandi rates, or pest outbreak alerts.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Author Firebase Auth UID" },
+        "authorName": { "type": "string", "description": "Public farmer display name" },
+        "postType": { "type": "string", "enum": ["EQUIPMENT_RENTAL", "MANDI_RATE", "PEST_ALERT"], "description": "Category of community post" },
+        "district": { "type": "string", "description": "District name" },
+        "state": { "type": "string", "description": "State name" },
+        "title": { "type": "string", "description": "Short listing or alert headline" },
+        "details": { "type": "string", "description": "Detailed description" },
+        "priceOrRate": { "type": "string", "description": "Optional rental fee or mandi rate label" },
+        "locationNote": { "type": "string", "description": "Optional village or mandal landmark" },
+        "visibility": { "type": "string", "enum": ["DISTRICT"], "description": "Shared visibility scope" },
+        "status": { "type": "string", "enum": ["ACTIVE", "CLOSED"], "description": "Lifecycle status (CLOSED is terminal)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "authorName", "postType", "district", "state", "title", "details", "visibility", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/cropPlans/{planId}": {
+      "schema": { "$ref": "#/entities/CropPlan" },
+      "description": "Per-user crop calendar plans and stage checkoffs."
+    },
+    "/users/{userId}/khataEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/KhataEntry" },
+      "description": "Per-user Farm Khata expense and harvest income ledger entries."
+    },
+    "/users/{userId}/journalEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/JournalEntry" },
+      "description": "Per-user saved AI diagnoses, soil test reports, and field notes."
+    },
+    "/users/{userId}/livestock/{animalId}": {
+      "schema": { "$ref": "#/entities/LivestockRecord" },
+      "description": "Per-user livestock herd and vaccination records."
+    },
+    "/communityPosts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "District community board for equipment rentals, local mandi prices, and pest alerts."
+    }
+  }
+}

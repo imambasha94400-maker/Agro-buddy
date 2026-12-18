@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path
+        name="captured_leaf_photos"
+        path="leaf_photos/" />
+    <cache-path
+        name="captured_plant_seed_photos"
+        path="plant_seed_photos/" />
+    <cache-path
+        name="captured_label_photos"
+        path="label_photos/" />
+    <cache-path
+        name="farm_reports"
+        path="farm_reports/" />
+</paths>
