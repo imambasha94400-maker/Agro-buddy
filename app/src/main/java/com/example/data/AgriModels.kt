@@ -118,13 +118,64 @@ data class AgriLandmark(
     val openHours: String
 )
 
+data class SeedInfo(
+    val id: String,
+    val nameEn: String,
+    val nameHi: String,
+    val nameTe: String,
+    val emoji: String,
+    val cropGroup: String, // "Vegetable" | "Fruit" | "Cereal" | "Cash Crop" | "Pulse" | "Oilseed" | "Spice"
+    val varieties: String,
+    val seedType: String,
+    val seedRatePerAcre: String,
+    val germinationDays: String,
+    val daysToHarvest: String,
+    val sowingSeason: String,
+    val spacing: String,
+    val seedTreatment: String,
+    val idealTempC: String,
+    val expectedYield: String,
+    val storageTip: String
+) {
+    fun localizedName(language: AppLanguage): String = when (language) {
+        AppLanguage.ENGLISH -> nameEn
+        AppLanguage.HINDI -> nameHi
+        AppLanguage.TELUGU -> nameTe
+    }
+}
+
+data class ChemicalInfo(
+    val id: String,
+    val nameEn: String,
+    val nameHi: String,
+    val nameTe: String,
+    val category: String, // "Fungicide" | "Insecticide" | "Herbicide" | "Fertilizer" | "Micronutrient" | "Bio-Agent"
+    val formulation: String,
+    val modeOfAction: String,
+    val targetUse: String,
+    val dosagePerLiter: String,
+    val safeCrops: String,
+    val waitingPeriodPhi: String,
+    val mixingSafety: String, // "COMPATIBLE" | "CAUTION" | "RESTRICTED"
+    val safetyTips: String,
+    val organicAlternative: String
+) {
+    fun localizedName(language: AppLanguage): String = when (language) {
+        AppLanguage.ENGLISH -> nameEn
+        AppLanguage.HINDI -> nameHi
+        AppLanguage.TELUGU -> nameTe
+    }
+}
+
 data class AgriDataset(
     val soils: List<SoilProfile>,
     val crops: List<CropInfo>,
     val diseases: List<DiseaseReference>,
     val tips: List<FarmingTip>,
     val districts: List<AgriDistrict>,
-    val landmarks: List<AgriLandmark> = emptyList()
+    val landmarks: List<AgriLandmark> = emptyList(),
+    val seeds: List<SeedInfo> = emptyList(),
+    val chemicals: List<ChemicalInfo> = emptyList()
 )
 
 data class CropDiagnosisResult(

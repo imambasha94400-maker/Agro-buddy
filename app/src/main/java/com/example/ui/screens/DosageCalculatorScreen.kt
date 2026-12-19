@@ -234,7 +234,7 @@ fun DosageCalculatorScreen(
                                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                                             horizontalAlignment = Alignment.End
                                         ) {
-                                            Text("Est. Input Cost", style = MaterialTheme.typography.labelSmall, color = AiOnObsidianMuted)
+                                            Text("Estimated Input Cost", style = MaterialTheme.typography.labelSmall, color = AiOnObsidianMuted)
                                             Text(
                                                 text = "₹${dosage.totalInputCostInr}",
                                                 style = MaterialTheme.typography.titleMedium,
@@ -253,7 +253,7 @@ fun DosageCalculatorScreen(
                                     DosageMetricTile(
                                         label = "Seed Quantity",
                                         value = "${"%.1f".format(dosage.seedKg)} kg",
-                                        sub = "Est. ₹${dosage.estimatedSeedCostInr}",
+                                        sub = "Estimated ₹${dosage.estimatedSeedCostInr}",
                                         accent = AiMintGlow,
                                         modifier = Modifier.weight(1f)
                                     )

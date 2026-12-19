@@ -131,7 +131,58 @@ class AgriDataRepository(private val context: Context) {
             emptyList()
         }
 
-        return AgriDataset(soils, crops, diseases, tips, districts, landmarks)
+        val seedsArray = root.optJSONArray("seeds")
+        val seeds = if (seedsArray != null) {
+            seedsArray.toObjectList().map { obj ->
+                SeedInfo(
+                    id = obj.getString("id"),
+                    nameEn = obj.getString("nameEn"),
+                    nameHi = obj.getString("nameHi"),
+                    nameTe = obj.getString("nameTe"),
+                    emoji = obj.optString("emoji", "🌱"),
+                    cropGroup = obj.getString("cropGroup"),
+                    varieties = obj.getString("varieties"),
+                    seedType = obj.getString("seedType"),
+                    seedRatePerAcre = obj.getString("seedRatePerAcre"),
+                    germinationDays = obj.getString("germinationDays"),
+                    daysToHarvest = obj.getString("daysToHarvest"),
+                    sowingSeason = obj.getString("sowingSeason"),
+                    spacing = obj.getString("spacing"),
+                    seedTreatment = obj.getString("seedTreatment"),
+                    idealTempC = obj.getString("idealTempC"),
+                    expectedYield = obj.getString("expectedYield"),
+                    storageTip = obj.getString("storageTip")
+                )
+            }
+        } else {
+            emptyList()
+        }
+
+        val chemicalsArray = root.optJSONArray("chemicals")
+        val chemicals = if (chemicalsArray != null) {
+            chemicalsArray.toObjectList().map { obj ->
+                ChemicalInfo(
+                    id = obj.getString("id"),
+                    nameEn = obj.getString("nameEn"),
+                    nameHi = obj.getString("nameHi"),
+                    nameTe = obj.getString("nameTe"),
+                    category = obj.getString("category"),
+                    formulation = obj.getString("formulation"),
+                    modeOfAction = obj.getString("modeOfAction"),
+                    targetUse = obj.getString("targetUse"),
+                    dosagePerLiter = obj.getString("dosagePerLiter"),
+                    safeCrops = obj.getString("safeCrops"),
+                    waitingPeriodPhi = obj.getString("waitingPeriodPhi"),
+                    mixingSafety = obj.optString("mixingSafety", "CAUTION"),
+                    safetyTips = obj.getString("safetyTips"),
+                    organicAlternative = obj.getString("organicAlternative")
+                )
+            }
+        } else {
+            emptyList()
+        }
+
+        return AgriDataset(soils, crops, diseases, tips, districts, landmarks, seeds, chemicals)
     }
 
     fun analyzeSoil(

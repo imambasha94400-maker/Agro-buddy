@@ -50,7 +50,13 @@ val COMMON_TANK_MIX_PRESETS = listOf(
     TankMixPresetPair("tm_3", "Copper Oxychloride + Urea", "Copper Oxychloride 50% WP", "Foliar Urea"),
     TankMixPresetPair("tm_4", "Sulphur + Neem/Mineral Oil", "Wettable Sulphur 80% WP", "Neem / Horticultural Oil"),
     TankMixPresetPair("tm_5", "Bordeaux + Chlorpyrifos", "Bordeaux Mixture (Alkaline)", "Chlorpyrifos 20% EC"),
-    TankMixPresetPair("tm_6", "Trichoderma + Chemical Fungicide", "Trichoderma viride (Bio)", "Carbendazim / Copper Fungicide")
+    TankMixPresetPair("tm_6", "Trichoderma + Chemical Fungicide", "Trichoderma viride (Bio)", "Carbendazim / Copper Fungicide"),
+    TankMixPresetPair("tm_7", "Calcium Nitrate + 0-52-34", "Calcium Nitrate", "Mono Potassium Phosphate (0-52-34)"),
+    TankMixPresetPair("tm_8", "Calcium Nitrate + Boron", "Calcium Nitrate", "Solubor / Chelated Boron"),
+    TankMixPresetPair("tm_9", "Emamectin + Mancozeb", "Emamectin Benzoate 5% SG", "Mancozeb 75% WP"),
+    TankMixPresetPair("tm_10", "Chlorantraniliprole + Azoxystrobin", "Chlorantraniliprole 18.5% SC", "Azoxystrobin 23% SC"),
+    TankMixPresetPair("tm_11", "Copper + Streptocycline", "Copper Oxychloride 50% WP", "Streptocycline (Bactericide)"),
+    TankMixPresetPair("tm_12", "Glyphosate + Muddy Water", "Glyphosate 41% SL", "Hard / Muddy Canal Water")
 )
 
 class TankMixScannerAiService {

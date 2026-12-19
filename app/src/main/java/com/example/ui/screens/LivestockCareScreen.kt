@@ -63,6 +63,7 @@ import com.example.data.LivestockRecord
 import com.example.ui.AiTextState
 import com.example.ui.CloudUiState
 import com.example.ui.components.AgriSubScreenHeader
+import com.example.ui.components.AiErrorActionCard
 import com.example.ui.components.AiSparkleBadge
 import com.example.ui.components.ReadAloudButton
 import com.example.ui.components.SectionHeadingRow
@@ -557,9 +558,16 @@ fun LivestockCareScreen(
                                 }
                             }
                             is AiTextState.Error -> item {
-                                Surface(shape = RoundedCornerShape(16.dp), color = DangerContainer) {
-                                    Text(livestockAiState.message, modifier = Modifier.padding(14.dp), color = Color(0xFF7F1D1D))
-                                }
+                                AiErrorActionCard(
+                                    title = "Vet AI Unavailable",
+                                    message = livestockAiState.message,
+                                    retryLabel = "Retry AI Guidance",
+                                    onRetry = if (symptomInput.isNotBlank()) {
+                                        { onAskVetAi(vetAnimalType, symptomInput) }
+                                    } else {
+                                        null
+                                    }
+                                )
                             }
                         }
                     }

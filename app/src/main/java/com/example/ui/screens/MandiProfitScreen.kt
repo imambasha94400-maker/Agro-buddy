@@ -545,7 +545,7 @@ fun MandiProfitScreen(
                                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                                 ) {
                                     ProfitStatBox(
-                                        label = "Est. Yield",
+                                        label = "Estimated Yield",
                                         value = "${"%.1f".format(totalYield)} qtl",
                                         modifier = Modifier.weight(1f)
                                     )

@@ -117,7 +117,7 @@ fun CropCalendarScreen(
     ) {
         AgriSubScreenHeader(
             title = "Crop Calendar & Reminders",
-            subtitle = "Sowing-to-harvest stage schedule synced to your cloud account",
+            subtitle = "Sowing-to-harvest stage schedule saved on your device",
             icon = Icons.Default.CalendarMonth,
             language = language,
             onBackToHome = onBackToHome,

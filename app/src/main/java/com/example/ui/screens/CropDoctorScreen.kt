@@ -84,6 +84,7 @@ import com.example.data.DiseaseReference
 import com.example.ui.AppStrings
 import com.example.ui.DiagnosisUiState
 import com.example.ui.components.AgriSubScreenHeader
+import com.example.ui.components.AiErrorActionCard
 import com.example.ui.components.AiSparkleBadge
 import com.example.ui.components.AiViewfinderOverlay
 import com.example.ui.components.ReadAloudButton
@@ -467,50 +468,12 @@ fun CropDoctorScreen(
 
                     is DiagnosisUiState.Error -> {
                         item {
-                            Card(
-                                shape = RoundedCornerShape(24.dp),
-                                colors = CardDefaults.cardColors(containerColor = DangerContainer),
-                                border = BorderStroke(1.dp, TerracottaRed.copy(alpha = 0.4f))
-                            ) {
-                                Column(
-                                    modifier = Modifier.padding(18.dp),
-                                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                                ) {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Icon(
-                                            imageVector = Icons.Default.ErrorOutline,
-                                            contentDescription = "Analysis error",
-                                            tint = TerracottaRed,
-                                            modifier = Modifier.size(26.dp)
-                                        )
-                                        Spacer(modifier = Modifier.width(8.dp))
-                                        Text(
-                                            text = "Could Not Complete AI Scan",
-                                            style = MaterialTheme.typography.titleMedium,
-                                            color = Color(0xFF7F1D1D),
-                                            fontWeight = FontWeight.Bold
-                                        )
-                                    }
-                                    Text(
-                                        text = diagnosisState.message,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = Color(0xFF7F1D1D)
-                                    )
-                                    Button(
-                                        onClick = onRetryDiagnosis,
-                                        shape = RoundedCornerShape(50),
-                                        colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary)
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Default.Refresh,
-                                            contentDescription = null,
-                                            modifier = Modifier.size(18.dp)
-                                        )
-                                        Spacer(modifier = Modifier.width(6.dp))
-                                        Text("Retry AI Analysis")
-                                    }
-                                }
-                            }
+                            AiErrorActionCard(
+                                title = "Could Not Complete AI Scan",
+                                message = diagnosisState.message,
+                                retryLabel = "Retry AI Analysis",
+                                onRetry = onRetryDiagnosis
+                            )
                         }
                     }
 

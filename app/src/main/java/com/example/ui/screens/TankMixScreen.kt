@@ -77,6 +77,7 @@ import com.example.ai.COMMON_TANK_MIX_PRESETS
 import com.example.data.AppLanguage
 import com.example.data.TankMixResult
 import com.example.ui.TankMixUiState
+import com.example.ui.components.AiErrorActionCard
 import com.example.ui.components.AiSparkleBadge
 import com.example.ui.components.AiViewfinderOverlay
 import com.example.ui.components.AgriSubScreenHeader
@@ -476,29 +477,21 @@ fun TankMixScreen(
 
                     is TankMixUiState.Error -> {
                         item {
-                            Card(
-                                shape = RoundedCornerShape(22.dp),
-                                colors = CardDefaults.cardColors(containerColor = DangerContainer),
-                                border = BorderStroke(1.dp, TerracottaRed.copy(alpha = 0.5f))
-                            ) {
-                                Column(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(16.dp),
-                                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                                ) {
-                                    Text(
-                                        text = "Could Not Complete Check",
-                                        style = MaterialTheme.typography.titleMedium,
-                                        fontWeight = FontWeight.Bold,
-                                        color = TerracottaRed
-                                    )
-                                    Text(
-                                        text = tankMixState.message,
-                                        style = MaterialTheme.typography.bodySmall
-                                    )
+                            val retryAction: (() -> Unit)? = when {
+                                selectedLabelUri != null -> {
+                                    { onScanLabel(selectedLabelUri, chemicalB.ifBlank { null }, cropContext.ifBlank { null }) }
                                 }
+                                chemicalA.isNotBlank() && chemicalB.isNotBlank() -> {
+                                    { onCheckPair(chemicalA, chemicalB, cropContext.ifBlank { null }) }
+                                }
+                                else -> null
                             }
+                            AiErrorActionCard(
+                                title = "Could Not Complete Check",
+                                message = tankMixState.message,
+                                retryLabel = "Retry Check",
+                                onRetry = retryAction
+                            )
                         }
                     }
 

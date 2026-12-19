@@ -154,7 +154,7 @@ fun GovtSchemesScreen(
             .background(MaterialTheme.colorScheme.background)
     ) {
         AgriSubScreenHeader(
-            title = "Kisan Govt Schemes & Reminders",
+            title = "Kisan Government Schemes & Reminders",
             subtitle = "Release timings, subsidies & reminders for ${selectedDistrict.state}",
             icon = Icons.Default.AccountBalance,
             language = language,

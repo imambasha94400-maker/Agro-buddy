@@ -1,5 +1,6 @@
 package com.example
 
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -95,6 +96,12 @@ class MainActivity : ComponentActivity() {
                 KrishiMitraApp()
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        configureAppCheck(this, intent)
     }
 }
 
@@ -299,6 +306,8 @@ fun KrishiMitraApp(
             val cropId = backStackEntry.arguments?.getString("cropId")
             CropEncyclopediaScreen(
                 crops = viewModel.dataset.crops,
+                seeds = viewModel.dataset.seeds,
+                chemicals = viewModel.dataset.chemicals,
                 initialCropId = cropId,
                 language = language,
                 speakingId = speakingId,

@@ -291,7 +291,7 @@ object FarmReportExporter {
         // Section 3: Kisan Schemes
         if (input.includeSchemeReminders) {
             ensureSpace(50f)
-            canvas.drawText("3. Kisan Govt Scheme Reminders", margin, y, sectionPaint)
+            canvas.drawText("3. Kisan Government Scheme Reminders", margin, y, sectionPaint)
             y += 16f
             val active = input.schemeReminders.filter { !it.isCompleted }
             if (active.isEmpty()) {

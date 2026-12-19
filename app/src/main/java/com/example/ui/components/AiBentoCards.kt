@@ -775,7 +775,7 @@ fun SoilAndCropGuideBentoRow(
                         color = EmeraldContainer
                     ) {
                         Text(
-                            text = "10 Crops",
+                            text = "70+ Items",
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                             style = MaterialTheme.typography.labelSmall,
                             color = OnEmeraldContainer,
@@ -788,7 +788,7 @@ fun SoilAndCropGuideBentoRow(
 
                 // Visual crop icon cluster
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf("🌾", "🌶️", "🍅", "🥜").forEach { emoji ->
+                    listOf("🍅", "🥭", "🧅", "🍇").forEach { emoji ->
                         Surface(
                             shape = CircleShape,
                             color = MaterialTheme.colorScheme.surfaceVariant,
@@ -812,7 +812,7 @@ fun SoilAndCropGuideBentoRow(
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = "NPK, seed rate & harvest",
+                        text = "Produce, seeds & chemicals",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,

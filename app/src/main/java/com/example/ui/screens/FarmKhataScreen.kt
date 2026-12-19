@@ -101,7 +101,7 @@ fun FarmKhataScreen(
     var noteText by remember { mutableStateOf("") }
 
     val expenseCategories = listOf("Seeds", "Fertilizer", "Pesticide", "Labor", "Diesel / Tractor", "Irrigation", "Transport")
-    val incomeCategories = listOf("Mandi Sale", "Direct Buyer", "Govt Subsidy", "Dairy / Allied")
+    val incomeCategories = listOf("Mandi Sale", "Direct Buyer", "Government Subsidy", "Dairy / Allied")
     val activeCategories = if (entryType == "INCOME") incomeCategories else expenseCategories
     val dateFmt = remember { SimpleDateFormat("dd MMM yyyy", Locale.getDefault()) }
 

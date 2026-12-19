@@ -77,6 +77,7 @@ import com.example.data.AppLanguage
 import com.example.data.VoiceChatTurn
 import com.example.ui.AiTextState
 import com.example.ui.components.AgriSubScreenHeader
+import com.example.ui.components.AiErrorActionCard
 import com.example.ui.components.AiSparkleBadge
 import com.example.ui.components.ReadAloudButton
 import com.example.ui.theme.AiCyanGlow
@@ -457,19 +458,13 @@ fun VoiceAssistantScreen(
 
                     if (voiceAiState is AiTextState.Error) {
                         item {
-                            Surface(
-                                shape = RoundedCornerShape(16.dp),
-                                color = DangerContainer
-                            ) {
-                                Text(
-                                    text = voiceAiState.message,
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(14.dp),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = TerracottaRed
-                                )
-                            }
+                            val lastQuestion = voiceTurns.lastOrNull { it.isUser }?.text
+                            AiErrorActionCard(
+                                title = "Voice AI Unavailable",
+                                message = voiceAiState.message,
+                                retryLabel = "Retry Question",
+                                onRetry = lastQuestion?.let { q -> { onAskVoiceQuestion(q, autoSpeak) } }
+                            )
                         }
                     }
                 }

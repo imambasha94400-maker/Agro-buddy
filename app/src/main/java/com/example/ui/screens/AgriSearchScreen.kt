@@ -72,6 +72,7 @@ import com.example.ui.LiveSearchUiState
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.material.icons.filled.AutoAwesome
 import com.example.ui.components.AgriSubScreenHeader
+import com.example.ui.components.AiErrorActionCard
 import com.example.ui.components.AiSparkleBadge
 import com.example.ui.components.ReadAloudButton
 import com.example.ui.components.SectionHeadingRow
@@ -395,60 +396,17 @@ fun AgriSearchScreen(
 
                     is LiveSearchUiState.Error -> {
                         item {
-                            Card(
-                                shape = RoundedCornerShape(24.dp),
-                                colors = CardDefaults.cardColors(containerColor = DangerContainer),
-                                border = BorderStroke(1.dp, TerracottaRed.copy(alpha = 0.4f))
-                            ) {
-                                Column(
-                                    modifier = Modifier.padding(18.dp),
-                                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                                ) {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Icon(
-                                            imageVector = Icons.Default.ErrorOutline,
-                                            contentDescription = "Search error",
-                                            tint = TerracottaRed,
-                                            modifier = Modifier.size(24.dp)
-                                        )
-                                        Spacer(modifier = Modifier.width(8.dp))
-                                        Text(
-                                            text = "Live Search Interrupted",
-                                            style = MaterialTheme.typography.titleMedium,
-                                            color = Color(0xFF7F1D1D),
-                                            fontWeight = FontWeight.Bold
-                                        )
-                                    }
-                                    Text(
-                                        text = searchState.message,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = Color(0xFF7F1D1D)
-                                    )
-                                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                        Button(
-                                            onClick = { onSubmitSearch(searchState.query) },
-                                            shape = RoundedCornerShape(50),
-                                            colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary)
-                                        ) {
-                                            Icon(
-                                                imageVector = Icons.Default.Refresh,
-                                                contentDescription = null,
-                                                modifier = Modifier.size(18.dp)
-                                            )
-                                            Spacer(modifier = Modifier.width(6.dp))
-                                            Text("Retry")
-                                        }
-                                        OutlinedButton(
-                                            onClick = {
-                                                MapsLauncher.openGoogleWebSearch(context, searchState.query)
-                                            },
-                                            shape = RoundedCornerShape(50)
-                                        ) {
-                                            Text("Open Google.com")
-                                        }
-                                    }
+                            AiErrorActionCard(
+                                title = "Live Search Interrupted",
+                                message = searchState.message,
+                                retryLabel = "Retry",
+                                onRetry = { onSubmitSearch(searchState.query) },
+                                secondaryActionLabel = "Search on Google",
+                                onSecondaryAction = {
+                                    val opened = MapsLauncher.openGoogleWebSearch(context, searchState.query)
+                                    launchFeedback = if (opened) null else "No browser available to open Google Search."
                                 }
-                            }
+                            )
                         }
                     }
 
@@ -587,26 +545,42 @@ private fun GroundedAnswerCard(
             ) {
                 Surface(
                     shape = RoundedCornerShape(50),
-                    color = SkyContainer
+                    color = if (answer.isLiveWebGrounded) SkyContainer else AmberContainer
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Verified,
-                            contentDescription = "Google Search Grounded",
-                            tint = SkyBlue,
+                            imageVector = if (answer.isLiveWebGrounded) Icons.Default.Verified else Icons.Default.AutoAwesome,
+                            contentDescription = if (answer.isLiveWebGrounded) "Grounded with Google Search" else "AI Agricultural Answer",
+                            tint = if (answer.isLiveWebGrounded) SkyBlue else WarmAmberDark,
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "Grounded with Google Search",
+                            text = if (answer.isLiveWebGrounded) "Grounded with Google Search" else "AI Agricultural Answer",
                             style = MaterialTheme.typography.labelMedium,
-                            color = SkyBlue,
+                            color = if (answer.isLiveWebGrounded) SkyBlue else OnAmberContainer,
                             fontWeight = FontWeight.Bold
                         )
                     }
+                }
+            }
+
+            if (!answer.groundingNote.isNullOrBlank()) {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = AmberContainer.copy(alpha = 0.65f)
+                ) {
+                    Text(
+                        text = answer.groundingNote,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(10.dp),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = OnAmberContainer
+                    )
                 }
             }
 

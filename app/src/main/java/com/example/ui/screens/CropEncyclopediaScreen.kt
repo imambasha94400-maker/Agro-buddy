@@ -28,8 +28,10 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Agriculture
 import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Science
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Spa
 import androidx.compose.material.icons.filled.Terrain
 import androidx.compose.material.icons.filled.Thermostat
@@ -41,10 +43,14 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -61,11 +67,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.AppLanguage
+import com.example.data.ChemicalInfo
 import com.example.data.CropInfo
+import com.example.data.SeedInfo
 import com.example.ui.AppStrings
 import com.example.ui.components.AgriSubScreenHeader
 import com.example.ui.components.ReadAloudButton
 import com.example.ui.components.parseHexColor
+import com.example.ui.theme.AiMintGlow
+import com.example.ui.theme.AiObsidian
+import com.example.ui.theme.AiOnObsidian
 import com.example.ui.theme.AmberContainer
 import com.example.ui.theme.EmeraldContainer
 import com.example.ui.theme.EmeraldPrimary
@@ -77,9 +88,17 @@ import com.example.ui.theme.SkyContainer
 import com.example.ui.theme.SoilBrown
 import com.example.ui.theme.WarmAmberDark
 
+private enum class EncyclopediaTab(val label: String) {
+    CROPS("Crops & Fruits"),
+    SEEDS("Seeds"),
+    CHEMICALS("Chemicals")
+}
+
 @Composable
 fun CropEncyclopediaScreen(
     crops: List<CropInfo>,
+    seeds: List<SeedInfo> = emptyList(),
+    chemicals: List<ChemicalInfo> = emptyList(),
     initialCropId: String?,
     language: AppLanguage,
     speakingId: String?,
@@ -91,13 +110,63 @@ fun CropEncyclopediaScreen(
     var selectedCrop by remember(initialCropId, crops) {
         mutableStateOf(crops.find { it.id == initialCropId })
     }
+    var activeTab by remember { mutableStateOf(EncyclopediaTab.CROPS) }
+    var searchQuery by remember { mutableStateOf("") }
     var selectedCategory by remember { mutableStateOf("All") }
+    var selectedSeedGroup by remember { mutableStateOf("All") }
+    var selectedChemicalCategory by remember { mutableStateOf("All") }
 
     val categories = remember(crops) {
         listOf("All") + crops.map { it.category }.distinct()
     }
-    val filteredCrops = remember(crops, selectedCategory) {
-        if (selectedCategory == "All") crops else crops.filter { it.category == selectedCategory }
+    val seedGroups = remember(seeds) {
+        listOf("All") + seeds.map { it.cropGroup }.distinct()
+    }
+    val chemicalCategories = remember(chemicals) {
+        listOf("All") + chemicals.map { it.category }.distinct()
+    }
+
+    val filteredCrops = remember(crops, selectedCategory, searchQuery) {
+        val q = searchQuery.trim()
+        crops.filter { crop ->
+            val catOk = selectedCategory == "All" || crop.category == selectedCategory
+            val qOk = q.isEmpty() ||
+                crop.nameEn.contains(q, ignoreCase = true) ||
+                crop.nameHi.contains(q, ignoreCase = true) ||
+                crop.nameTe.contains(q, ignoreCase = true) ||
+                crop.category.contains(q, ignoreCase = true) ||
+                crop.season.contains(q, ignoreCase = true)
+            catOk && qOk
+        }
+    }
+
+    val filteredSeeds = remember(seeds, selectedSeedGroup, searchQuery) {
+        val q = searchQuery.trim()
+        seeds.filter { seed ->
+            val grpOk = selectedSeedGroup == "All" || seed.cropGroup == selectedSeedGroup
+            val qOk = q.isEmpty() ||
+                seed.nameEn.contains(q, ignoreCase = true) ||
+                seed.nameHi.contains(q, ignoreCase = true) ||
+                seed.nameTe.contains(q, ignoreCase = true) ||
+                seed.varieties.contains(q, ignoreCase = true) ||
+                seed.cropGroup.contains(q, ignoreCase = true)
+            grpOk && qOk
+        }
+    }
+
+    val filteredChemicals = remember(chemicals, selectedChemicalCategory, searchQuery) {
+        val q = searchQuery.trim()
+        chemicals.filter { chem ->
+            val catOk = selectedChemicalCategory == "All" || chem.category == selectedChemicalCategory
+            val qOk = q.isEmpty() ||
+                chem.nameEn.contains(q, ignoreCase = true) ||
+                chem.nameHi.contains(q, ignoreCase = true) ||
+                chem.nameTe.contains(q, ignoreCase = true) ||
+                chem.category.contains(q, ignoreCase = true) ||
+                chem.targetUse.contains(q, ignoreCase = true) ||
+                chem.safeCrops.contains(q, ignoreCase = true)
+            catOk && qOk
+        }
     }
 
     if (selectedCrop != null) {
@@ -116,7 +185,7 @@ fun CropEncyclopediaScreen(
             subtitle = if (selectedCrop != null) {
                 "${selectedCrop!!.season} • ${selectedCrop!!.category} Farming Calendar"
             } else {
-                "Soil, NPK fertilizer schedule, irrigation stages & harvest calendar"
+                "${crops.size} crops & fruits • ${seeds.size} seeds • ${chemicals.size} chemicals"
             },
             icon = Icons.Default.MenuBook,
             language = language,
@@ -137,90 +206,268 @@ fun CropEncyclopediaScreen(
                     contentPadding = PaddingValues(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
+                    // Segmented Tab Switcher: Crops & Fruits | Seeds | Chemicals
                     item {
-                        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            items(categories) { category ->
-                                FilterChip(
-                                    selected = selectedCategory == category,
-                                    onClick = { selectedCategory = category },
-                                    label = { Text(category) },
-                                    shape = RoundedCornerShape(50),
-                                    colors = FilterChipDefaults.filterChipColors(
-                                        selectedContainerColor = EmeraldPrimary,
-                                        selectedLabelColor = Color.White
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            EncyclopediaTab.entries.forEach { tab ->
+                                val selected = activeTab == tab
+                                val count = when (tab) {
+                                    EncyclopediaTab.CROPS -> crops.size
+                                    EncyclopediaTab.SEEDS -> seeds.size
+                                    EncyclopediaTab.CHEMICALS -> chemicals.size
+                                }
+                                Surface(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .minimumInteractiveComponentSize()
+                                        .clip(RoundedCornerShape(16.dp))
+                                        .clickable { activeTab = tab }
+                                        .testTag("encyclopedia_tab_${tab.name.lowercase()}"),
+                                    shape = RoundedCornerShape(16.dp),
+                                    color = if (selected) AiObsidian else MaterialTheme.colorScheme.surface,
+                                    border = BorderStroke(
+                                        1.dp,
+                                        if (selected) AiMintGlow else MaterialTheme.colorScheme.outline
                                     )
-                                )
+                                ) {
+                                    Column(
+                                        modifier = Modifier.padding(vertical = 10.dp, horizontal = 6.dp),
+                                        horizontalAlignment = Alignment.CenterHorizontally
+                                    ) {
+                                        Text(
+                                            text = tab.label,
+                                            style = MaterialTheme.typography.labelLarge,
+                                            color = if (selected) AiOnObsidian else MaterialTheme.colorScheme.onSurface,
+                                            fontWeight = FontWeight.Bold,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                        Text(
+                                            text = "$count items",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = if (selected) AiMintGlow else MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
 
-                    items(filteredCrops, key = { it.id }) { crop ->
-                        val accent = parseHexColor(crop.accentHex)
-                        Card(
+                    // Search Bar
+                    item {
+                        val hintText = when (activeTab) {
+                            EncyclopediaTab.CROPS -> "Search vegetables, fruits, cereals..."
+                            EncyclopediaTab.SEEDS -> "Search seed varieties (e.g., Arka Rakshak, Teja)..."
+                            EncyclopediaTab.CHEMICALS -> "Search chemicals, pests, or bio-agents..."
+                        }
+                        OutlinedTextField(
+                            value = searchQuery,
+                            onValueChange = { searchQuery = it },
+                            placeholder = { Text(hintText, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                            leadingIcon = {
+                                Icon(Icons.Default.Search, contentDescription = "Search", tint = EmeraldPrimary)
+                            },
+                            trailingIcon = {
+                                if (searchQuery.isNotEmpty()) {
+                                    IconButton(onClick = { searchQuery = "" }) {
+                                        Icon(Icons.Default.Close, contentDescription = "Clear search")
+                                    }
+                                }
+                            },
+                            singleLine = true,
+                            shape = RoundedCornerShape(18.dp),
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedContainerColor = MaterialTheme.colorScheme.surface,
+                                unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                                focusedBorderColor = EmeraldPrimary,
+                                unfocusedBorderColor = MaterialTheme.colorScheme.outline
+                            ),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(22.dp))
-                                .clickable { selectedCrop = crop }
-                                .testTag("crop_card_${crop.id}"),
-                            shape = RoundedCornerShape(22.dp),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                            border = BorderStroke(1.2.dp, accent.copy(alpha = 0.25f)),
-                            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(16.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(60.dp)
-                                        .clip(RoundedCornerShape(18.dp))
-                                        .background(accent.copy(alpha = 0.14f)),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Text(text = crop.emoji, fontSize = 32.sp)
+                                .testTag("encyclopedia_search_input")
+                        )
+                    }
+
+                    when (activeTab) {
+                        EncyclopediaTab.CROPS -> {
+                            item {
+                                CatalogFilterChipsRow(
+                                    options = categories,
+                                    selected = selectedCategory,
+                                    onSelect = { selectedCategory = it }
+                                )
+                            }
+
+                            if (filteredCrops.isEmpty()) {
+                                item {
+                                    Surface(
+                                        shape = RoundedCornerShape(18.dp),
+                                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Text(
+                                            text = "No matching crops found. Try clearing search or choosing 'All'.",
+                                            modifier = Modifier.padding(16.dp),
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
                                 }
-                                Spacer(modifier = Modifier.width(14.dp))
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = crop.localizedName(language),
-                                        style = MaterialTheme.typography.titleLarge,
-                                        fontWeight = FontWeight.Bold,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                    Spacer(modifier = Modifier.height(4.dp))
-                                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                        Surface(
-                                            shape = RoundedCornerShape(50),
-                                            color = EmeraldContainer
+                            } else {
+                                items(filteredCrops, key = { it.id }) { crop ->
+                                    val accent = parseHexColor(crop.accentHex)
+                                    Card(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .clip(RoundedCornerShape(22.dp))
+                                            .clickable { selectedCrop = crop }
+                                            .testTag("crop_card_${crop.id}"),
+                                        shape = RoundedCornerShape(22.dp),
+                                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                                        border = BorderStroke(1.2.dp, accent.copy(alpha = 0.25f)),
+                                        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                                    ) {
+                                        Row(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(16.dp),
+                                            verticalAlignment = Alignment.CenterVertically
                                         ) {
-                                            Text(
-                                                text = crop.season,
-                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                                                style = MaterialTheme.typography.labelSmall,
-                                                color = OnEmeraldContainer
-                                            )
-                                        }
-                                        Surface(
-                                            shape = RoundedCornerShape(50),
-                                            color = AmberContainer
-                                        ) {
-                                            Text(
-                                                text = "pH ${crop.minPh}–${crop.maxPh}",
-                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                                                style = MaterialTheme.typography.labelSmall,
-                                                color = OnAmberContainer
-                                            )
+                                            Box(
+                                                modifier = Modifier
+                                                    .size(60.dp)
+                                                    .clip(RoundedCornerShape(18.dp))
+                                                    .background(accent.copy(alpha = 0.14f)),
+                                                contentAlignment = Alignment.Center
+                                            ) {
+                                                Text(text = crop.emoji, fontSize = 32.sp)
+                                            }
+                                            Spacer(modifier = Modifier.width(14.dp))
+                                            Column(modifier = Modifier.weight(1f)) {
+                                                Text(
+                                                    text = crop.localizedName(language),
+                                                    style = MaterialTheme.typography.titleLarge,
+                                                    fontWeight = FontWeight.Bold,
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis
+                                                )
+                                                Spacer(modifier = Modifier.height(4.dp))
+                                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                                    Surface(
+                                                        shape = RoundedCornerShape(50),
+                                                        color = EmeraldContainer
+                                                    ) {
+                                                        Text(
+                                                            text = crop.category,
+                                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                                                            style = MaterialTheme.typography.labelSmall,
+                                                            color = OnEmeraldContainer,
+                                                            fontWeight = FontWeight.SemiBold
+                                                        )
+                                                    }
+                                                    Surface(
+                                                        shape = RoundedCornerShape(50),
+                                                        color = AmberContainer
+                                                    ) {
+                                                        Text(
+                                                            text = "pH ${crop.minPh}–${crop.maxPh}",
+                                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                                                            style = MaterialTheme.typography.labelSmall,
+                                                            color = OnAmberContainer
+                                                        )
+                                                    }
+                                                }
+                                                Spacer(modifier = Modifier.height(4.dp))
+                                                Text(
+                                                    text = "${crop.season} • ${crop.minTempC.toInt()}–${crop.maxTempC.toInt()}°C • ₹${crop.mandiPricePerQuintal}/qtl",
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis
+                                                )
+                                            }
                                         }
                                     }
-                                    Spacer(modifier = Modifier.height(4.dp))
-                                    Text(
-                                        text = "${crop.minTempC.toInt()}–${crop.maxTempC.toInt()}°C • Mandi ₹${crop.mandiPricePerQuintal}/qtl",
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                }
+                            }
+                        }
+
+                        EncyclopediaTab.SEEDS -> {
+                            item {
+                                CatalogFilterChipsRow(
+                                    options = seedGroups,
+                                    selected = selectedSeedGroup,
+                                    onSelect = { selectedSeedGroup = it }
+                                )
+                            }
+
+                            if (filteredSeeds.isEmpty()) {
+                                item {
+                                    Surface(
+                                        shape = RoundedCornerShape(18.dp),
+                                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Text(
+                                            text = "No matching seeds found. Try another name or variety.",
+                                            modifier = Modifier.padding(16.dp),
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                }
+                            } else {
+                                items(filteredSeeds, key = { it.id }) { seed ->
+                                    SeedReferenceCard(
+                                        seed = seed,
+                                        language = language,
+                                        isSpeaking = speakingId == "seed_${seed.id}",
+                                        onToggleSpeak = {
+                                            val speech = "${seed.localizedName(language)}. Type: ${seed.seedType}. Popular varieties: ${seed.varieties}. Seed rate: ${seed.seedRatePerAcre}. Seed treatment: ${seed.seedTreatment}. Expected yield: ${seed.expectedYield}."
+                                            onToggleSpeak("seed_${seed.id}", speech)
+                                        }
+                                    )
+                                }
+                            }
+                        }
+
+                        EncyclopediaTab.CHEMICALS -> {
+                            item {
+                                CatalogFilterChipsRow(
+                                    options = chemicalCategories,
+                                    selected = selectedChemicalCategory,
+                                    onSelect = { selectedChemicalCategory = it }
+                                )
+                            }
+
+                            if (filteredChemicals.isEmpty()) {
+                                item {
+                                    Surface(
+                                        shape = RoundedCornerShape(18.dp),
+                                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Text(
+                                            text = "No matching chemicals found. Try searching by pest, disease, or chemical name.",
+                                            modifier = Modifier.padding(16.dp),
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                }
+                            } else {
+                                items(filteredChemicals, key = { it.id }) { chemical ->
+                                    ChemicalReferenceCard(
+                                        chemical = chemical,
+                                        language = language,
+                                        isSpeaking = speakingId == "chem_${chemical.id}",
+                                        onToggleSpeak = {
+                                            val speech = "${chemical.localizedName(language)}. ${chemical.category}. Dosage: ${chemical.dosagePerLiter}. Targets: ${chemical.targetUse}. Waiting period: ${chemical.waitingPeriodPhi}. Safety: ${chemical.safetyTips}."
+                                            onToggleSpeak("chem_${chemical.id}", speech)
+                                        }
                                     )
                                 }
                             }

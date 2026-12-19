@@ -54,6 +54,7 @@ import com.example.data.CropInfo
 import com.example.data.SoilProfile
 import com.example.ui.AiTextState
 import com.example.ui.components.AgriSubScreenHeader
+import com.example.ui.components.AiErrorActionCard
 import com.example.ui.components.AiSparkleBadge
 import com.example.ui.components.ReadAloudButton
 import com.example.ui.components.SectionHeadingRow
@@ -241,9 +242,10 @@ fun CropRotationScreen(
                     }
                     is AiTextState.Error -> {
                         item {
-                            Surface(shape = RoundedCornerShape(16.dp), color = DangerContainer) {
-                                Text(rotationAiState.message, modifier = Modifier.padding(14.dp), color = Color(0xFF7F1D1D))
-                            }
+                            AiErrorActionCard(
+                                title = "Rotation AI Unavailable",
+                                message = rotationAiState.message
+                            )
                         }
                     }
                 }

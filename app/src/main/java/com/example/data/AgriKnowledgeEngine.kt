@@ -91,6 +91,21 @@ object AgriKnowledgeEngine {
             "turmeric" -> 240
             "sugarcane" -> 310
             "bengal_gram", "chickpea", "black_gram" -> 90
+            "onion" -> 115
+            "potato" -> 100
+            "brinjal" -> 120
+            "okra" -> 85
+            "cauliflower", "cabbage" -> 80
+            "carrot" -> 95
+            "bitter_gourd", "bottle_gourd" -> 95
+            "spinach" -> 50
+            "green_peas" -> 75
+            "garlic" -> 145
+            "watermelon" -> 80
+            "muskmelon" -> 75
+            "banana" -> 330
+            "papaya" -> 285
+            "mango", "guava", "pomegranate", "grapes", "sweet_orange", "sapota" -> 150
             else -> 115
         }
     }
@@ -116,6 +131,24 @@ object AgriKnowledgeEngine {
         "sugarcane" -> CropNutrientProfile(3200.0, 4, 100.0, 40.0, 45.0, 8.0)
         "turmeric" -> CropNutrientProfile(850.0, 45, 70.0, 25.0, 50.0, 8.0)
         "wheat" -> CropNutrientProfile(45.0, 45, 48.0, 24.0, 16.0, 3.0)
+        "onion" -> CropNutrientProfile(4.0, 2200, 45.0, 22.0, 30.0, 6.0)
+        "potato" -> CropNutrientProfile(700.0, 38, 60.0, 30.0, 45.0, 6.0)
+        "brinjal" -> CropNutrientProfile(0.10, 14000, 45.0, 24.0, 25.0, 5.0)
+        "okra" -> CropNutrientProfile(3.0, 1600, 36.0, 18.0, 18.0, 4.0)
+        "cauliflower" -> CropNutrientProfile(0.14, 18000, 50.0, 24.0, 28.0, 6.0)
+        "cabbage" -> CropNutrientProfile(0.14, 15000, 55.0, 24.0, 30.0, 6.0)
+        "carrot" -> CropNutrientProfile(2.2, 1800, 26.0, 18.0, 32.0, 5.0)
+        "bitter_gourd" -> CropNutrientProfile(0.7, 5200, 38.0, 20.0, 24.0, 4.0)
+        "bottle_gourd" -> CropNutrientProfile(0.6, 3800, 38.0, 20.0, 24.0, 5.0)
+        "spinach" -> CropNutrientProfile(11.0, 360, 32.0, 14.0, 14.0, 4.0)
+        "green_peas" -> CropNutrientProfile(32.0, 160, 12.0, 24.0, 18.0, 3.0)
+        "garlic" -> CropNutrientProfile(200.0, 140, 40.0, 22.0, 28.0, 6.0)
+        "watermelon" -> CropNutrientProfile(0.35, 16000, 40.0, 24.0, 36.0, 5.0)
+        "muskmelon" -> CropNutrientProfile(0.30, 18000, 36.0, 22.0, 32.0, 4.0)
+        "banana" -> CropNutrientProfile(1250.0, 16, 120.0, 35.0, 150.0, 10.0)
+        "papaya" -> CropNutrientProfile(0.11, 26000, 65.0, 30.0, 75.0, 8.0)
+        "mango", "sapota", "guava", "sweet_orange" -> CropNutrientProfile(60.0, 120, 40.0, 22.0, 45.0, 6.0)
+        "pomegranate", "grapes" -> CropNutrientProfile(350.0, 45, 55.0, 28.0, 60.0, 8.0)
         else -> CropNutrientProfile(12.0, 160, 40.0, 20.0, 20.0, 4.0)
     }
 
@@ -233,7 +266,7 @@ object AgriKnowledgeEngine {
                 "Available water source (borewell, open well, farm pond, or canal)",
                 "Up to 5 hectares eligible per beneficiary"
             ),
-            requiredDocuments = listOf("Aadhaar Card", "Land Record (1B / Adangal)", "Water Source Proof", "Quotation from empaneled drip vendor"),
+            requiredDocuments = listOf("Aadhaar Card", "Land Record (1B / Adangal)", "Water Source Proof", "Quotation from empanelled drip vendor"),
             portalUrl = "https://pmksy.gov.in",
             smallFarmerPriority = true
         ),
@@ -366,10 +399,13 @@ object AgriKnowledgeEngine {
         // Base water need per acre per irrigation (liters)
         val baseLitersPerAcre = when (crop.id.lowercase()) {
             "paddy", "rice" -> 180_000
-            "sugarcane" -> 150_000
-            "chilli", "tomato" -> 85_000
-            "cotton", "maize", "turmeric" -> 105_000
-            "groundnut" -> 78_000
+            "sugarcane", "banana" -> 150_000
+            "chilli", "tomato", "brinjal", "cabbage", "cauliflower" -> 85_000
+            "onion", "garlic", "carrot", "okra", "spinach" -> 68_000
+            "watermelon", "muskmelon", "bitter_gourd", "bottle_gourd" -> 76_000
+            "papaya", "grapes", "pomegranate", "sweet_orange", "mango", "guava", "sapota" -> 92_000
+            "cotton", "maize", "turmeric", "potato" -> 105_000
+            "groundnut", "green_peas" -> 78_000
             else -> 95_000
         }
 
@@ -474,6 +510,18 @@ object AgriKnowledgeEngine {
                 RotationRecommendation("maize", "Maize / Jowar", "🌽", "Cash In Fixed Nitrogen", "Directly converts leftover legume nitrogen into higher grain yield.", "Reduces Tikka leaf spot and stem rot inoculum.", 20),
                 RotationRecommendation("chilli", "Chilli / Cotton", "🌶️", "High-Value Follow-Up", "Thrives on well-aerated, nitrogen-enriched post-groundnut soil.", "Lowers root grub density.", 17)
             )
+            "onion", "garlic" -> listOf(
+                RotationRecommendation("maize", "Maize / Groundnut", "🌽", "Break Thrips & Purple Blotch", "Restores topsoil nutrients and prevents bulb fungal buildup.", "Non-host crop cuts onion thrips carryover.", 21),
+                RotationRecommendation("okra", "Okra / Cowpea", "🫛", "Fast Warm-Season Cycle", "Uses balanced residual potash well while adding legume nitrogen.", "Suppresses basal rot fungi.", 17)
+            )
+            "potato", "brinjal" -> listOf(
+                RotationRecommendation("green_peas", "Green Peas / Beans", "🫛", "Nitrogen Recovery Break", "Legumes replenish soil after heavy tuber/fruit feeding.", "Stops late blight & bacterial wilt.", 22),
+                RotationRecommendation("maize", "Sweet Corn / Maize", "🌽", "Solanaceae Soil Break", "Adds deep organic humus to compact ridge beds.", "Clears root-knot nematodes naturally.", 19)
+            )
+            "watermelon", "muskmelon", "bitter_gourd", "bottle_gourd" -> listOf(
+                RotationRecommendation("groundnut", "Groundnut / Black Gram", "🥜", "Cucurbit Disease Break", "Fixes natural nitrogen after fast summer vine crops.", "Breaks downy mildew and fruit fly pupae.", 20),
+                RotationRecommendation("onion", "Onion / Garlic", "🧅", "Pest-Repelling Follow-Up", "Bulb crops leave natural sulphur residues that deter soil pests.", "Reduces vine wilt inoculum.", 18)
+            )
             else -> listOf(
                 RotationRecommendation("groundnut", "Groundnut / Pulses", "🥜", "Natural Nitrogen Replenishment", "Legumes naturally restore soil nitrogen and improve microbial health.", "Breaks monoculture pest and fungal cycles.", 18),
                 RotationRecommendation("maize", "Maize", "🌽", "Soil Structure & Biomass", "Strong root mass adds organic carbon and prevents erosion.", "Non-host break for broadleaf crop pests.", 15),
@@ -504,6 +552,14 @@ object AgriKnowledgeEngine {
             "groundnut" -> listOf(
                 IntercropPair("Red Gram (Pigeon Pea)", "🌿", "7 : 1 rows", "Classic dryland insurance pair — deep roots harvest lower-layer moisture.", 10500),
                 IntercropPair("Sunflower Border", "🌻", "Border", "Attracts honeybees for pollination and acts as bird perch.", 6000)
+            )
+            "brinjal", "okra", "cabbage", "cauliflower" -> listOf(
+                IntercropPair("Coriander / Spinach", "🌿", "Inter-row", "Quick 30-day leafy income while repelling aphids and borers.", 13000),
+                IntercropPair("Marigold / Mustard Trap", "🌼", "Border 2 rows", "Mustard traps diamondback moth; marigold traps fruit borer & nematodes.", 6500)
+            )
+            "mango", "banana", "papaya", "guava", "pomegranate", "sapota", "sweet_orange" -> listOf(
+                IntercropPair("Onion / Garlic / Ginger", "🧅", "Wide alleys", "Earns steady cash in young orchards without hurting tree roots.", 22000),
+                IntercropPair("Cowpea / Groundnut", "🥜", "Orchard floor", "Fixes nitrogen, suppresses weeds, and cools orchard topsoil.", 14000)
             )
             else -> listOf(
                 IntercropPair("Pulses (Moong / Urad)", "🌱", "4 : 2 rows", "Adds nitrogen, suppresses weeds, and provides quick household cash.", 9000),

@@ -193,6 +193,29 @@ fun HomeDashboardScreen(
         }
     }
 
+    val filteredSeeds = remember(searchQuery, dataset.seeds) {
+        if (searchQuery.isBlank()) emptyList()
+        else dataset.seeds.filter {
+            it.nameEn.contains(searchQuery, ignoreCase = true) ||
+                it.nameHi.contains(searchQuery, ignoreCase = true) ||
+                it.nameTe.contains(searchQuery, ignoreCase = true) ||
+                it.varieties.contains(searchQuery, ignoreCase = true) ||
+                it.cropGroup.contains(searchQuery, ignoreCase = true)
+        }
+    }
+
+    val filteredChemicals = remember(searchQuery, dataset.chemicals) {
+        if (searchQuery.isBlank()) emptyList()
+        else dataset.chemicals.filter {
+            it.nameEn.contains(searchQuery, ignoreCase = true) ||
+                it.nameHi.contains(searchQuery, ignoreCase = true) ||
+                it.nameTe.contains(searchQuery, ignoreCase = true) ||
+                it.category.contains(searchQuery, ignoreCase = true) ||
+                it.targetUse.contains(searchQuery, ignoreCase = true) ||
+                it.safeCrops.contains(searchQuery, ignoreCase = true)
+        }
+    }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -368,7 +391,7 @@ fun HomeDashboardScreen(
                             }
                         }
 
-                        if (filteredCrops.isEmpty() && filteredDiseases.isEmpty() && filteredTips.isEmpty()) {
+                        if (filteredCrops.isEmpty() && filteredDiseases.isEmpty() && filteredTips.isEmpty() && filteredSeeds.isEmpty() && filteredChemicals.isEmpty()) {
                             Surface(
                                 shape = RoundedCornerShape(20.dp),
                                 color = MaterialTheme.colorScheme.surface,
@@ -427,7 +450,7 @@ fun HomeDashboardScreen(
                                         color = EmeraldContainer
                                     ) {
                                         Text(
-                                            text = "Crop",
+                                            text = crop.category,
                                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = OnEmeraldContainer
@@ -435,6 +458,34 @@ fun HomeDashboardScreen(
                                     }
                                 }
                             }
+                        }
+
+                        filteredSeeds.forEach { seed ->
+                            SeedReferenceCard(
+                                seed = seed,
+                                language = language,
+                                isSpeaking = speakingId == "home_seed_${seed.id}",
+                                onToggleSpeak = {
+                                    onToggleSpeak(
+                                        "home_seed_${seed.id}",
+                                        "${seed.localizedName(language)}. Varieties: ${seed.varieties}. Seed rate: ${seed.seedRatePerAcre}."
+                                    )
+                                }
+                            )
+                        }
+
+                        filteredChemicals.forEach { chemical ->
+                            ChemicalReferenceCard(
+                                chemical = chemical,
+                                language = language,
+                                isSpeaking = speakingId == "home_chem_${chemical.id}",
+                                onToggleSpeak = {
+                                    onToggleSpeak(
+                                        "home_chem_${chemical.id}",
+                                        "${chemical.localizedName(language)}. Dosage: ${chemical.dosagePerLiter}. Targets: ${chemical.targetUse}."
+                                    )
+                                }
+                            )
                         }
 
                         filteredDiseases.forEach { disease ->
@@ -659,7 +710,7 @@ fun HomeDashboardScreen(
                     ) {
                         SmartToolBentoCard(
                             icon = Icons.Default.Calculate,
-                            title = "Dosage Calc",
+                            title = "Dosage Calculator",
                             subtitle = "Seed kg, Urea, DAP & MOP",
                             badge = "NPK",
                             accentColor = EmeraldPrimary,
@@ -1137,7 +1188,7 @@ private fun SmartToolBentoCard(
                     text = title,
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
@@ -1196,7 +1247,7 @@ private fun PlantSeedScannerSpotlightCard(
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "Scan seeds, plants or veggies -> chemicals, soil medium, conditions & items (${language.shortLabel})",
+                    text = "Scan seeds, plants, or vegetables for chemicals, soil medium, conditions & items (${language.shortLabel})",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

@@ -78,7 +78,7 @@ class PlantSeedScannerAiService {
             ),
             "requiredItemsAndTools" to Schema.array(
                 items = Schema.string(),
-                description = "5 to 6 practical tools, materials, and supplies needed to grow and treat it (e.g., compost/FYM, cocopeat protray, drip/sprinkler, sprayer, gloves/mask, mulch/stakes)"
+                description = "5 to 6 practical tools, materials, and supplies needed to grow and treat it (e.g., compost/FYM, cocopeat pro-tray, drip/sprinkler, sprayer, gloves/mask, mulch/stakes)"
             ),
             "stepByStepGrowGuide" to Schema.array(
                 items = Schema.string(),

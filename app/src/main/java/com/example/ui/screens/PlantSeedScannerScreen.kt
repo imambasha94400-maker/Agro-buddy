@@ -84,6 +84,7 @@ import com.example.data.AppLanguage
 import com.example.data.PlantSeedScanResult
 import com.example.ui.PlantSeedScanUiState
 import com.example.ui.components.AgriSubScreenHeader
+import com.example.ui.components.AiErrorActionCard
 import com.example.ui.components.AiSparkleBadge
 import com.example.ui.components.AiViewfinderOverlay
 import com.example.ui.components.ReadAloudButton
@@ -179,7 +180,7 @@ fun PlantSeedScannerScreen(
             .background(MaterialTheme.colorScheme.background)
     ) {
         AgriSubScreenHeader(
-            title = "Plant, Seed & Veg Scanner",
+            title = "Plant, Seed & Vegetable Scanner",
             subtitle = "Scan any plant, seed, or vegetable for chemicals, soil & items needed",
             icon = Icons.Default.QrCodeScanner,
             language = language,
@@ -480,37 +481,12 @@ fun PlantSeedScannerScreen(
 
                     is PlantSeedScanUiState.Error -> {
                         item {
-                            Card(
-                                shape = RoundedCornerShape(24.dp),
-                                colors = CardDefaults.cardColors(containerColor = DangerContainer),
-                                border = BorderStroke(1.dp, TerracottaRed.copy(alpha = 0.4f))
-                            ) {
-                                Column(
-                                    modifier = Modifier.padding(18.dp),
-                                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                                ) {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Icon(Icons.Default.ErrorOutline, contentDescription = null, tint = TerracottaRed)
-                                        Spacer(modifier = Modifier.width(8.dp))
-                                        Text(
-                                            text = "Could Not Complete Scan",
-                                            style = MaterialTheme.typography.titleMedium,
-                                            fontWeight = FontWeight.Bold,
-                                            color = Color(0xFF7F1D1D)
-                                        )
-                                    }
-                                    Text(scanState.message, style = MaterialTheme.typography.bodyMedium, color = Color(0xFF7F1D1D))
-                                    Button(
-                                        onClick = onRetryScan,
-                                        shape = RoundedCornerShape(50),
-                                        colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary)
-                                    ) {
-                                        Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
-                                        Spacer(modifier = Modifier.width(6.dp))
-                                        Text("Retry AI Scan")
-                                    }
-                                }
-                            }
+                            AiErrorActionCard(
+                                title = "Could Not Complete Scan",
+                                message = scanState.message,
+                                retryLabel = "Retry AI Scan",
+                                onRetry = onRetryScan
+                            )
                         }
                     }
 

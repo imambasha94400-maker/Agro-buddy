@@ -35,7 +35,7 @@
 ---
 
 ## 4. Kisan Schemes, Alerts & Hub
-- **Kisan Govt Schemes, Timings & Alerts:** Browse national and state farmer schemes with exact release schedules, next installment/cutoff windows, eligibility & document lists, and saved reminders by type (`Installment Release`, `Application Cutoff`, `eKYC Check`, `Annual Renewal`).
+- **Kisan Government Schemes, Timings & Alerts:** Browse national and state farmer schemes with exact release schedules, next installment/cutoff windows, eligibility & document lists, and saved reminders by type (`Installment Release`, `Application Cutoff`, `eKYC Check`, `Annual Renewal`).
 - **Scheduled Morning Farm Alerts:** Automated daily Android notifications at your preferred time for upcoming Kisan scheme deadlines, crop calendar tasks, livestock vaccines, and morning spray windows, including an instant test-alert button.
 - **Livestock & Dairy Care:** Track cattle, buffalo, goat, and poultry herds, compute daily dry/green fodder & water rations, log vaccination due dates, and consult an AI veterinary symptom triage helper.
 - **District Equipment & Mandi Share Board:** Post and browse local tractor/drone rentals, shared district mandi rates, and regional pest alerts.
