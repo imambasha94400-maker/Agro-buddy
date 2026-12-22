@@ -1,42 +1,39 @@
 package com.example.ai
 
 import android.util.Log
+import com.example.BuildConfig
 import com.example.data.AppLanguage
-import com.google.firebase.Firebase
-import com.google.firebase.ai.GenerativeModel
-import com.google.firebase.ai.ai
-import com.google.firebase.ai.type.QuotaExceededException
-import com.google.firebase.ai.type.RequestTimeoutException
-import com.google.firebase.ai.type.ServerException
-import com.google.firebase.ai.type.ThinkingLevel
-import com.google.firebase.ai.type.Tool
-import com.google.firebase.ai.type.content
-import com.google.firebase.ai.type.generationConfig
-import com.google.firebase.ai.type.thinkingConfig
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.IOException
+import java.util.concurrent.TimeUnit
 
 private const val TAG = "AgriSearchAiService"
+private const val GEMINI_API_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models"
+private const val API_KEY_PLACEHOLDER = "GEMINI_API_KEY_DEFAULT_VALUE"
+private const val PRIMARY_MODEL = "gemini-4-hydrogen"
+private const val FALLBACK_MODEL = "gemini-3.5-flash-lite"
 private const val PRIMARY_TIMEOUT_MS = 25_000L
 private const val FALLBACK_TIMEOUT_MS = 35_000L
 
-private val SEARCH_TRANSIENT_HTTP_REGEX = Regex("\\b(?:429|503|504)\\b")
-private val SEARCH_AUTH_HTTP_REGEX = Regex("\\b(?:401|403)\\b")
-private val SEARCH_TOOL_UNSUPPORTED_REGEX = Regex("\\b400\\b")
-private val SEARCH_TRANSIENT_PHRASES = listOf(
-    "unavailable",
-    "overloaded",
-    "high demand",
-    "resource exhausted",
-    "resource_exhausted",
-    "quota",
-    "rate limit",
-    "too many requests",
-    "deadline exceeded",
-)
+private const val SYSTEM_PROMPT =
+    "You are Agro Buddy Live Search, an agricultural search assistant for Indian farmers. " +
+        "Provide accurate, practical answers on crop prices, MSP rates, government schemes (like PM-KISAN and PMFBY), " +
+        "weather advisories, pest outbreaks, fertilizers, and modern farming techniques. " +
+        "Keep answers well-structured with short bullet points, clear practical numbers, and simple farmer-friendly wording."
+
+private val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
 private val SEARCH_TOOL_REJECTION_PHRASES = listOf(
     "tool",
     "google_search",
@@ -47,10 +44,9 @@ private val SEARCH_TOOL_REJECTION_PHRASES = listOf(
     "unsupported",
     "not supported",
     "not enabled",
-    "permission",
     "invalid argument",
     "invalid_argument",
-    "serializ",
+    "thinking",
 )
 
 data class SearchCitation(
@@ -68,135 +64,237 @@ data class GroundedSearchAnswer(
     val groundingNote: String? = null
 )
 
+private class GeminiHttpException(
+    val statusCode: Int,
+    val apiMessage: String,
+    val isApiKeyFailure: Boolean = false
+) : IOException(apiMessage)
+
+private data class ModelAttempt(
+    val modelName: String,
+    val thinkingLevel: String,
+    val timeoutMs: Long
+)
+
 class AgriSearchAiService {
 
-    private fun createSearchModel(
-        modelName: String,
-        level: ThinkingLevel,
-        enableGoogleSearchTool: Boolean
-    ): GenerativeModel =
-        Firebase.ai.generativeModel(
-            modelName = modelName,
-            tools = if (enableGoogleSearchTool) listOf(Tool.googleSearch()) else null,
-            generationConfig = generationConfig {
-                thinkingConfig = thinkingConfig {
-                    thinkingLevel = level
-                }
-            },
-            systemInstruction = content {
-                text(
-                    "You are Agro Buddy Live Search, an agricultural search assistant for Indian farmers. " +
-                        "Provide accurate, practical answers on crop prices, MSP rates, government schemes (like PM-KISAN and PMFBY), weather advisories, pest outbreaks, fertilizers, and modern farming techniques. " +
-                        "Keep answers well-structured with short bullet points, clear practical numbers, and simple farmer-friendly wording."
-                )
+    private val httpClient: OkHttpClient by lazy {
+        OkHttpClient.Builder()
+            .connectTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(35, TimeUnit.SECONDS)
+            .writeTimeout(15, TimeUnit.SECONDS)
+            .build()
+    }
+
+    private fun readValidatedApiKey(): String {
+        val apiKey = BuildConfig.GEMINI_API_KEY.trim()
+        if (apiKey.isEmpty() || apiKey == API_KEY_PLACEHOLDER) {
+            throw IllegalStateException(
+                "Gemini API key is missing. Add GEMINI_API_KEY in the Secrets panel in AI Studio and rebuild the app."
+            )
+        }
+        return apiKey
+    }
+
+    private fun isTransientHttpFailure(e: Exception): Boolean {
+        return when (e) {
+            is GeminiHttpException -> {
+                !e.isApiKeyFailure && (e.statusCode == 429 || e.statusCode == 500 || e.statusCode == 503 || e.statusCode == 504)
             }
-        )
-
-    private val primarySearchModel by lazy {
-        createSearchModel(modelName = "gemini-4-hydrogen", level = ThinkingLevel.LOW, enableGoogleSearchTool = true)
-    }
-
-    private val fallbackSearchModel by lazy {
-        createSearchModel(modelName = "gemini-3.5-flash-lite", level = ThinkingLevel.MINIMAL, enableGoogleSearchTool = true)
-    }
-
-    private val primaryAdvisorFallbackModel by lazy {
-        createSearchModel(modelName = "gemini-4-hydrogen", level = ThinkingLevel.LOW, enableGoogleSearchTool = false)
-    }
-
-    private val secondaryAdvisorFallbackModel by lazy {
-        createSearchModel(modelName = "gemini-3.5-flash-lite", level = ThinkingLevel.MINIMAL, enableGoogleSearchTool = false)
-    }
-
-    private fun isAppCheckOrAuthFailure(e: Exception): Boolean {
-        val message = e.message.orEmpty().lowercase()
-        return "app check" in message ||
-            "appcheck" in message ||
-            "attestation" in message ||
-            SEARCH_AUTH_HTTP_REGEX.containsMatchIn(message)
-    }
-
-    private fun isTransientAiFailure(e: Exception): Boolean {
-        if (isAppCheckOrAuthFailure(e)) return false
-        if (e is RequestTimeoutException || e is QuotaExceededException) {
-            return true
+            is IOException -> {
+                val msg = e.message.orEmpty().lowercase()
+                "api key" !in msg
+            }
+            is IllegalStateException -> true
+            else -> false
         }
-        val message = e.message.orEmpty().lowercase()
-        if (e is ServerException) {
-            return SEARCH_TRANSIENT_HTTP_REGEX.containsMatchIn(message) ||
-                SEARCH_TRANSIENT_PHRASES.any { phrase -> phrase in message }
-        }
-        return false
     }
 
-    private fun isSearchToolOrStreamRejection(e: Exception): Boolean {
-        if (isAppCheckOrAuthFailure(e)) return false
-        val message = e.message.orEmpty().lowercase()
-        return SEARCH_TOOL_UNSUPPORTED_REGEX.containsMatchIn(message) ||
-            SEARCH_TOOL_REJECTION_PHRASES.any { phrase -> phrase in message } ||
+    private fun isSearchToolOrConfigRejection(e: Exception): Boolean {
+        if (e is GeminiHttpException && e.isApiKeyFailure) return false
+        val msg = e.message.orEmpty().lowercase()
+        if ("api key" in msg || "secrets panel" in msg) return false
+        return (e is GeminiHttpException && e.statusCode == 400) ||
+            SEARCH_TOOL_REJECTION_PHRASES.any { phrase -> phrase in msg } ||
             e is IllegalStateException
     }
 
-    private suspend fun <T> runWithFallback(
-        primary: GenerativeModel,
-        fallback: GenerativeModel,
-        block: suspend (GenerativeModel) -> T
-    ): T {
-        try {
-            return withTimeout(PRIMARY_TIMEOUT_MS) { block(primary) }
-        } catch (e: TimeoutCancellationException) {
-            currentCoroutineContext().ensureActive()
-            Log.w(TAG, "Primary search model timed out after ${PRIMARY_TIMEOUT_MS}ms; falling back", e)
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            if (!isTransientAiFailure(e) && e !is IllegalStateException) {
-                throw e
+    private fun parseApiError(statusCode: Int, rawBody: String): GeminiHttpException {
+        val extracted = runCatching {
+            val errorObj = JSONObject(rawBody).optJSONObject("error")
+            val message = errorObj?.optString("message").orEmpty()
+            val status = errorObj?.optString("status").orEmpty()
+            if (message.isNotBlank()) "$message ($status)".trim() else ""
+        }.getOrDefault("")
+
+        val lower = "$extracted $rawBody".lowercase()
+        val isKeyProblem = statusCode == 401 ||
+            statusCode == 403 ||
+            "api_key_invalid" in lower ||
+            "api key not valid" in lower ||
+            "permission_denied" in lower ||
+            "unauthenticated" in lower
+
+        val userMessage = when {
+            isKeyProblem -> {
+                "Your Gemini API key was rejected or lacks permission. Verify GEMINI_API_KEY in the Secrets panel in AI Studio and rebuild."
             }
-            Log.w(TAG, "Primary search model hit recoverable error; falling back", e)
+            statusCode == 429 -> {
+                "Gemini API rate limit or quota reached. Please wait a moment and retry."
+            }
+            extracted.isNotBlank() -> extracted
+            else -> "Gemini API request failed (HTTP $statusCode). Please retry."
         }
-        return withTimeout(FALLBACK_TIMEOUT_MS) { block(fallback) }
+        return GeminiHttpException(
+            statusCode = statusCode,
+            apiMessage = userMessage,
+            isApiKeyFailure = isKeyProblem
+        )
     }
 
-    private suspend fun executeSearchStream(
-        model: GenerativeModel,
+    private fun buildRequestJson(
+        prompt: String,
+        thinkingLevel: String,
+        enableGoogleSearchTool: Boolean
+    ): String {
+        val root = JSONObject()
+        root.put(
+            "system_instruction",
+            JSONObject().put(
+                "parts",
+                JSONArray().put(JSONObject().put("text", SYSTEM_PROMPT))
+            )
+        )
+        root.put(
+            "contents",
+            JSONArray().put(
+                JSONObject()
+                    .put("role", "user")
+                    .put("parts", JSONArray().put(JSONObject().put("text", prompt)))
+            )
+        )
+        if (enableGoogleSearchTool) {
+            root.put(
+                "tools",
+                JSONArray().put(JSONObject().put("googleSearch", JSONObject()))
+            )
+        }
+        root.put(
+            "generationConfig",
+            JSONObject().put(
+                "thinkingConfig",
+                JSONObject().put("thinkingLevel", thinkingLevel)
+            )
+        )
+        return root.toString()
+    }
+
+    private suspend fun executeHttpSearchStream(
+        apiKey: String,
+        attempt: ModelAttempt,
         prompt: String,
         query: String,
+        enableGoogleSearchTool: Boolean,
         isLiveWebGrounded: Boolean,
         groundingNote: String?,
         onPartialText: (String) -> Unit
-    ): GroundedSearchAnswer {
+    ): GroundedSearchAnswer = withContext(Dispatchers.IO) {
+        val url = "$GEMINI_API_BASE_URL/${attempt.modelName}:streamGenerateContent?alt=sse"
+        val payload = buildRequestJson(
+            prompt = prompt,
+            thinkingLevel = attempt.thinkingLevel,
+            enableGoogleSearchTool = enableGoogleSearchTool
+        )
+        val request = Request.Builder()
+            .url(url)
+            .addHeader("Content-Type", "application/json")
+            .addHeader("Accept", "text/event-stream")
+            .addHeader("x-goog-api-key", apiKey)
+            .post(payload.toRequestBody(JSON_MEDIA_TYPE))
+            .build()
+
+        val call = httpClient.newCall(request)
         val accumulated = StringBuilder()
         val webQueries = linkedSetOf<String>()
         val citationsMap = linkedMapOf<String, SearchCitation>()
         var entryPointHtml: String? = null
 
-        model.generateContentStream(prompt).collect { chunk ->
-            val delta = chunk.text
-            if (!delta.isNullOrEmpty()) {
-                accumulated.append(delta)
-                onPartialText(accumulated.toString())
-            }
-            runCatching {
-                val grounding = chunk.candidates.firstOrNull()?.groundingMetadata
-                if (grounding != null) {
-                    webQueries.addAll(grounding.webSearchQueries)
-                    grounding.groundingChunks.forEach { gChunk ->
-                        val web = gChunk.web
-                        val uri = web?.uri
-                        if (!uri.isNullOrBlank()) {
-                            val title = web.title?.takeIf { it.isNotBlank() } ?: uri
-                            citationsMap[uri] = SearchCitation(title = title, uri = uri)
+        try {
+            call.execute().use { response ->
+                if (!response.isSuccessful) {
+                    val errorBody = response.body?.string().orEmpty()
+                    Log.w(TAG, "Gemini HTTP ${response.code} on ${attempt.modelName}: $errorBody")
+                    throw parseApiError(response.code, errorBody)
+                }
+
+                val body = response.body ?: throw IOException("Empty HTTP response body from Gemini API.")
+                val source = body.source()
+
+                while (true) {
+                    currentCoroutineContext().ensureActive()
+                    val line = source.readUtf8Line() ?: break
+                    if (!line.startsWith("data:")) continue
+                    val jsonPayload = line.removePrefix("data:").trim()
+                    if (jsonPayload.isEmpty() || jsonPayload == "[DONE]") continue
+
+                    runCatching {
+                        val root = JSONObject(jsonPayload)
+                        val candidates = root.optJSONArray("candidates") ?: return@runCatching
+                        val candidate = candidates.optJSONObject(0) ?: return@runCatching
+
+                        val content = candidate.optJSONObject("content")
+                        val parts = content?.optJSONArray("parts")
+                        if (parts != null) {
+                            var appended = false
+                            for (i in 0 until parts.length()) {
+                                val part = parts.optJSONObject(i) ?: continue
+                                if (part.optBoolean("thought", false)) continue
+                                val delta = part.optString("text", "")
+                                if (delta.isNotEmpty()) {
+                                    accumulated.append(delta)
+                                    appended = true
+                                }
+                            }
+                            if (appended) {
+                                onPartialText(accumulated.toString())
+                            }
                         }
-                    }
-                    val rendered = grounding.searchEntryPoint?.renderedContent
-                    if (!rendered.isNullOrBlank()) {
-                        entryPointHtml = rendered
+
+                        val grounding = candidate.optJSONObject("groundingMetadata")
+                        if (grounding != null) {
+                            val queriesArray = grounding.optJSONArray("webSearchQueries")
+                            if (queriesArray != null) {
+                                for (i in 0 until queriesArray.length()) {
+                                    val q = queriesArray.optString(i).trim()
+                                    if (q.isNotEmpty()) webQueries.add(q)
+                                }
+                            }
+                            val chunksArray = grounding.optJSONArray("groundingChunks")
+                            if (chunksArray != null) {
+                                for (i in 0 until chunksArray.length()) {
+                                    val web = chunksArray.optJSONObject(i)?.optJSONObject("web") ?: continue
+                                    val uri = web.optString("uri").trim()
+                                    if (uri.isNotEmpty()) {
+                                        val title = web.optString("title").trim().ifEmpty { uri }
+                                        citationsMap[uri] = SearchCitation(title = title, uri = uri)
+                                    }
+                                }
+                            }
+                            val rendered = grounding.optJSONObject("searchEntryPoint")
+                                ?.optString("renderedContent")
+                                ?.trim()
+                            if (!rendered.isNullOrEmpty()) {
+                                entryPointHtml = rendered
+                            }
+                        }
+                    }.onFailure { parseErr ->
+                        Log.w(TAG, "Ignoring malformed SSE chunk from Gemini stream", parseErr)
                     }
                 }
-            }.onFailure { metadataErr ->
-                Log.w(TAG, "Ignoring partial grounding metadata chunk issue", metadataErr)
             }
+        } catch (e: CancellationException) {
+            call.cancel()
+            throw e
         }
 
         val finalAnswer = accumulated.toString().trim()
@@ -204,7 +302,7 @@ class AgriSearchAiService {
             throw IllegalStateException("Search returned an empty answer. Please try rephrasing your question.")
         }
 
-        return GroundedSearchAnswer(
+        GroundedSearchAnswer(
             query = query,
             answerText = finalAnswer,
             searchQueriesUsed = webQueries.toList(),
@@ -215,49 +313,98 @@ class AgriSearchAiService {
         )
     }
 
+    private suspend fun runWithFallback(
+        apiKey: String,
+        prompt: String,
+        query: String,
+        enableGoogleSearchTool: Boolean,
+        isLiveWebGrounded: Boolean,
+        groundingNote: String?,
+        onPartialText: (String) -> Unit
+    ): GroundedSearchAnswer {
+        val primary = ModelAttempt(PRIMARY_MODEL, "LOW", PRIMARY_TIMEOUT_MS)
+        val fallback = ModelAttempt(FALLBACK_MODEL, "MINIMAL", FALLBACK_TIMEOUT_MS)
+
+        try {
+            return withTimeout(primary.timeoutMs) {
+                executeHttpSearchStream(
+                    apiKey = apiKey,
+                    attempt = primary,
+                    prompt = prompt,
+                    query = query,
+                    enableGoogleSearchTool = enableGoogleSearchTool,
+                    isLiveWebGrounded = isLiveWebGrounded,
+                    groundingNote = groundingNote,
+                    onPartialText = onPartialText
+                )
+            }
+        } catch (e: TimeoutCancellationException) {
+            currentCoroutineContext().ensureActive()
+            Log.w(TAG, "Primary direct Gemini search timed out; falling back", e)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            if (!isTransientHttpFailure(e)) throw e
+            Log.w(TAG, "Primary direct Gemini search hit recoverable error; falling back", e)
+        }
+
+        return withTimeout(fallback.timeoutMs) {
+            executeHttpSearchStream(
+                apiKey = apiKey,
+                attempt = fallback,
+                prompt = prompt,
+                query = query,
+                enableGoogleSearchTool = enableGoogleSearchTool,
+                isLiveWebGrounded = isLiveWebGrounded,
+                groundingNote = groundingNote,
+                onPartialText = onPartialText
+            )
+        }
+    }
+
     suspend fun searchLiveStreaming(
         query: String,
         regionHint: String,
         language: AppLanguage,
         onPartialText: (String) -> Unit
     ): GroundedSearchAnswer {
+        val apiKey = readValidatedApiKey()
         val langLabel = when (language) {
             AppLanguage.ENGLISH -> "English"
             AppLanguage.HINDI -> "Hindi (Devanagari script)"
             AppLanguage.TELUGU -> "Telugu"
         }
-        val groundedPrompt = "Farmer's Region: $regionHint. Answer in $langLabel. Use live Google Search for up-to-date facts.\nQuestion: $query"
+        val groundedPrompt =
+            "Farmer's Region: $regionHint. Answer in $langLabel. Use live Google Search for up-to-date facts.\nQuestion: $query"
 
         return try {
-            runWithFallback(primarySearchModel, fallbackSearchModel) { model ->
-                executeSearchStream(
-                    model = model,
-                    prompt = groundedPrompt,
-                    query = query,
-                    isLiveWebGrounded = true,
-                    groundingNote = null,
-                    onPartialText = onPartialText
-                )
-            }
+            runWithFallback(
+                apiKey = apiKey,
+                prompt = groundedPrompt,
+                query = query,
+                enableGoogleSearchTool = true,
+                isLiveWebGrounded = true,
+                groundingNote = null,
+                onPartialText = onPartialText
+            )
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            if (!isSearchToolOrStreamRejection(e)) {
-                throw e
-            }
-            Log.w(TAG, "Google Search grounding tool unavailable; falling back to standard AI advisor", e)
-            val advisorPrompt = "Farmer's Region: $regionHint. Answer in $langLabel. Give accurate practical farming guidance.\nQuestion: $query"
-            val fallbackNote = "Live web grounding was unavailable on this backend, so Agro Buddy provided a direct AI answer. Tap \"Explore Full Results on Google Search\" below for live web links."
-            runWithFallback(primaryAdvisorFallbackModel, secondaryAdvisorFallbackModel) { model ->
-                executeSearchStream(
-                    model = model,
-                    prompt = advisorPrompt,
-                    query = query,
-                    isLiveWebGrounded = false,
-                    groundingNote = fallbackNote,
-                    onPartialText = onPartialText
-                )
-            }
+            if (!isSearchToolOrConfigRejection(e)) throw e
+            Log.w(TAG, "Google Search tool rejected by Gemini API; falling back to direct AI answer", e)
+            val advisorPrompt =
+                "Farmer's Region: $regionHint. Answer in $langLabel. Give accurate practical farming guidance.\nQuestion: $query"
+            val fallbackNote =
+                "Live web grounding was unavailable for this API request, so Agro Buddy provided a direct Gemini answer. Tap \"Explore Full Results on Google Search\" below for live web links."
+            runWithFallback(
+                apiKey = apiKey,
+                prompt = advisorPrompt,
+                query = query,
+                enableGoogleSearchTool = false,
+                isLiveWebGrounded = false,
+                groundingNote = fallbackNote,
+                onPartialText = onPartialText
+            )
         }
     }
 }

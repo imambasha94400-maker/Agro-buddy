@@ -123,6 +123,9 @@ private fun resolveRecaptchaSiteKey(context: Context): String? {
 
 fun isAppCheckRelatedError(message: String?): Boolean {
     val lower = message.orEmpty().lowercase()
+    if ("api key" in lower || "gemini_api_key" in lower || "secrets panel" in lower) {
+        return false
+    }
     return "app check" in lower ||
         "appcheck" in lower ||
         "attestation" in lower ||
