@@ -31,12 +31,16 @@ import com.example.notifications.FarmAlertSettings
 import com.example.ui.AgriViewModel
 import com.example.ui.CloudUiState
 import com.example.ui.SmartFarmViewModel
+import com.example.ui.screens.AgriKnowledgeHubScreen
 import com.example.ui.screens.AgriSearchScreen
 import com.example.ui.screens.CommunityBoardScreen
 import com.example.ui.screens.CropCalendarScreen
 import com.example.ui.screens.CropDoctorScreen
 import com.example.ui.screens.CropEncyclopediaScreen
 import com.example.ui.screens.CropRotationScreen
+import com.example.ui.screens.KnowledgeHubTab
+import com.example.ui.screens.LiveAgriChatScreen
+import com.example.ui.screens.SeasonalCropsScreen
 import com.example.ui.screens.DosageCalculatorScreen
 import com.example.ui.screens.FarmAlertsScreen
 import com.example.ui.screens.FarmKhataScreen
@@ -80,6 +84,9 @@ private const val ROUTE_LIVESTOCK_CARE = "livestock_care"
 private const val ROUTE_TANK_MIX = "tank_mix"
 private const val ROUTE_FARM_REPORT = "farm_report"
 private const val ROUTE_FARM_ALERTS = "farm_alerts"
+private const val ROUTE_LIVE_CHAT = "live_chat"
+private const val ROUTE_SEASONAL_CROPS = "seasonal_crops"
+private const val ROUTE_KNOWLEDGE_HUB = "knowledge_hub"
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -165,6 +172,10 @@ fun KrishiMitraApp(
     val liveSearchState by viewModel.liveSearchState.collectAsStateWithLifecycle()
     val recentLiveSearches by viewModel.recentLiveSearches.collectAsStateWithLifecycle()
 
+    val liveChatMessages by viewModel.liveChatMessages.collectAsStateWithLifecycle()
+    val liveChatStreamingText by viewModel.liveChatStreamingText.collectAsStateWithLifecycle()
+    val isLiveChatBusy by viewModel.isLiveChatBusy.collectAsStateWithLifecycle()
+
     val userGpsLocation by viewModel.userGpsLocation.collectAsStateWithLifecycle()
     val locationStatusMessage by viewModel.locationStatusMessage.collectAsStateWithLifecycle()
 
@@ -247,7 +258,18 @@ fun KrishiMitraApp(
                 onOpenCropRotation = { navigateTo(ROUTE_CROP_ROTATION) },
                 onOpenFieldJournal = { navigateTo(ROUTE_FIELD_JOURNAL) },
                 onOpenCommunityBoard = { navigateTo(ROUTE_COMMUNITY_BOARD) },
-                onOpenLivestockCare = { navigateTo(ROUTE_LIVESTOCK_CARE) }
+                onOpenLivestockCare = { navigateTo(ROUTE_LIVESTOCK_CARE) },
+                onOpenLiveChat = { initialQ ->
+                    val dest = if (!initialQ.isNullOrBlank()) {
+                        "$ROUTE_LIVE_CHAT?query=${Uri.encode(initialQ)}"
+                    } else {
+                        ROUTE_LIVE_CHAT
+                    }
+                    navigateTo(dest)
+                },
+                onOpenSeasonalCrops = { navigateTo(ROUTE_SEASONAL_CROPS) },
+                onOpenAgriQa = { navigateTo("$ROUTE_KNOWLEDGE_HUB?tab=0") },
+                onOpenDiseaseLibrary = { navigateTo("$ROUTE_KNOWLEDGE_HUB?tab=1") }
             )
         }
 
@@ -688,6 +710,72 @@ fun KrishiMitraApp(
                 onUpdateSettings = { transform ->
                     appScope.launch { alertPrefsRepo.updateAlertSettings(transform) }
                 },
+                onCycleLanguage = viewModel::cycleLanguage,
+                onBackToHome = navigateHomeCleanly
+            )
+        }
+
+        composable(
+            route = "$ROUTE_LIVE_CHAT?query={query}",
+            arguments = listOf(
+                navArgument("query") {
+                    type = NavType.StringType
+                    nullable = true
+                    defaultValue = null
+                }
+            )
+        ) { backStackEntry ->
+            val incoming = backStackEntry.arguments?.getString("query")
+            LaunchedEffect(incoming) {
+                if (!incoming.isNullOrBlank()) {
+                    viewModel.sendLiveChatMessage(incoming)
+                }
+            }
+            LiveAgriChatScreen(
+                messages = liveChatMessages,
+                streamingText = liveChatStreamingText,
+                isBusy = isLiveChatBusy,
+                regionName = "${selectedDistrict.name}, ${selectedDistrict.state}",
+                language = language,
+                speakingId = speakingId,
+                onSendMessage = viewModel::sendLiveChatMessage,
+                onSearchGoogleForQuery = { q -> openLiveSearchWithQuery(q) },
+                onClearChat = viewModel::clearLiveChat,
+                onToggleSpeak = viewModel::toggleSpeak,
+                onCycleLanguage = viewModel::cycleLanguage,
+                onBackToHome = navigateHomeCleanly
+            )
+        }
+
+        composable(ROUTE_SEASONAL_CROPS) {
+            SeasonalCropsScreen(
+                crops = viewModel.dataset.crops,
+                language = language,
+                onOpenCropDetail = { cropId -> navigateTo("$ROUTE_ENCYCLOPEDIA?cropId=$cropId") },
+                onCycleLanguage = viewModel::cycleLanguage,
+                onBackToHome = navigateHomeCleanly
+            )
+        }
+
+        composable(
+            route = "$ROUTE_KNOWLEDGE_HUB?tab={tab}",
+            arguments = listOf(
+                navArgument("tab") {
+                    type = NavType.IntType
+                    defaultValue = 0
+                }
+            )
+        ) { backStackEntry ->
+            val tabIdx = backStackEntry.arguments?.getInt("tab") ?: 0
+            AgriKnowledgeHubScreen(
+                qaItems = viewModel.dataset.qaItems,
+                diseases = viewModel.dataset.diseases,
+                crops = viewModel.dataset.crops,
+                initialTab = if (tabIdx == 1) KnowledgeHubTab.DISEASES else KnowledgeHubTab.QA,
+                language = language,
+                speakingId = speakingId,
+                onAskInLiveChat = { q -> navigateTo("$ROUTE_LIVE_CHAT?query=${Uri.encode(q)}") },
+                onToggleSpeak = viewModel::toggleSpeak,
                 onCycleLanguage = viewModel::cycleLanguage,
                 onBackToHome = navigateHomeCleanly
             )

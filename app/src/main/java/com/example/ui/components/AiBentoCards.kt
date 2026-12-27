@@ -775,7 +775,7 @@ fun SoilAndCropGuideBentoRow(
                         color = EmeraldContainer
                     ) {
                         Text(
-                            text = "70+ Items",
+                            text = "130+ Items",
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                             style = MaterialTheme.typography.labelSmall,
                             color = OnEmeraldContainer,
@@ -812,7 +812,7 @@ fun SoilAndCropGuideBentoRow(
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = "Produce, seeds & chemicals",
+                        text = "93 crops, seeds & chemicals",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,

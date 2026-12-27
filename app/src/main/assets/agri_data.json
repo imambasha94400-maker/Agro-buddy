@@ -51,7 +51,10 @@
       "category": "Cereal",
       "season": "Kharif / Rabi",
       "accentHex": "#2E7D32",
-      "soilIds": ["alluvial", "black_cotton"],
+      "soilIds": [
+        "alluvial",
+        "black_cotton"
+      ],
       "soilRequirement": "Clayey loam or fertile alluvial soil capable of holding standing water with low seepage.",
       "minPh": 5.5,
       "maxPh": 7.2,
@@ -87,7 +90,10 @@
       "category": "Fiber",
       "season": "Kharif",
       "accentHex": "#388E3C",
-      "soilIds": ["black_cotton", "alluvial"],
+      "soilIds": [
+        "black_cotton",
+        "alluvial"
+      ],
       "soilRequirement": "Deep black cotton soil (regur) with good internal drainage and high calcium content.",
       "minPh": 6.2,
       "maxPh": 8.2,
@@ -123,7 +129,10 @@
       "category": "Oilseed",
       "season": "Kharif / Rabi",
       "accentHex": "#D97706",
-      "soilIds": ["red_loamy", "sandy"],
+      "soilIds": [
+        "red_loamy",
+        "sandy"
+      ],
       "soilRequirement": "Well-drained light red loamy or sandy loam soil so pegs can penetrate easily.",
       "minPh": 5.8,
       "maxPh": 7.0,
@@ -159,7 +168,11 @@
       "category": "Spice",
       "season": "Kharif / Rabi",
       "accentHex": "#C62828",
-      "soilIds": ["red_loamy", "black_cotton", "alluvial"],
+      "soilIds": [
+        "red_loamy",
+        "black_cotton",
+        "alluvial"
+      ],
       "soilRequirement": "Well-drained loamy or black soil rich in organic matter; sensitive to standing water.",
       "minPh": 6.0,
       "maxPh": 7.5,
@@ -195,7 +208,11 @@
       "category": "Vegetable",
       "season": "Rabi / All-Season",
       "accentHex": "#D32F2F",
-      "soilIds": ["red_loamy", "alluvial", "sandy"],
+      "soilIds": [
+        "red_loamy",
+        "alluvial",
+        "sandy"
+      ],
       "soilRequirement": "Well-drained sandy loam to red loam with raised beds and black plastic mulch.",
       "minPh": 6.0,
       "maxPh": 7.0,
@@ -231,7 +248,12 @@
       "category": "Cereal",
       "season": "Kharif / Rabi",
       "accentHex": "#F59E0B",
-      "soilIds": ["alluvial", "red_loamy", "black_cotton", "sandy"],
+      "soilIds": [
+        "alluvial",
+        "red_loamy",
+        "black_cotton",
+        "sandy"
+      ],
       "soilRequirement": "Deep fertile well-drained loamy or alluvial soil; never allow water stagnation.",
       "minPh": 5.8,
       "maxPh": 7.5,
@@ -267,7 +289,11 @@
       "category": "Cash Crop",
       "season": "Annual (12 Months)",
       "accentHex": "#1B5E20",
-      "soilIds": ["alluvial", "black_cotton", "red_loamy"],
+      "soilIds": [
+        "alluvial",
+        "black_cotton",
+        "red_loamy"
+      ],
       "soilRequirement": "Deep, rich loamy or heavy black soil with 1 meter root depth and proper drainage.",
       "minPh": 6.5,
       "maxPh": 8.0,
@@ -303,7 +329,11 @@
       "category": "Pulse",
       "season": "Kharif",
       "accentHex": "#B45309",
-      "soilIds": ["black_cotton", "red_loamy", "alluvial"],
+      "soilIds": [
+        "black_cotton",
+        "red_loamy",
+        "alluvial"
+      ],
       "soilRequirement": "Well-drained black cotton or red loamy soil; deep taproot tolerates dry spells.",
       "minPh": 6.0,
       "maxPh": 7.8,
@@ -338,7 +368,11 @@
       "category": "Cereal",
       "season": "Rabi",
       "accentHex": "#CA8A04",
-      "soilIds": ["alluvial", "black_cotton", "red_loamy"],
+      "soilIds": [
+        "alluvial",
+        "black_cotton",
+        "red_loamy"
+      ],
       "soilRequirement": "Fertile well-drained clay loam or alluvial soil with cool winter climate.",
       "minPh": 6.0,
       "maxPh": 7.8,
@@ -374,7 +408,11 @@
       "category": "Oilseed / Pulse",
       "season": "Kharif",
       "accentHex": "#43A047",
-      "soilIds": ["black_cotton", "red_loamy", "alluvial"],
+      "soilIds": [
+        "black_cotton",
+        "red_loamy",
+        "alluvial"
+      ],
       "soilRequirement": "Well-drained medium black or loamy soil with ridge-and-furrow sowing.",
       "minPh": 6.0,
       "maxPh": 7.5,
@@ -409,7 +447,11 @@
       "category": "Vegetable",
       "season": "Kharif / Late Kharif / Rabi",
       "accentHex": "#9333EA",
-      "soilIds": ["alluvial", "red_loamy", "black_cotton"],
+      "soilIds": [
+        "alluvial",
+        "red_loamy",
+        "black_cotton"
+      ],
       "soilRequirement": "Friable, well-drained sandy loam or red loamy soil rich in humus; avoid heavy waterlogging.",
       "minPh": 6.0,
       "maxPh": 7.5,
@@ -444,7 +486,11 @@
       "category": "Vegetable",
       "season": "Rabi",
       "accentHex": "#92400E",
-      "soilIds": ["alluvial", "red_loamy", "sandy"],
+      "soilIds": [
+        "alluvial",
+        "red_loamy",
+        "sandy"
+      ],
       "soilRequirement": "Loose, fertile, well-aerated sandy loam or alluvial soil that allows smooth tuber expansion.",
       "minPh": 5.5,
       "maxPh": 6.8,
@@ -480,7 +526,11 @@
       "category": "Vegetable",
       "season": "Kharif / Rabi / Summer",
       "accentHex": "#6D28D9",
-      "soilIds": ["alluvial", "red_loamy", "black_cotton"],
+      "soilIds": [
+        "alluvial",
+        "red_loamy",
+        "black_cotton"
+      ],
       "soilRequirement": "Deep, well-drained fertile loamy soil with high organic matter.",
       "minPh": 5.8,
       "maxPh": 7.0,
@@ -515,7 +565,12 @@
       "category": "Vegetable",
       "season": "Kharif / Summer",
       "accentHex": "#16A34A",
-      "soilIds": ["alluvial", "red_loamy", "sandy", "black_cotton"],
+      "soilIds": [
+        "alluvial",
+        "red_loamy",
+        "sandy",
+        "black_cotton"
+      ],
       "soilRequirement": "Warm, well-drained loamy or sandy loam soil with good drainage.",
       "minPh": 6.0,
       "maxPh": 7.5,
@@ -550,7 +605,10 @@
       "category": "Vegetable",
       "season": "Rabi / Cool Season",
       "accentHex": "#15803D",
-      "soilIds": ["alluvial", "red_loamy"],
+      "soilIds": [
+        "alluvial",
+        "red_loamy"
+      ],
       "soilRequirement": "Fertile, moisture-retentive loamy soil enriched with compost and boron.",
       "minPh": 6.0,
       "maxPh": 7.0,
@@ -585,7 +643,11 @@
       "category": "Vegetable",
       "season": "Rabi",
       "accentHex": "#22C55E",
-      "soilIds": ["alluvial", "red_loamy", "black_cotton"],
+      "soilIds": [
+        "alluvial",
+        "red_loamy",
+        "black_cotton"
+      ],
       "soilRequirement": "Well-drained clayey loam or alluvial soil holding steady cool moisture.",
       "minPh": 6.0,
       "maxPh": 7.2,
@@ -620,7 +682,11 @@
       "category": "Vegetable",
       "season": "Rabi",
       "accentHex": "#EA580C",
-      "soilIds": ["sandy", "alluvial", "red_loamy"],
+      "soilIds": [
+        "sandy",
+        "alluvial",
+        "red_loamy"
+      ],
       "soilRequirement": "Deep, stone-free, loose sandy loam soil so roots grow straight without forking.",
       "minPh": 6.0,
       "maxPh": 7.0,
@@ -655,7 +721,11 @@
       "category": "Vegetable",
       "season": "Kharif / Summer",
       "accentHex": "#047857",
-      "soilIds": ["alluvial", "red_loamy", "sandy"],
+      "soilIds": [
+        "alluvial",
+        "red_loamy",
+        "sandy"
+      ],
       "soilRequirement": "Well-drained sandy loam or alluvial soil with pandal/trellis support.",
       "minPh": 6.0,
       "maxPh": 7.0,
@@ -690,7 +760,11 @@
       "category": "Vegetable",
       "season": "Kharif / Summer",
       "accentHex": "#65A30D",
-      "soilIds": ["alluvial", "red_loamy", "sandy"],
+      "soilIds": [
+        "alluvial",
+        "red_loamy",
+        "sandy"
+      ],
       "soilRequirement": "Deep fertile sandy loam or river-bed alluvial soil with full sunlight.",
       "minPh": 6.0,
       "maxPh": 7.5,
@@ -725,7 +799,11 @@
       "category": "Vegetable",
       "season": "All-Season (Best Rabi)",
       "accentHex": "#15803D",
-      "soilIds": ["alluvial", "red_loamy", "sandy"],
+      "soilIds": [
+        "alluvial",
+        "red_loamy",
+        "sandy"
+      ],
       "soilRequirement": "Well-drained loamy soil rich in nitrogen and humus with neutral pH.",
       "minPh": 6.0,
       "maxPh": 7.5,
@@ -759,7 +837,11 @@
       "category": "Vegetable",
       "season": "Rabi",
       "accentHex": "#4D7C0F",
-      "soilIds": ["alluvial", "red_loamy", "black_cotton"],
+      "soilIds": [
+        "alluvial",
+        "red_loamy",
+        "black_cotton"
+      ],
       "soilRequirement": "Well-drained cool loamy soil; sensitive to acidic soil and waterlogging.",
       "minPh": 6.0,
       "maxPh": 7.5,
@@ -793,7 +875,11 @@
       "category": "Vegetable",
       "season": "Rabi",
       "accentHex": "#78716C",
-      "soilIds": ["alluvial", "black_cotton", "red_loamy"],
+      "soilIds": [
+        "alluvial",
+        "black_cotton",
+        "red_loamy"
+      ],
       "soilRequirement": "Well-drained loamy or medium black soil rich in organic carbon and potash.",
       "minPh": 6.0,
       "maxPh": 7.5,
@@ -828,7 +914,11 @@
       "category": "Fruit",
       "season": "Perennial (Harvest Apr–Jul)",
       "accentHex": "#F59E0B",
-      "soilIds": ["red_loamy", "alluvial", "sandy"],
+      "soilIds": [
+        "red_loamy",
+        "alluvial",
+        "sandy"
+      ],
       "soilRequirement": "Deep, well-drained red loamy or alluvial soil with low water table (> 2 m depth).",
       "minPh": 5.5,
       "maxPh": 7.5,
@@ -863,7 +953,11 @@
       "category": "Fruit",
       "season": "Annual / Perennial (All-Season)",
       "accentHex": "#EAB308",
-      "soilIds": ["alluvial", "black_cotton", "red_loamy"],
+      "soilIds": [
+        "alluvial",
+        "black_cotton",
+        "red_loamy"
+      ],
       "soilRequirement": "Deep, rich, well-drained alluvial or medium black soil with high organic matter.",
       "minPh": 6.0,
       "maxPh": 7.5,
@@ -898,7 +992,11 @@
       "category": "Fruit",
       "season": "All-Season (Best Jun–Oct / Feb)",
       "accentHex": "#F97316",
-      "soilIds": ["red_loamy", "alluvial", "sandy"],
+      "soilIds": [
+        "red_loamy",
+        "alluvial",
+        "sandy"
+      ],
       "soilRequirement": "Strictly well-drained sandy loam or red loamy soil; standing water causes collar rot fast.",
       "minPh": 6.0,
       "maxPh": 7.0,
@@ -932,7 +1030,12 @@
       "category": "Fruit",
       "season": "Perennial (Mrig & Ambe Bahar)",
       "accentHex": "#65A30D",
-      "soilIds": ["alluvial", "red_loamy", "black_cotton", "sandy"],
+      "soilIds": [
+        "alluvial",
+        "red_loamy",
+        "black_cotton",
+        "sandy"
+      ],
       "soilRequirement": "Adaptable hardy tree thriving in well-drained loam to sandy loam soil.",
       "minPh": 5.5,
       "maxPh": 7.8,
@@ -965,7 +1068,11 @@
       "category": "Fruit",
       "season": "Perennial (Hasta / Mrig / Ambe)",
       "accentHex": "#B91C1C",
-      "soilIds": ["red_loamy", "sandy", "black_cotton"],
+      "soilIds": [
+        "red_loamy",
+        "sandy",
+        "black_cotton"
+      ],
       "soilRequirement": "Well-drained light to medium loamy soil in dry, low-humidity climate.",
       "minPh": 6.5,
       "maxPh": 7.8,
@@ -999,7 +1106,11 @@
       "category": "Fruit",
       "season": "Summer / Zaid (Jan–May)",
       "accentHex": "#DC2626",
-      "soilIds": ["sandy", "red_loamy", "alluvial"],
+      "soilIds": [
+        "sandy",
+        "red_loamy",
+        "alluvial"
+      ],
       "soilRequirement": "Warm, deep, well-drained sandy loam soil with plastic mulch beds.",
       "minPh": 6.0,
       "maxPh": 7.2,
@@ -1034,7 +1145,11 @@
       "category": "Fruit",
       "season": "Summer / Zaid",
       "accentHex": "#D97706",
-      "soilIds": ["sandy", "red_loamy", "alluvial"],
+      "soilIds": [
+        "sandy",
+        "red_loamy",
+        "alluvial"
+      ],
       "soilRequirement": "Warm, light sandy loam or river-bed soil with rapid drainage.",
       "minPh": 6.0,
       "maxPh": 7.2,
@@ -1069,7 +1184,11 @@
       "category": "Fruit",
       "season": "Perennial (Harvest Feb–Apr)",
       "accentHex": "#7C3AED",
-      "soilIds": ["red_loamy", "black_cotton", "alluvial"],
+      "soilIds": [
+        "red_loamy",
+        "black_cotton",
+        "alluvial"
+      ],
       "soilRequirement": "Well-drained loamy or medium black soil with low salinity and trellis wiring.",
       "minPh": 6.2,
       "maxPh": 7.8,
@@ -1104,7 +1223,11 @@
       "category": "Fruit",
       "season": "Perennial (Ambia & Mrig Bahar)",
       "accentHex": "#EA580C",
-      "soilIds": ["red_loamy", "black_cotton", "alluvial"],
+      "soilIds": [
+        "red_loamy",
+        "black_cotton",
+        "alluvial"
+      ],
       "soilRequirement": "Deep, well-drained loamy soil free from hard calcium pan or water stagnation.",
       "minPh": 6.0,
       "maxPh": 7.5,
@@ -1137,7 +1260,12 @@
       "category": "Fruit",
       "season": "Perennial (2 Major Flushes/yr)",
       "accentHex": "#78350F",
-      "soilIds": ["alluvial", "red_loamy", "black_cotton", "sandy"],
+      "soilIds": [
+        "alluvial",
+        "red_loamy",
+        "black_cotton",
+        "sandy"
+      ],
       "soilRequirement": "Deep, well-drained coastal alluvial or sandy loam soil.",
       "minPh": 6.0,
       "maxPh": 7.8,
@@ -1160,6 +1288,2120 @@
       "previousPrice": 3740,
       "trend": "UP",
       "avgYieldQuintalsPerAcre": 60.0
+    },
+    {
+      "id": "barley",
+      "nameEn": "Barley (Jau)",
+      "nameHi": "जौ",
+      "nameTe": "బార్లీ",
+      "emoji": "🌾",
+      "category": "Cereal",
+      "season": "Rabi",
+      "accentHex": "#B58D3D",
+      "soilIds": [
+        "alluvial",
+        "sandy"
+      ],
+      "soilRequirement": "Well-drained loamy to light sandy loam soil; tolerates mild salinity.",
+      "minPh": 6.5,
+      "maxPh": 8.5,
+      "minTempC": 12.0,
+      "maxTempC": 25.0,
+      "minMoisturePct": 35,
+      "maxMoisturePct": 65,
+      "seedRatePerAcre": "35 – 40 kg/acre",
+      "npkSchedule": [
+        "Basal: 25 kg DAP + 15 kg Urea + 10 kg MOP",
+        "Day 30 (CRI): 25 kg Urea/acre"
+      ],
+      "irrigationStages": [
+        "Crown root initiation (Day 25–30)",
+        "Tillering (Day 45–50)",
+        "Grain filling (Day 75–80)"
+      ],
+      "harvestTimeline": "115 – 125 days after sowing. Harvest when ears droop and turn straw yellow.",
+      "mandiMarket": "Jaipur / Hisar Mandi",
+      "mandiPricePerQuintal": 2150,
+      "previousPrice": 2080,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 14.0
+    },
+    {
+      "id": "oats",
+      "nameEn": "Oats (Jai)",
+      "nameHi": "जई",
+      "nameTe": "ఓట్స్",
+      "emoji": "🌾",
+      "category": "Cereal",
+      "season": "Rabi",
+      "accentHex": "#A8924C",
+      "soilIds": [
+        "alluvial",
+        "red_loamy"
+      ],
+      "soilRequirement": "Fertile loam with good drainage; suitable for cool North & Central India.",
+      "minPh": 6.0,
+      "maxPh": 7.5,
+      "minTempC": 10.0,
+      "maxTempC": 24.0,
+      "minMoisturePct": 45,
+      "maxMoisturePct": 70,
+      "seedRatePerAcre": "32 – 40 kg/acre",
+      "npkSchedule": [
+        "Basal: 20 kg N + 16 kg P2O5/acre",
+        "Day 35: 16 kg N top-dressing"
+      ],
+      "irrigationStages": [
+        "First irrigation at Day 25",
+        "Subsequent every 15–18 days depending on soil"
+      ],
+      "harvestTimeline": "110 – 130 days for grain (or 55–65 days for green fodder).",
+      "mandiMarket": "Karnal / Ludhiana Mandi",
+      "mandiPricePerQuintal": 2600,
+      "previousPrice": 2520,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 11.5
+    },
+    {
+      "id": "jowar",
+      "nameEn": "Sorghum (Jowar)",
+      "nameHi": "ज्वार",
+      "nameTe": "జొన్న",
+      "emoji": "🌾",
+      "category": "Millet",
+      "season": "Kharif / Rabi",
+      "accentHex": "#8D6E63",
+      "soilIds": [
+        "black_cotton",
+        "red_loamy"
+      ],
+      "soilRequirement": "Deep black cotton or medium loamy soil; strong drought tolerance.",
+      "minPh": 6.0,
+      "maxPh": 7.8,
+      "minTempC": 22.0,
+      "maxTempC": 35.0,
+      "minMoisturePct": 35,
+      "maxMoisturePct": 65,
+      "seedRatePerAcre": "3.5 – 4 kg/acre",
+      "npkSchedule": [
+        "Basal: 25 kg DAP + 15 kg MOP + 20 kg Urea",
+        "Day 30: 25 kg Urea top-dress"
+      ],
+      "irrigationStages": [
+        "Knee-high stage (Day 30)",
+        "Booting / Flowering (Day 55–65)",
+        "Grain filling (Day 80)"
+      ],
+      "harvestTimeline": "105 – 120 days when grains become hard and moisture drops below 20%.",
+      "mandiMarket": "Solapur / Kurnool Mandi",
+      "mandiPricePerQuintal": 3371,
+      "previousPrice": 3225,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 10.0
+    },
+    {
+      "id": "bajra",
+      "nameEn": "Pearl Millet (Bajra)",
+      "nameHi": "बाजरा",
+      "nameTe": "సజ్జలు",
+      "emoji": "🌾",
+      "category": "Millet",
+      "season": "Kharif / Summer",
+      "accentHex": "#7E6F4E",
+      "soilIds": [
+        "sandy",
+        "red_loamy"
+      ],
+      "soilRequirement": "Light sandy loam and arid soils; thrives in low rainfall regions.",
+      "minPh": 6.0,
+      "maxPh": 8.0,
+      "minTempC": 25.0,
+      "maxTempC": 38.0,
+      "minMoisturePct": 25,
+      "maxMoisturePct": 55,
+      "seedRatePerAcre": "1.5 – 2 kg/acre",
+      "npkSchedule": [
+        "Basal: 20 kg DAP + 15 kg Urea",
+        "Day 30: 20 kg Urea/acre"
+      ],
+      "irrigationStages": [
+        "Tillering (Day 25)",
+        "Ear emergence (Day 45)",
+        "Milk stage (Day 65)"
+      ],
+      "harvestTimeline": "80 – 95 days after sowing. Harvest earheads when seeds show black hilar spot.",
+      "mandiMarket": "Alwar / Jodhpur Mandi",
+      "mandiPricePerQuintal": 2625,
+      "previousPrice": 2500,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 9.5
+    },
+    {
+      "id": "ragi",
+      "nameEn": "Finger Millet (Ragi)",
+      "nameHi": "रागी (मड़ुआ)",
+      "nameTe": "రాగులు",
+      "emoji": "🌾",
+      "category": "Millet",
+      "season": "Kharif / Rabi",
+      "accentHex": "#7B3F2A",
+      "soilIds": [
+        "red_loamy",
+        "alluvial"
+      ],
+      "soilRequirement": "Red loamy, lateritic, or sandy loam well-drained upland soil.",
+      "minPh": 5.0,
+      "maxPh": 7.5,
+      "minTempC": 20.0,
+      "maxTempC": 34.0,
+      "minMoisturePct": 40,
+      "maxMoisturePct": 70,
+      "seedRatePerAcre": "3 – 4 kg/acre (Direct) | 2 kg/acre (Transplant)",
+      "npkSchedule": [
+        "Basal: 5 tons FYM + 25 kg DAP + 15 kg MOP",
+        "Day 30: 20 kg Urea/acre"
+      ],
+      "irrigationStages": [
+        "Establishment (Day 10)",
+        "Flowering (Day 55)",
+        "Grain maturity (Day 80)"
+      ],
+      "harvestTimeline": "100 – 115 days when earhead fingers turn brownish and seeds harden.",
+      "mandiMarket": "Tumakuru / Anantapur Mandi",
+      "mandiPricePerQuintal": 4290,
+      "previousPrice": 3846,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 9.0
+    },
+    {
+      "id": "foxtail_millet",
+      "nameEn": "Foxtail Millet (Korra)",
+      "nameHi": "कंगनी",
+      "nameTe": "కొర్రలు",
+      "emoji": "🌾",
+      "category": "Millet",
+      "season": "Kharif / Summer",
+      "accentHex": "#C9A23A",
+      "soilIds": [
+        "red_loamy",
+        "black_cotton"
+      ],
+      "soilRequirement": "Light red to medium black well-drained soils; low water crop.",
+      "minPh": 5.5,
+      "maxPh": 7.5,
+      "minTempC": 20.0,
+      "maxTempC": 35.0,
+      "minMoisturePct": 30,
+      "maxMoisturePct": 60,
+      "seedRatePerAcre": "3 – 4 kg/acre",
+      "npkSchedule": [
+        "Basal: 3 tons compost + 15 kg N + 10 kg P2O5",
+        "Day 25: 10 kg N top-dress"
+      ],
+      "irrigationStages": [
+        "Critical at tillering (Day 25) and grain filling (Day 55)"
+      ],
+      "harvestTimeline": "80 – 90 days after sowing when panicles turn golden.",
+      "mandiMarket": "Nandyal / Kurnool Mandi",
+      "mandiPricePerQuintal": 4500,
+      "previousPrice": 4200,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 6.5
+    },
+    {
+      "id": "little_millet",
+      "nameEn": "Little Millet (Samai)",
+      "nameHi": "कुटकी",
+      "nameTe": "సామలు",
+      "emoji": "🌾",
+      "category": "Millet",
+      "season": "Kharif",
+      "accentHex": "#9C7B45",
+      "soilIds": [
+        "red_loamy",
+        "sandy"
+      ],
+      "soilRequirement": "Thrives in poor, gravelly, and rainfed hill soils.",
+      "minPh": 5.5,
+      "maxPh": 7.2,
+      "minTempC": 20.0,
+      "maxTempC": 34.0,
+      "minMoisturePct": 30,
+      "maxMoisturePct": 60,
+      "seedRatePerAcre": "3 – 4 kg/acre",
+      "npkSchedule": [
+        "Basal: 2 tons FYM + 10 kg N + 10 kg P2O5/acre"
+      ],
+      "irrigationStages": [
+        "Mostly rainfed; 1–2 protective irrigations during dry spells"
+      ],
+      "harvestTimeline": "75 – 85 days after sowing.",
+      "mandiMarket": "Chittoor / Salem Mandi",
+      "mandiPricePerQuintal": 4800,
+      "previousPrice": 4500,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 5.5
+    },
+    {
+      "id": "kodo_millet",
+      "nameEn": "Kodo Millet",
+      "nameHi": "कोदो",
+      "nameTe": "అరికెలు",
+      "emoji": "🌾",
+      "category": "Millet",
+      "season": "Kharif",
+      "accentHex": "#6D4C41",
+      "soilIds": [
+        "red_loamy",
+        "sandy"
+      ],
+      "soilRequirement": "Gravelly, rocky, and light well-drained rainfed soils.",
+      "minPh": 5.5,
+      "maxPh": 7.5,
+      "minTempC": 22.0,
+      "maxTempC": 36.0,
+      "minMoisturePct": 30,
+      "maxMoisturePct": 55,
+      "seedRatePerAcre": "4 kg/acre",
+      "npkSchedule": [
+        "Basal: 2–3 tons FYM + 15 kg N + 8 kg P2O5/acre"
+      ],
+      "irrigationStages": [
+        "Drought hardy; irrigate once at flowering if no rainfall"
+      ],
+      "harvestTimeline": "105 – 120 days after sowing.",
+      "mandiMarket": "Mandla / Dindori Mandi",
+      "mandiPricePerQuintal": 4600,
+      "previousPrice": 4300,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 6.0
+    },
+    {
+      "id": "chickpea",
+      "nameEn": "Chickpea (Chana)",
+      "nameHi": "चना",
+      "nameTe": "శనగలు",
+      "emoji": "🫘",
+      "category": "Pulse",
+      "season": "Rabi",
+      "accentHex": "#C29B38",
+      "soilIds": [
+        "black_cotton",
+        "alluvial"
+      ],
+      "soilRequirement": "Deep black clay loam or fertile alluvial loam with good drainage.",
+      "minPh": 6.0,
+      "maxPh": 8.0,
+      "minTempC": 14.0,
+      "maxTempC": 26.0,
+      "minMoisturePct": 35,
+      "maxMoisturePct": 60,
+      "seedRatePerAcre": "25 – 30 kg/acre",
+      "npkSchedule": [
+        "Treat seed with Rhizobium + Trichoderma",
+        "Basal: 35 kg DAP + 10 kg Sulphur/acre"
+      ],
+      "irrigationStages": [
+        "Branching (Day 35–40)",
+        "Pod formation (Day 65–75); avoid excess water"
+      ],
+      "harvestTimeline": "95 – 110 days when leaves turn yellow and pods rattle when shaken.",
+      "mandiMarket": "Indore / Vidisha Mandi",
+      "mandiPricePerQuintal": 5650,
+      "previousPrice": 5440,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 7.5
+    },
+    {
+      "id": "moong",
+      "nameEn": "Green Gram (Moong)",
+      "nameHi": "मूंग",
+      "nameTe": "పెసలు",
+      "emoji": "🫘",
+      "category": "Pulse",
+      "season": "Kharif / Summer",
+      "accentHex": "#558B2F",
+      "soilIds": [
+        "red_loamy",
+        "alluvial"
+      ],
+      "soilRequirement": "Well-drained loamy soil; short-duration nitrogen-fixing rotation crop.",
+      "minPh": 6.2,
+      "maxPh": 7.5,
+      "minTempC": 25.0,
+      "maxTempC": 38.0,
+      "minMoisturePct": 40,
+      "maxMoisturePct": 65,
+      "seedRatePerAcre": "6 – 8 kg/acre",
+      "npkSchedule": [
+        "Treat seed with Rhizobium",
+        "Basal: 25 kg DAP + 8 kg Sulphur/acre"
+      ],
+      "irrigationStages": [
+        "Flowering (Day 30)",
+        "Pod filling (Day 45); stop 10 days before harvest"
+      ],
+      "harvestTimeline": "60 – 70 days after sowing; pick pods in 2–3 flushes when black/brown.",
+      "mandiMarket": "Jaipur / Guntur Mandi",
+      "mandiPricePerQuintal": 8682,
+      "previousPrice": 8558,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 4.5
+    },
+    {
+      "id": "urad",
+      "nameEn": "Black Gram (Urad)",
+      "nameHi": "उड़द",
+      "nameTe": "మినుములు",
+      "emoji": "🫘",
+      "category": "Pulse",
+      "season": "Kharif / Rabi",
+      "accentHex": "#424242",
+      "soilIds": [
+        "black_cotton",
+        "alluvial"
+      ],
+      "soilRequirement": "Heavy black clay loam or fertile rice-fallow alluvial soil.",
+      "minPh": 6.0,
+      "maxPh": 7.5,
+      "minTempC": 24.0,
+      "maxTempC": 35.0,
+      "minMoisturePct": 45,
+      "maxMoisturePct": 70,
+      "seedRatePerAcre": "7 – 8 kg/acre",
+      "npkSchedule": [
+        "Basal: 25 kg DAP + 10 kg MOP + 8 kg Sulphur",
+        "Foliar 2% DAP spray at flowering"
+      ],
+      "irrigationStages": [
+        "Branching (Day 25)",
+        "Pod development (Day 50)"
+      ],
+      "harvestTimeline": "70 – 85 days when 75% of pods turn dark black.",
+      "mandiMarket": "Vijayawada / Indore Mandi",
+      "mandiPricePerQuintal": 7400,
+      "previousPrice": 6950,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 5.0
+    },
+    {
+      "id": "masoor",
+      "nameEn": "Red Lentil (Masoor)",
+      "nameHi": "मसूर",
+      "nameTe": "ఎర్ర కందిపప్పు",
+      "emoji": "🫘",
+      "category": "Pulse",
+      "season": "Rabi",
+      "accentHex": "#D84315",
+      "soilIds": [
+        "alluvial",
+        "black_cotton"
+      ],
+      "soilRequirement": "Cool-season fertile loam; ideal in Madhya Pradesh, UP, Bihar.",
+      "minPh": 6.0,
+      "maxPh": 7.8,
+      "minTempC": 12.0,
+      "maxTempC": 24.0,
+      "minMoisturePct": 35,
+      "maxMoisturePct": 60,
+      "seedRatePerAcre": "16 – 18 kg/acre",
+      "npkSchedule": [
+        "Basal: 25 kg DAP + 10 kg Sulphur/acre"
+      ],
+      "irrigationStages": [
+        "Pre-flowering (Day 40)",
+        "Pod filling (Day 70)"
+      ],
+      "harvestTimeline": "105 – 120 days when lower pods turn brown.",
+      "mandiMarket": "Sagar / Kanpur Mandi",
+      "mandiPricePerQuintal": 6700,
+      "previousPrice": 6425,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 6.0
+    },
+    {
+      "id": "cowpea",
+      "nameEn": "Cowpea (Lobia)",
+      "nameHi": "लोबिया",
+      "nameTe": "అలసందలు",
+      "emoji": "🫘",
+      "category": "Pulse",
+      "season": "Kharif / Summer",
+      "accentHex": "#7CB342",
+      "soilIds": [
+        "sandy",
+        "red_loamy"
+      ],
+      "soilRequirement": "Warm sandy loam with low fertility tolerance; great cover crop.",
+      "minPh": 5.5,
+      "maxPh": 7.0,
+      "minTempC": 22.0,
+      "maxTempC": 36.0,
+      "minMoisturePct": 40,
+      "maxMoisturePct": 65,
+      "seedRatePerAcre": "8 – 10 kg/acre",
+      "npkSchedule": [
+        "Basal: 3 tons FYM + 25 kg DAP + 10 kg MOP/acre"
+      ],
+      "irrigationStages": [
+        "Every 10–12 days during dry summer; flowering critical"
+      ],
+      "harvestTimeline": "70 – 85 days for dry grain (50 days for green vegetable pods).",
+      "mandiMarket": "Hubballi / Bengaluru Mandi",
+      "mandiPricePerQuintal": 5900,
+      "previousPrice": 5600,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 5.5
+    },
+    {
+      "id": "rajma",
+      "nameEn": "Kidney Bean (Rajma)",
+      "nameHi": "राजमा",
+      "nameTe": "రాజ్మా",
+      "emoji": "🫘",
+      "category": "Pulse",
+      "season": "Rabi / Hill Kharif",
+      "accentHex": "#8E244D",
+      "soilIds": [
+        "alluvial",
+        "red_loamy"
+      ],
+      "soilRequirement": "Rich, well-drained loam; sensitive to frost and waterlogging.",
+      "minPh": 5.8,
+      "maxPh": 7.0,
+      "minTempC": 15.0,
+      "maxTempC": 25.0,
+      "minMoisturePct": 45,
+      "maxMoisturePct": 70,
+      "seedRatePerAcre": "40 – 45 kg/acre",
+      "npkSchedule": [
+        "Basal: 40 kg DAP + 25 kg Urea + 20 kg MOP",
+        "Day 30: 25 kg Urea"
+      ],
+      "irrigationStages": [
+        "Day 25, Day 50 (Flowering), Day 70 (Pod filling)"
+      ],
+      "harvestTimeline": "100 – 120 days after sowing.",
+      "mandiMarket": "Jammu / Pune Mandi",
+      "mandiPricePerQuintal": 9200,
+      "previousPrice": 8800,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 6.5
+    },
+    {
+      "id": "horse_gram",
+      "nameEn": "Horse Gram (Kulthi)",
+      "nameHi": "कुलथी",
+      "nameTe": "ఉలవలు",
+      "emoji": "🫘",
+      "category": "Pulse",
+      "season": "Kharif / Rabi",
+      "accentHex": "#A1887F",
+      "soilIds": [
+        "red_loamy",
+        "sandy"
+      ],
+      "soilRequirement": "Hardy rainfed pulse ideal for dry gravelly red soils.",
+      "minPh": 5.5,
+      "maxPh": 7.5,
+      "minTempC": 20.0,
+      "maxTempC": 35.0,
+      "minMoisturePct": 25,
+      "maxMoisturePct": 50,
+      "seedRatePerAcre": "8 – 10 kg/acre",
+      "npkSchedule": [
+        "Basal: 2 tons compost + 20 kg SSP/acre"
+      ],
+      "irrigationStages": [
+        "Rainfed; 1 irrigation at flowering boosts yield significantly"
+      ],
+      "harvestTimeline": "90 – 105 days after sowing.",
+      "mandiMarket": "Anantapur / Dharmapuri Mandi",
+      "mandiPricePerQuintal": 5200,
+      "previousPrice": 4900,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 4.0
+    },
+    {
+      "id": "mustard",
+      "nameEn": "Mustard (Sarson)",
+      "nameHi": "सरसों",
+      "nameTe": "ఆవాలు",
+      "emoji": "🌼",
+      "category": "Oilseed",
+      "season": "Rabi",
+      "accentHex": "#F9A825",
+      "soilIds": [
+        "alluvial",
+        "sandy"
+      ],
+      "soilRequirement": "Fertile sandy loam to clay loam; cool dry winters maximize oil.",
+      "minPh": 6.0,
+      "maxPh": 7.8,
+      "minTempC": 10.0,
+      "maxTempC": 25.0,
+      "minMoisturePct": 35,
+      "maxMoisturePct": 60,
+      "seedRatePerAcre": "1.5 – 2 kg/acre",
+      "npkSchedule": [
+        "Basal: 35 kg DAP + 15 kg Sulphur + 15 kg Urea",
+        "Day 30: 30 kg Urea"
+      ],
+      "irrigationStages": [
+        "Flowering initiation (Day 30–35)",
+        "Siliquae/pod formation (Day 55–60)"
+      ],
+      "harvestTimeline": "110 – 130 days when pods turn golden yellow and seeds darken.",
+      "mandiMarket": "Bharatpur / Kota Mandi",
+      "mandiPricePerQuintal": 5950,
+      "previousPrice": 5650,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 7.5
+    },
+    {
+      "id": "sunflower",
+      "nameEn": "Sunflower",
+      "nameHi": "सूरजमुखी",
+      "nameTe": "పొద్దుతిరుగుడు",
+      "emoji": "🌻",
+      "category": "Oilseed",
+      "season": "Kharif / Rabi / Summer",
+      "accentHex": "#FBC02D",
+      "soilIds": [
+        "black_cotton",
+        "red_loamy"
+      ],
+      "soilRequirement": "Deep neutral well-drained loam; sensitive to acidity & waterlogging.",
+      "minPh": 6.5,
+      "maxPh": 7.8,
+      "minTempC": 18.0,
+      "maxTempC": 32.0,
+      "minMoisturePct": 40,
+      "maxMoisturePct": 65,
+      "seedRatePerAcre": "2 – 2.5 kg/acre",
+      "npkSchedule": [
+        "Basal: 30 kg DAP + 20 kg MOP + 10 kg Sulphur",
+        "Day 30: 25 kg Urea + 1 kg Boron foliar"
+      ],
+      "irrigationStages": [
+        "Bud initiation (Day 35)",
+        "Flowering (Day 55)",
+        "Seed filling (Day 70)"
+      ],
+      "harvestTimeline": "90 – 105 days when back of flower head turns lemon yellow.",
+      "mandiMarket": "Raichur / Kurnool Mandi",
+      "mandiPricePerQuintal": 7280,
+      "previousPrice": 6760,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 7.0
+    },
+    {
+      "id": "sesame",
+      "nameEn": "Sesame (Til)",
+      "nameHi": "तिल",
+      "nameTe": "నువ్వులు",
+      "emoji": "🌾",
+      "category": "Oilseed",
+      "season": "Kharif / Summer",
+      "accentHex": "#BCAAA4",
+      "soilIds": [
+        "sandy",
+        "red_loamy"
+      ],
+      "soilRequirement": "Light well-drained sandy loam; avoids waterlogged heavy clay.",
+      "minPh": 5.5,
+      "maxPh": 7.5,
+      "minTempC": 25.0,
+      "maxTempC": 38.0,
+      "minMoisturePct": 30,
+      "maxMoisturePct": 55,
+      "seedRatePerAcre": "1.2 – 1.5 kg/acre",
+      "npkSchedule": [
+        "Basal: 20 kg DAP + 10 kg MOP + 8 kg Sulphur",
+        "Day 25: 15 kg Urea"
+      ],
+      "irrigationStages": [
+        "Flowering (Day 35)",
+        "Capsule formation (Day 55)"
+      ],
+      "harvestTimeline": "80 – 95 days when leaves drop and lower capsules begin yellowing.",
+      "mandiMarket": "Unjha / Karimnagar Mandi",
+      "mandiPricePerQuintal": 9267,
+      "previousPrice": 8635,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 3.5
+    },
+    {
+      "id": "castor",
+      "nameEn": "Castor (Arandi)",
+      "nameHi": "अरंडी",
+      "nameTe": "ఆముదం",
+      "emoji": "🌿",
+      "category": "Oilseed",
+      "season": "Kharif",
+      "accentHex": "#689F38",
+      "soilIds": [
+        "red_loamy",
+        "black_cotton"
+      ],
+      "soilRequirement": "Deep well-drained sandy loam to red soil; drought-tolerant.",
+      "minPh": 5.8,
+      "maxPh": 7.8,
+      "minTempC": 22.0,
+      "maxTempC": 36.0,
+      "minMoisturePct": 35,
+      "maxMoisturePct": 65,
+      "seedRatePerAcre": "2 – 2.5 kg/acre (Hybrid)",
+      "npkSchedule": [
+        "Basal: 25 kg DAP + 15 kg MOP",
+        "Day 35 & Day 65: 20 kg Urea split"
+      ],
+      "irrigationStages": [
+        "Critical at spike initiation (Day 40) and capsule development"
+      ],
+      "harvestTimeline": "120 – 180 days; harvest spikes in 3–4 pickings as capsules dry.",
+      "mandiMarket": "Mehsana / Nalgonda Mandi",
+      "mandiPricePerQuintal": 6400,
+      "previousPrice": 6100,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 8.5
+    },
+    {
+      "id": "safflower",
+      "nameEn": "Safflower (Kusum)",
+      "nameHi": "कुसुम",
+      "nameTe": "కుసుమ",
+      "emoji": "🌸",
+      "category": "Oilseed",
+      "season": "Rabi",
+      "accentHex": "#EF6C00",
+      "soilIds": [
+        "black_cotton"
+      ],
+      "soilRequirement": "Deep black moisture-retaining soils of Maharashtra, Karnataka, Telangana.",
+      "minPh": 6.0,
+      "maxPh": 8.0,
+      "minTempC": 12.0,
+      "maxTempC": 28.0,
+      "minMoisturePct": 35,
+      "maxMoisturePct": 55,
+      "seedRatePerAcre": "4 – 5 kg/acre",
+      "npkSchedule": [
+        "Basal: 20 kg N + 15 kg P2O5 + 10 kg Sulphur/acre"
+      ],
+      "irrigationStages": [
+        "Branching (Day 35) and flowering (Day 65) if residual moisture drops"
+      ],
+      "harvestTimeline": "120 – 135 days when leaves dry and heads become crisp.",
+      "mandiMarket": "Latur / Kalaburagi Mandi",
+      "mandiPricePerQuintal": 5940,
+      "previousPrice": 5800,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 5.0
+    },
+    {
+      "id": "linseed",
+      "nameEn": "Linseed / Flax (Alsi)",
+      "nameHi": "अलसी",
+      "nameTe": "అవిసె",
+      "emoji": "🌱",
+      "category": "Oilseed",
+      "season": "Rabi",
+      "accentHex": "#5C6BC0",
+      "soilIds": [
+        "black_cotton",
+        "alluvial"
+      ],
+      "soilRequirement": "Deep clayey loam with good moisture retention.",
+      "minPh": 6.0,
+      "maxPh": 7.5,
+      "minTempC": 10.0,
+      "maxTempC": 24.0,
+      "minMoisturePct": 40,
+      "maxMoisturePct": 65,
+      "seedRatePerAcre": "10 – 12 kg/acre",
+      "npkSchedule": [
+        "Basal: 25 kg DAP + 15 kg Urea + 10 kg Sulphur/acre"
+      ],
+      "irrigationStages": [
+        "Branching (Day 35) and flowering (Day 60)"
+      ],
+      "harvestTimeline": "115 – 130 days when capsules turn brown and rattle.",
+      "mandiMarket": "Jabalpur / Nagpur Mandi",
+      "mandiPricePerQuintal": 6200,
+      "previousPrice": 5950,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 4.5
+    },
+    {
+      "id": "jute",
+      "nameEn": "Jute (Pat)",
+      "nameHi": "जूट (पटसन)",
+      "nameTe": "జనపనార",
+      "emoji": "🌿",
+      "category": "Fiber",
+      "season": "Kharif",
+      "accentHex": "#5D4037",
+      "soilIds": [
+        "alluvial"
+      ],
+      "soilRequirement": "Rich alluvial delta soils of West Bengal, Assam, Bihar & Odisha.",
+      "minPh": 5.5,
+      "maxPh": 7.2,
+      "minTempC": 24.0,
+      "maxTempC": 37.0,
+      "minMoisturePct": 70,
+      "maxMoisturePct": 95,
+      "seedRatePerAcre": "2.5 – 3 kg/acre",
+      "npkSchedule": [
+        "Basal: 20 kg N + 10 kg P2O5 + 10 kg K2O",
+        "Day 35: 20 kg Urea"
+      ],
+      "irrigationStages": [
+        "Pre-monsoon sowing irrigation + drainage in heavy floods"
+      ],
+      "harvestTimeline": "100 – 120 days (small pod stage) for finest fiber; ret in clean water.",
+      "mandiMarket": "Kolkata / Katihar Mandi",
+      "mandiPricePerQuintal": 5335,
+      "previousPrice": 5050,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 11.0
+    },
+    {
+      "id": "tobacco",
+      "nameEn": "Tobacco (Tambaku)",
+      "nameHi": "तम्बाकू",
+      "nameTe": "పొగాకు",
+      "emoji": "🌿",
+      "category": "Cash Crop",
+      "season": "Rabi",
+      "accentHex": "#6A5A2F",
+      "soilIds": [
+        "black_cotton",
+        "red_loamy"
+      ],
+      "soilRequirement": "Well-drained light red or heavy black soils (AP, Gujarat, Karnataka).",
+      "minPh": 5.5,
+      "maxPh": 7.0,
+      "minTempC": 18.0,
+      "maxTempC": 32.0,
+      "minMoisturePct": 40,
+      "maxMoisturePct": 65,
+      "seedRatePerAcre": "6,000 – 7,000 seedlings/acre",
+      "npkSchedule": [
+        "Basal: 18 kg N + 25 kg P2O5 + 25 kg K2O (Potassium Sulphate preferred)"
+      ],
+      "irrigationStages": [
+        "Light irrigation at Days 25, 45, 65 depending on soil moisture"
+      ],
+      "harvestTimeline": "100 – 130 days after transplanting; prime leaves from bottom upward.",
+      "mandiMarket": "Guntur / Prakasam Auction",
+      "mandiPricePerQuintal": 14500,
+      "previousPrice": 13800,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 8.5
+    },
+    {
+      "id": "turmeric",
+      "nameEn": "Turmeric (Haldi)",
+      "nameHi": "हल्दी",
+      "nameTe": "పసుపు",
+      "emoji": "🟡",
+      "category": "Spice",
+      "season": "Kharif (9 Months)",
+      "accentHex": "#E6A100",
+      "soilIds": [
+        "red_loamy",
+        "alluvial"
+      ],
+      "soilRequirement": "Friable, fertile, well-drained red or black loam rich in organic matter.",
+      "minPh": 5.5,
+      "maxPh": 7.2,
+      "minTempC": 20.0,
+      "maxTempC": 34.0,
+      "minMoisturePct": 55,
+      "maxMoisturePct": 80,
+      "seedRatePerAcre": "800 – 1,000 kg mother/finger rhizomes/acre",
+      "npkSchedule": [
+        "Basal: 10 tons FYM + 25 kg SSP + 25 kg MOP",
+        "Days 45, 90, 120: 25 kg Urea + 20 kg MOP split"
+      ],
+      "irrigationStages": [
+        "Regular irrigation every 7–10 days in loamy soil; stop 20 days pre-harvest"
+      ],
+      "harvestTimeline": "7 – 9 months when leaves dry and droop completely.",
+      "mandiMarket": "Erode / Nizamabad Mandi",
+      "mandiPricePerQuintal": 13800,
+      "previousPrice": 12900,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 20.0
+    },
+    {
+      "id": "ginger",
+      "nameEn": "Ginger (Adrak)",
+      "nameHi": "अदरक",
+      "nameTe": "అల్లం",
+      "emoji": "🫚",
+      "category": "Spice",
+      "season": "Kharif (8 Months)",
+      "accentHex": "#C88A3E",
+      "soilIds": [
+        "red_loamy",
+        "alluvial"
+      ],
+      "soilRequirement": "Deep, loose, humus-rich sandy loam; raised beds prevent rhizome rot.",
+      "minPh": 5.5,
+      "maxPh": 6.8,
+      "minTempC": 19.0,
+      "maxTempC": 32.0,
+      "minMoisturePct": 60,
+      "maxMoisturePct": 82,
+      "seedRatePerAcre": "600 – 800 kg seed rhizomes/acre",
+      "npkSchedule": [
+        "Basal: 10 tons FYM + 250 kg Neem cake",
+        "Days 45 & 90: NPK + Micronutrient drench"
+      ],
+      "irrigationStages": [
+        "Mulch with green leaves; drip every 4–5 days during dry months"
+      ],
+      "harvestTimeline": "8 – 9 months for dry ginger (6 months for tender green ginger).",
+      "mandiMarket": "Wayanad / Shimoga Mandi",
+      "mandiPricePerQuintal": 10500,
+      "previousPrice": 9800,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 45.0
+    },
+    {
+      "id": "coriander",
+      "nameEn": "Coriander (Dhaniya)",
+      "nameHi": "धनिया",
+      "nameTe": "కొత్తిమీర / ధనియాలు",
+      "emoji": "🌿",
+      "category": "Spice",
+      "season": "Rabi",
+      "accentHex": "#43A047",
+      "soilIds": [
+        "black_cotton",
+        "alluvial"
+      ],
+      "soilRequirement": "Well-drained loamy or black cotton soil; cool winter climate.",
+      "minPh": 6.0,
+      "maxPh": 7.8,
+      "minTempC": 12.0,
+      "maxTempC": 26.0,
+      "minMoisturePct": 40,
+      "maxMoisturePct": 65,
+      "seedRatePerAcre": "6 – 8 kg split seeds/acre",
+      "npkSchedule": [
+        "Basal: 4 tons FYM + 20 kg DAP + 10 kg MOP",
+        "Day 35: 15 kg Urea"
+      ],
+      "irrigationStages": [
+        "Every 12–15 days; avoid watering during peak flowering"
+      ],
+      "harvestTimeline": "35 – 45 days for fresh leaves; 95 – 110 days for dry coriander grain.",
+      "mandiMarket": "Kota / Guntur Mandi",
+      "mandiPricePerQuintal": 7400,
+      "previousPrice": 7100,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 5.5
+    },
+    {
+      "id": "cumin",
+      "nameEn": "Cumin (Jeera)",
+      "nameHi": "जीरा",
+      "nameTe": "జీలకర్ర",
+      "emoji": "🌿",
+      "category": "Spice",
+      "season": "Rabi",
+      "accentHex": "#8D6E63",
+      "soilIds": [
+        "sandy",
+        "alluvial"
+      ],
+      "soilRequirement": "Well-drained sandy loam of arid Gujarat & Rajasthan; frost-free dry weather.",
+      "minPh": 6.8,
+      "maxPh": 8.2,
+      "minTempC": 12.0,
+      "maxTempC": 25.0,
+      "minMoisturePct": 30,
+      "maxMoisturePct": 50,
+      "seedRatePerAcre": "5 – 6 kg/acre",
+      "npkSchedule": [
+        "Basal: 12 kg N + 10 kg P2O5/acre",
+        "Day 30: 10 kg N top-dress"
+      ],
+      "irrigationStages": [
+        "Light irrigation at sowing, Day 10, Day 30, Day 50, Day 70"
+      ],
+      "harvestTimeline": "105 – 115 days when umbels turn brown and seeds harden.",
+      "mandiMarket": "Unjha Mandi",
+      "mandiPricePerQuintal": 24500,
+      "previousPrice": 25800,
+      "trend": "DOWN",
+      "avgYieldQuintalsPerAcre": 3.5
+    },
+    {
+      "id": "fennel",
+      "nameEn": "Fennel (Saunf)",
+      "nameHi": "सौंफ",
+      "nameTe": "సోంపు",
+      "emoji": "🌿",
+      "category": "Spice",
+      "season": "Rabi",
+      "accentHex": "#7CB342",
+      "soilIds": [
+        "alluvial",
+        "black_cotton"
+      ],
+      "soilRequirement": "Rich, well-drained loam with moderate lime content.",
+      "minPh": 6.5,
+      "maxPh": 8.0,
+      "minTempC": 14.0,
+      "maxTempC": 26.0,
+      "minMoisturePct": 38,
+      "maxMoisturePct": 60,
+      "seedRatePerAcre": "3.5 – 4 kg/acre",
+      "npkSchedule": [
+        "Basal: 6 tons FYM + 25 kg DAP + 15 kg MOP",
+        "Days 45 & 75: 20 kg Urea"
+      ],
+      "irrigationStages": [
+        "Every 15–20 days; stop 15 days before seed harvest"
+      ],
+      "harvestTimeline": "150 – 170 days; harvest umbels when green seeds are plump.",
+      "mandiMarket": "Unjha / Sirohi Mandi",
+      "mandiPricePerQuintal": 12200,
+      "previousPrice": 11500,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 6.5
+    },
+    {
+      "id": "black_pepper",
+      "nameEn": "Black Pepper",
+      "nameHi": "काली मिर्च",
+      "nameTe": "మిరియాలు",
+      "emoji": "⚫",
+      "category": "Spice",
+      "season": "Perennial (Harvest Dec–Feb)",
+      "accentHex": "#37474F",
+      "soilIds": [
+        "red_loamy"
+      ],
+      "soilRequirement": "Humus-rich laterite or forest loam of Western Ghats & Eastern Ghats.",
+      "minPh": 5.5,
+      "maxPh": 6.5,
+      "minTempC": 20.0,
+      "maxTempC": 32.0,
+      "minMoisturePct": 65,
+      "maxMoisturePct": 90,
+      "seedRatePerAcre": "400 – 500 rooted cuttings/acre (with live standards)",
+      "npkSchedule": [
+        "10 kg FYM + 50 g N : 50 g P2O5 : 150 g K2O per vine in 2 splits (May & Sept)"
+      ],
+      "irrigationStages": [
+        "Life-saving drip during dry summer (Jan–Apr) improves spike setting"
+      ],
+      "harvestTimeline": "Starts yielding Year 3; harvest when 1–2 berries per spike turn red.",
+      "mandiMarket": "Kochi / Idukki Mandi",
+      "mandiPricePerQuintal": 64000,
+      "previousPrice": 61000,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 4.5
+    },
+    {
+      "id": "cardamom",
+      "nameEn": "Cardamom (Elaichi)",
+      "nameHi": "इलायची",
+      "nameTe": "ఏలకులు",
+      "emoji": "🟢",
+      "category": "Spice",
+      "season": "Perennial (Harvest Aug–Feb)",
+      "accentHex": "#2E7D32",
+      "soilIds": [
+        "red_loamy"
+      ],
+      "soilRequirement": "Shaded acidic evergreen forest loam with high organic mulch.",
+      "minPh": 4.8,
+      "maxPh": 6.2,
+      "minTempC": 14.0,
+      "maxTempC": 26.0,
+      "minMoisturePct": 70,
+      "maxMoisturePct": 92,
+      "seedRatePerAcre": "450 – 500 suckers/acre (3m x 3m)",
+      "npkSchedule": [
+        "5 kg compost + 30 g N : 30 g P2O5 : 60 g K2O per clump twice a year"
+      ],
+      "irrigationStages": [
+        "Sprinkler irrigation in dry Feb–Apr months boosts capsule retention"
+      ],
+      "harvestTimeline": "Year 3 onwards; pick capsules just before full maturity every 25–30 days.",
+      "mandiMarket": "Bodinayakanur / Spices Board",
+      "mandiPricePerQuintal": 210000,
+      "previousPrice": 198000,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 1.2
+    },
+    {
+      "id": "coconut",
+      "nameEn": "Coconut",
+      "nameHi": "नारियल",
+      "nameTe": "కొబ్బరి",
+      "emoji": "🥥",
+      "category": "Plantation",
+      "season": "Perennial (Year-Round)",
+      "accentHex": "#4E6E3A",
+      "soilIds": [
+        "alluvial",
+        "red_loamy",
+        "sandy"
+      ],
+      "soilRequirement": "Deep sandy loam, coastal alluvial, or red laterite with good drainage.",
+      "minPh": 5.2,
+      "maxPh": 8.0,
+      "minTempC": 22.0,
+      "maxTempC": 34.0,
+      "minMoisturePct": 60,
+      "maxMoisturePct": 88,
+      "seedRatePerAcre": "65 – 70 seedlings/acre (7.5m x 7.5m)",
+      "npkSchedule": [
+        "Annual per palm: 50 kg FYM + 500 g N + 320 g P2O5 + 1.2 kg K2O in 2 splits"
+      ],
+      "irrigationStages": [
+        "Basin drip 45–60 liters/palm/day in summer; rainfed in monsoon"
+      ],
+      "harvestTimeline": "Yields from Year 5–7; harvest every 45 days (11–12 month old nuts).",
+      "mandiMarket": "Kakinada / Pollachi Mandi",
+      "mandiPricePerQuintal": 3200,
+      "previousPrice": 3000,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 55.0
+    },
+    {
+      "id": "coffee",
+      "nameEn": "Coffee (Arabica/Robusta)",
+      "nameHi": "कॉफी",
+      "nameTe": "కాఫీ",
+      "emoji": "☕",
+      "category": "Plantation",
+      "season": "Perennial (Harvest Nov–Feb)",
+      "accentHex": "#5D4037",
+      "soilIds": [
+        "red_loamy"
+      ],
+      "soilRequirement": "Deep shaded hilly forest loam in Western Ghats & Araku Valley.",
+      "minPh": 5.8,
+      "maxPh": 6.5,
+      "minTempC": 15.0,
+      "maxTempC": 26.0,
+      "minMoisturePct": 60,
+      "maxMoisturePct": 85,
+      "seedRatePerAcre": "1,000 – 1,200 seedlings/acre",
+      "npkSchedule": [
+        "3 splits (Pre-monsoon, Post-monsoon, Winter): NPK 18:18:18 + lime if acidic"
+      ],
+      "irrigationStages": [
+        "Blossom showers & backing showers via sprinklers critical in Mar–Apr"
+      ],
+      "harvestTimeline": "Yields Year 3–4; hand-pick bright red ripe berries.",
+      "mandiMarket": "Chikkamagaluru / Araku Mandi",
+      "mandiPricePerQuintal": 28000,
+      "previousPrice": 26500,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 4.5
+    },
+    {
+      "id": "tea",
+      "nameEn": "Tea",
+      "nameHi": "चाय",
+      "nameTe": "తేయాకు",
+      "emoji": "🍵",
+      "category": "Plantation",
+      "season": "Perennial (Multiple Flushes)",
+      "accentHex": "#2E7D32",
+      "soilIds": [
+        "red_loamy"
+      ],
+      "soilRequirement": "Acidic, well-drained deep hill soil (Assam, Darjeeling, Nilgiris).",
+      "minPh": 4.5,
+      "maxPh": 5.5,
+      "minTempC": 13.0,
+      "maxTempC": 28.0,
+      "minMoisturePct": 70,
+      "maxMoisturePct": 95,
+      "seedRatePerAcre": "4,500 – 6,000 bushes/acre",
+      "npkSchedule": [
+        "Nitrogen & Potash split with annual Magnesium + Zinc foliar sprays"
+      ],
+      "irrigationStages": [
+        "Sprinkler irrigation in dry winter/spring helps early First Flush"
+      ],
+      "harvestTimeline": "Continuous plucking of 'two leaves and a bud' every 7–14 days.",
+      "mandiMarket": "Guwahati / Coonoor Auction",
+      "mandiPricePerQuintal": 21500,
+      "previousPrice": 20400,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 8.0
+    },
+    {
+      "id": "cashew",
+      "nameEn": "Cashew (Kaju)",
+      "nameHi": "काजू",
+      "nameTe": "జీడిపప్పు",
+      "emoji": "🌰",
+      "category": "Plantation",
+      "season": "Perennial (Harvest Feb–May)",
+      "accentHex": "#A15C2F",
+      "soilIds": [
+        "red_loamy",
+        "sandy"
+      ],
+      "soilRequirement": "Coastal red laterite and sandy soils; tolerates slope and low fertility.",
+      "minPh": 5.0,
+      "maxPh": 6.8,
+      "minTempC": 22.0,
+      "maxTempC": 35.0,
+      "minMoisturePct": 40,
+      "maxMoisturePct": 70,
+      "seedRatePerAcre": "80 – 100 grafted plants/acre (7m x 7m)",
+      "npkSchedule": [
+        "Mature tree: 30 kg FYM + 500 g N + 250 g P2O5 + 250 g K2O per year"
+      ],
+      "irrigationStages": [
+        "Protective irrigation during nut setting (Jan–Mar) doubles yield"
+      ],
+      "harvestTimeline": "Year 3–4 onwards; collect fallen ripe cashew apples with attached nuts.",
+      "mandiMarket": "Mangaluru / Palasa Mandi",
+      "mandiPricePerQuintal": 14000,
+      "previousPrice": 13200,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 6.0
+    },
+    {
+      "id": "arecanut",
+      "nameEn": "Arecanut (Supari)",
+      "nameHi": "सुपारी",
+      "nameTe": "పోక",
+      "emoji": "🌴",
+      "category": "Plantation",
+      "season": "Perennial (Harvest Nov–Mar)",
+      "accentHex": "#6D4C41",
+      "soilIds": [
+        "red_loamy",
+        "alluvial"
+      ],
+      "soilRequirement": "Deep well-drained laterite or valley clay loam with humid climate.",
+      "minPh": 5.2,
+      "maxPh": 6.8,
+      "minTempC": 18.0,
+      "maxTempC": 34.0,
+      "minMoisturePct": 65,
+      "maxMoisturePct": 90,
+      "seedRatePerAcre": "520 – 550 palms/acre (2.7m x 2.7m)",
+      "npkSchedule": [
+        "Annual per palm: 12 kg compost + 100 g N + 40 g P2O5 + 140 g K2O"
+      ],
+      "irrigationStages": [
+        "Drip 16–20 L/palm/day during dry Dec–May summer months"
+      ],
+      "harvestTimeline": "Yields Year 5 onwards; harvest ripe orange-yellow nuts.",
+      "mandiMarket": "Shivamogga / Mangaluru Mandi",
+      "mandiPricePerQuintal": 48000,
+      "previousPrice": 46500,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 11.0
+    },
+    {
+      "id": "rubber",
+      "nameEn": "Rubber",
+      "nameHi": "रबड़",
+      "nameTe": "రబ్బరు",
+      "emoji": "🌳",
+      "category": "Plantation",
+      "season": "Perennial (Tapping Year-Round)",
+      "accentHex": "#455A64",
+      "soilIds": [
+        "red_loamy"
+      ],
+      "soilRequirement": "Deep acidic well-drained lateritic soils of Kerala, Tripura, Karnataka.",
+      "minPh": 4.5,
+      "maxPh": 6.0,
+      "minTempC": 21.0,
+      "maxTempC": 34.0,
+      "minMoisturePct": 70,
+      "maxMoisturePct": 95,
+      "seedRatePerAcre": "180 – 200 budded stumps/acre",
+      "npkSchedule": [
+        "Immature: NPK 10:10:4:1.5 Mg; Mature: NPK 10:10:10 twice yearly"
+      ],
+      "irrigationStages": [
+        "Primarily high-rainfall (>2000 mm); mulch basins in young stage"
+      ],
+      "harvestTimeline": "Tapping begins Year 6–7 when trunk girth reaches 50 cm.",
+      "mandiMarket": "Kottayam Rubber Board",
+      "mandiPricePerQuintal": 17800,
+      "previousPrice": 17100,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 7.5
+    },
+    {
+      "id": "ridge_gourd",
+      "nameEn": "Ridge Gourd (Turai)",
+      "nameHi": "तोरई",
+      "nameTe": "బీరకాయ",
+      "emoji": "🥒",
+      "category": "Vegetable",
+      "season": "Kharif / Summer",
+      "accentHex": "#558B2F",
+      "soilIds": [
+        "red_loamy",
+        "alluvial"
+      ],
+      "soilRequirement": "Fertile sandy loam with trellis/pandal support for straight fruits.",
+      "minPh": 6.0,
+      "maxPh": 7.2,
+      "minTempC": 24.0,
+      "maxTempC": 36.0,
+      "minMoisturePct": 55,
+      "maxMoisturePct": 78,
+      "seedRatePerAcre": "1.5 – 2 kg/acre",
+      "npkSchedule": [
+        "Basal: 8 tons FYM + 25 kg DAP + 20 kg MOP",
+        "Days 25 & 45: 20 kg Urea"
+      ],
+      "irrigationStages": [
+        "Every 4–5 days in summer; drip + mulch strongly recommended"
+      ],
+      "harvestTimeline": "50 – 55 days after sowing; harvest tender fruits every 2–3 days.",
+      "mandiMarket": "Koyambedu / Bowenpally Mandi",
+      "mandiPricePerQuintal": 2800,
+      "previousPrice": 2600,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 55.0
+    },
+    {
+      "id": "cucumber",
+      "nameEn": "Cucumber (Kheera)",
+      "nameHi": "खीरा",
+      "nameTe": "దోసకాయ",
+      "emoji": "🥒",
+      "category": "Vegetable",
+      "season": "Summer / Kharif / Rabi",
+      "accentHex": "#43A047",
+      "soilIds": [
+        "alluvial",
+        "sandy"
+      ],
+      "soilRequirement": "Loose, humus-rich sandy loam with high sunlight.",
+      "minPh": 6.0,
+      "maxPh": 7.0,
+      "minTempC": 20.0,
+      "maxTempC": 34.0,
+      "minMoisturePct": 60,
+      "maxMoisturePct": 82,
+      "seedRatePerAcre": "1 – 1.2 kg/acre",
+      "npkSchedule": [
+        "Basal: 8 tons compost + 30 kg DAP + 20 kg MOP",
+        "Weekly 19:19:19 fertigation"
+      ],
+      "irrigationStages": [
+        "Light frequent drip every 2–3 days; avoid overhead wetting"
+      ],
+      "harvestTimeline": "40 – 45 days after sowing; continuous harvest for 6 weeks.",
+      "mandiMarket": "Azadpur / Pune Mandi",
+      "mandiPricePerQuintal": 2100,
+      "previousPrice": 2000,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 70.0
+    },
+    {
+      "id": "pumpkin",
+      "nameEn": "Pumpkin (Kaddu)",
+      "nameHi": "कद्दू",
+      "nameTe": "గుమ్మడికాయ",
+      "emoji": "🎃",
+      "category": "Vegetable",
+      "season": "Kharif / Summer",
+      "accentHex": "#EF6C00",
+      "soilIds": [
+        "alluvial",
+        "red_loamy"
+      ],
+      "soilRequirement": "Deep well-drained loamy soil rich in farmyard manure.",
+      "minPh": 6.0,
+      "maxPh": 7.2,
+      "minTempC": 20.0,
+      "maxTempC": 34.0,
+      "minMoisturePct": 50,
+      "maxMoisturePct": 75,
+      "seedRatePerAcre": "1 – 1.5 kg/acre",
+      "npkSchedule": [
+        "Basal: 10 tons FYM + 30 kg DAP + 20 kg MOP",
+        "Day 30: 25 kg Urea"
+      ],
+      "irrigationStages": [
+        "Weekly irrigation; stop watering 7 days before mature harvest"
+      ],
+      "harvestTimeline": "90 – 110 days when rind turns hard and develops waxy bloom.",
+      "mandiMarket": "Agra / Nashik Mandi",
+      "mandiPricePerQuintal": 1400,
+      "previousPrice": 1350,
+      "trend": "STABLE",
+      "avgYieldQuintalsPerAcre": 90.0
+    },
+    {
+      "id": "radish",
+      "nameEn": "Radish (Mooli)",
+      "nameHi": "मूली",
+      "nameTe": "ముల్లంగి",
+      "emoji": "🥕",
+      "category": "Vegetable",
+      "season": "Rabi / Cool Season",
+      "accentHex": "#D81B60",
+      "soilIds": [
+        "alluvial",
+        "sandy"
+      ],
+      "soilRequirement": "Deep loose sandy loam free from stones for straight white roots.",
+      "minPh": 6.0,
+      "maxPh": 7.0,
+      "minTempC": 12.0,
+      "maxTempC": 26.0,
+      "minMoisturePct": 55,
+      "maxMoisturePct": 78,
+      "seedRatePerAcre": "3.5 – 4 kg/acre",
+      "npkSchedule": [
+        "Basal: 6 tons well-rotted FYM + 25 kg DAP + 20 kg MOP"
+      ],
+      "irrigationStages": [
+        "Every 5–7 days to prevent pithy/bitter roots"
+      ],
+      "harvestTimeline": "35 – 45 days after sowing.",
+      "mandiMarket": "Azadpur / Hyderabad Mandi",
+      "mandiPricePerQuintal": 1500,
+      "previousPrice": 1450,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 65.0
+    },
+    {
+      "id": "drumstick",
+      "nameEn": "Drumstick (Moringa)",
+      "nameHi": "सहजन",
+      "nameTe": "మునగ",
+      "emoji": "🌿",
+      "category": "Vegetable",
+      "season": "Perennial (Year-Round)",
+      "accentHex": "#2E7D32",
+      "soilIds": [
+        "red_loamy",
+        "sandy"
+      ],
+      "soilRequirement": "Well-drained sandy loam to red soil; very drought tolerant.",
+      "minPh": 6.2,
+      "maxPh": 7.8,
+      "minTempC": 22.0,
+      "maxTempC": 38.0,
+      "minMoisturePct": 35,
+      "maxMoisturePct": 65,
+      "seedRatePerAcre": "250 g seed/acre (PKM-1 annual)",
+      "npkSchedule": [
+        "Per pit: 10 kg FYM + 100 g DAP + 100 g MOP; top-dress 100 g Urea at 3 months"
+      ],
+      "irrigationStages": [
+        "Every 10–15 days during flowering and pod elongation"
+      ],
+      "harvestTimeline": "First harvest in 6 months (annual variety); yields 2 flushes/year.",
+      "mandiMarket": "Karur / Madurai Mandi",
+      "mandiPricePerQuintal": 4800,
+      "previousPrice": 4400,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 60.0
+    },
+    {
+      "id": "sweet_potato",
+      "nameEn": "Sweet Potato",
+      "nameHi": "शकरकंद",
+      "nameTe": "చిలగడదుంప",
+      "emoji": "🍠",
+      "category": "Vegetable",
+      "season": "Kharif / Rabi",
+      "accentHex": "#AD1457",
+      "soilIds": [
+        "sandy",
+        "red_loamy"
+      ],
+      "soilRequirement": "Loose sandy loam with good potash for big uniform tubers.",
+      "minPh": 5.5,
+      "maxPh": 6.8,
+      "minTempC": 20.0,
+      "maxTempC": 32.0,
+      "minMoisturePct": 50,
+      "maxMoisturePct": 75,
+      "seedRatePerAcre": "20,000 – 25,000 vine cuttings/acre",
+      "npkSchedule": [
+        "Basal: 6 tons FYM + 20 kg DAP + 35 kg MOP",
+        "Day 35: 20 kg Urea"
+      ],
+      "irrigationStages": [
+        "Irrigate every 7–10 days; stop 15 days before digging"
+      ],
+      "harvestTimeline": "100 – 120 days when leaves begin yellowing and latex stops turning dark.",
+      "mandiMarket": "Samastipur / Belgavi Mandi",
+      "mandiPricePerQuintal": 2200,
+      "previousPrice": 2100,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 60.0
+    },
+    {
+      "id": "capsicum",
+      "nameEn": "Capsicum (Bell Pepper)",
+      "nameHi": "शिमला मिर्च",
+      "nameTe": "క్యాప్సికమ్",
+      "emoji": "🫑",
+      "category": "Vegetable",
+      "season": "Rabi / Polyhouse All-Season",
+      "accentHex": "#388E3C",
+      "soilIds": [
+        "red_loamy",
+        "alluvial"
+      ],
+      "soilRequirement": "Raised beds with humus-rich sandy loam; ideal in cool regions or shade net.",
+      "minPh": 6.0,
+      "maxPh": 6.8,
+      "minTempC": 16.0,
+      "maxTempC": 28.0,
+      "minMoisturePct": 60,
+      "maxMoisturePct": 80,
+      "seedRatePerAcre": "100 – 120 g hybrid seed/acre",
+      "npkSchedule": [
+        "Basal: 12 tons FYM + 40 kg DAP + 30 kg MOP",
+        "Weekly water-soluble NPK + Calcium Nitrate"
+      ],
+      "irrigationStages": [
+        "Daily short drip irrigation; avoid waterlogging at stem collar"
+      ],
+      "harvestTimeline": "65 – 75 days after transplanting; pick crisp firm fruits.",
+      "mandiMarket": "Bengaluru / Pune Mandi",
+      "mandiPricePerQuintal": 4200,
+      "previousPrice": 3900,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 80.0
+    },
+    {
+      "id": "french_beans",
+      "nameEn": "French Beans",
+      "nameHi": "फ्रेंच बीन्स",
+      "nameTe": "ఫ్రెంచ్ బీన్స్",
+      "emoji": "🫛",
+      "category": "Vegetable",
+      "season": "Rabi / Kharif (Hills)",
+      "accentHex": "#43A047",
+      "soilIds": [
+        "red_loamy",
+        "alluvial"
+      ],
+      "soilRequirement": "Well-drained loamy soil rich in organic matter; frost-sensitive.",
+      "minPh": 5.8,
+      "maxPh": 6.8,
+      "minTempC": 15.0,
+      "maxTempC": 26.0,
+      "minMoisturePct": 55,
+      "maxMoisturePct": 75,
+      "seedRatePerAcre": "25 – 30 kg/acre (Bush)",
+      "npkSchedule": [
+        "Basal: 6 tons FYM + 25 kg DAP + 20 kg MOP",
+        "Day 25: 15 kg Urea"
+      ],
+      "irrigationStages": [
+        "Critical at flowering and pod set; every 6–7 days"
+      ],
+      "harvestTimeline": "50 – 60 days after sowing; pick tender snap pods every 3 days.",
+      "mandiMarket": "Ooty / Kolar Mandi",
+      "mandiPricePerQuintal": 3800,
+      "previousPrice": 3600,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 45.0
+    },
+    {
+      "id": "apple",
+      "nameEn": "Apple",
+      "nameHi": "सेब",
+      "nameTe": "ఆపిల్",
+      "emoji": "🍎",
+      "category": "Fruit",
+      "season": "Perennial (Harvest Aug–Oct)",
+      "accentHex": "#C62828",
+      "soilIds": [
+        "red_loamy",
+        "alluvial"
+      ],
+      "soilRequirement": "Deep well-drained hill loam requiring 800–1,200 chilling hours.",
+      "minPh": 5.8,
+      "maxPh": 6.8,
+      "minTempC": 5.0,
+      "maxTempC": 22.0,
+      "minMoisturePct": 55,
+      "maxMoisturePct": 78,
+      "seedRatePerAcre": "130 – 150 trees/acre (High-density: 500+)",
+      "npkSchedule": [
+        "Dormant: FYM + SSP + MOP; Spring: Urea + Boron + Calcium foliar sprays"
+      ],
+      "irrigationStages": [
+        "Critical during blossom, fruit set, and dry May–June swell stage"
+      ],
+      "harvestTimeline": "Year 3–5 (high-density); harvest based on starch index & blush color.",
+      "mandiMarket": "Shimla / Sopore Mandi",
+      "mandiPricePerQuintal": 8500,
+      "previousPrice": 7900,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 55.0
+    },
+    {
+      "id": "litchi",
+      "nameEn": "Litchi",
+      "nameHi": "लीची",
+      "nameTe": "లీచీ",
+      "emoji": "🍒",
+      "category": "Fruit",
+      "season": "Perennial (Harvest May–Jun)",
+      "accentHex": "#D32F2F",
+      "soilIds": [
+        "alluvial"
+      ],
+      "soilRequirement": "Deep moist alluvial loam of Bihar, Uttarakhand, West Bengal.",
+      "minPh": 5.5,
+      "maxPh": 6.8,
+      "minTempC": 15.0,
+      "maxTempC": 32.0,
+      "minMoisturePct": 60,
+      "maxMoisturePct": 82,
+      "seedRatePerAcre": "40 – 45 air-layered plants/acre",
+      "npkSchedule": [
+        "Annual per mature tree: 60 kg FYM + 600 g N + 250 g P2O5 + 600 g K2O"
+      ],
+      "irrigationStages": [
+        "Regular irrigation in Apr–May prevents fruit cracking"
+      ],
+      "harvestTimeline": "Yields Year 5–6; harvest clusters when bright crimson-red.",
+      "mandiMarket": "Muzaffarpur Mandi",
+      "mandiPricePerQuintal": 9500,
+      "previousPrice": 8800,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 35.0
+    },
+    {
+      "id": "pineapple",
+      "nameEn": "Pineapple",
+      "nameHi": "अनानास",
+      "nameTe": "పైనాపిల్",
+      "emoji": "🍍",
+      "category": "Fruit",
+      "season": "Perennial (Harvest Jun–Aug)",
+      "accentHex": "#F9A825",
+      "soilIds": [
+        "red_loamy",
+        "sandy"
+      ],
+      "soilRequirement": "Acidic, well-drained sandy loam or laterite hill slopes.",
+      "minPh": 4.5,
+      "maxPh": 5.5,
+      "minTempC": 20.0,
+      "maxTempC": 32.0,
+      "minMoisturePct": 55,
+      "maxMoisturePct": 80,
+      "seedRatePerAcre": "16,000 – 18,000 suckers/acre (Double-row)",
+      "npkSchedule": [
+        "Per plant: 12 g N + 4 g P2O5 + 12 g K2O split across 3 applications"
+      ],
+      "irrigationStages": [
+        "Light drip in dry season improves fruit size & sweetness"
+      ],
+      "harvestTimeline": "15 – 18 months after planting when basal eyes turn golden yellow.",
+      "mandiMarket": "Vazhakulam / Siliguri Mandi",
+      "mandiPricePerQuintal": 3600,
+      "previousPrice": 3400,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 140.0
+    },
+    {
+      "id": "custard_apple",
+      "nameEn": "Custard Apple (Sitaphal)",
+      "nameHi": "सीताफल",
+      "nameTe": "సీతాఫలం",
+      "emoji": "🍏",
+      "category": "Fruit",
+      "season": "Perennial (Harvest Sep–Nov)",
+      "accentHex": "#7CB342",
+      "soilIds": [
+        "red_loamy",
+        "black_cotton"
+      ],
+      "soilRequirement": "Thrives on shallow rocky red soils and dry semi-arid belts.",
+      "minPh": 6.0,
+      "maxPh": 7.8,
+      "minTempC": 22.0,
+      "maxTempC": 36.0,
+      "minMoisturePct": 35,
+      "maxMoisturePct": 65,
+      "seedRatePerAcre": "160 – 180 grafted plants/acre (5m x 5m)",
+      "npkSchedule": [
+        "20 kg FYM + 250 g N + 125 g P2O5 + 125 g K2O per tree at monsoon onset"
+      ],
+      "irrigationStages": [
+        "Minimal; 2–3 irrigations at fruit development boost pulp weight"
+      ],
+      "harvestTimeline": "Year 3 onwards; pick when skin segments widen showing cream gaps.",
+      "mandiMarket": "Purandar / Hyderabad Mandi",
+      "mandiPricePerQuintal": 5500,
+      "previousPrice": 5100,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 32.0
+    },
+    {
+      "id": "lemon",
+      "nameEn": "Acid Lime / Lemon",
+      "nameHi": "नींबू",
+      "nameTe": "నిమ్మ",
+      "emoji": "🍋",
+      "category": "Fruit",
+      "season": "Perennial (Year-Round)",
+      "accentHex": "#FBC02D",
+      "soilIds": [
+        "red_loamy",
+        "alluvial"
+      ],
+      "soilRequirement": "Deep well-drained loamy soil; avoid salty or waterlogged clay.",
+      "minPh": 6.0,
+      "maxPh": 7.5,
+      "minTempC": 20.0,
+      "maxTempC": 36.0,
+      "minMoisturePct": 50,
+      "maxMoisturePct": 72,
+      "seedRatePerAcre": "110 – 120 plants/acre (6m x 6m)",
+      "npkSchedule": [
+        "35 kg FYM + 600 g N + 200 g P2O5 + 300 g K2O + Zinc/Iron micronutrient"
+      ],
+      "irrigationStages": [
+        "Drip 25–35 L/tree/day; stress slightly for bahar induction"
+      ],
+      "harvestTimeline": "Year 3–4 onwards; harvest bright greenish-yellow juicy lemons.",
+      "mandiMarket": "Gudur / Nagpur Mandi",
+      "mandiPricePerQuintal": 4800,
+      "previousPrice": 4200,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 45.0
+    },
+    {
+      "id": "dragon_fruit",
+      "nameEn": "Dragon Fruit",
+      "nameHi": "ड्रैगन फ्रूट",
+      "nameTe": "డ్రాగన్ ఫ్రూట్",
+      "emoji": "🐉",
+      "category": "Fruit",
+      "season": "Perennial (Harvest Jun–Nov)",
+      "accentHex": "#EC407A",
+      "soilIds": [
+        "red_loamy",
+        "sandy"
+      ],
+      "soilRequirement": "Fast-draining sandy loam or red soil; cactus-like low water need.",
+      "minPh": 5.5,
+      "maxPh": 7.0,
+      "minTempC": 20.0,
+      "maxTempC": 36.0,
+      "minMoisturePct": 30,
+      "maxMoisturePct": 55,
+      "seedRatePerAcre": "500 poles / 2,000 cuttings/acre",
+      "npkSchedule": [
+        "Per pole: 15 kg FYM + 250 g SSP + bio-fertilizers quarterly"
+      ],
+      "irrigationStages": [
+        "Drip irrigation once every 3–5 days in dry heat; never flood"
+      ],
+      "harvestTimeline": "Yields from Month 12–14; pick 30–35 days after night flowering.",
+      "mandiMarket": "Bhuj / Hyderabad Mandi",
+      "mandiPricePerQuintal": 14500,
+      "previousPrice": 13500,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 55.0
+    },
+    {
+      "id": "strawberry",
+      "nameEn": "Strawberry",
+      "nameHi": "स्ट्रॉबेरी",
+      "nameTe": "స్ట్రాబెర్రీ",
+      "emoji": "🍓",
+      "category": "Fruit",
+      "season": "Rabi / Cool Season",
+      "accentHex": "#E53935",
+      "soilIds": [
+        "red_loamy",
+        "alluvial"
+      ],
+      "soilRequirement": "Raised mulched beds of sandy loam in cool climates (Oct–Mar).",
+      "minPh": 5.5,
+      "maxPh": 6.5,
+      "minTempC": 10.0,
+      "maxTempC": 24.0,
+      "minMoisturePct": 55,
+      "maxMoisturePct": 75,
+      "seedRatePerAcre": "22,000 – 25,000 runners/acre",
+      "npkSchedule": [
+        "Basal: 12 tons compost + 30 kg DAP; weekly Calcium + Potash fertigation"
+      ],
+      "irrigationStages": [
+        "Plastic mulch + drip daily 15–20 min to keep berries off wet soil"
+      ],
+      "harvestTimeline": "60 – 75 days after planting; harvest early morning when 80% red.",
+      "mandiMarket": "Mahabaleshwar / Pune Mandi",
+      "mandiPricePerQuintal": 22000,
+      "previousPrice": 20500,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 45.0
+    },
+    {
+      "id": "jackfruit",
+      "nameEn": "Jackfruit (Kathal)",
+      "nameHi": "कटहल",
+      "nameTe": "పనస",
+      "emoji": "🍈",
+      "category": "Fruit",
+      "season": "Perennial (Harvest Mar–Jul)",
+      "accentHex": "#827717",
+      "soilIds": [
+        "red_loamy",
+        "alluvial"
+      ],
+      "soilRequirement": "Deep well-drained alluvial or laterite soil; zero waterlogging.",
+      "minPh": 6.0,
+      "maxPh": 7.5,
+      "minTempC": 22.0,
+      "maxTempC": 36.0,
+      "minMoisturePct": 55,
+      "maxMoisturePct": 80,
+      "seedRatePerAcre": "40 – 45 grafted trees/acre (10m x 10m)",
+      "npkSchedule": [
+        "40 kg FYM + 500 g N + 250 g P2O5 + 500 g K2O per mature tree"
+      ],
+      "irrigationStages": [
+        "Mostly rainfed after Year 3; irrigate young saplings in summer"
+      ],
+      "harvestTimeline": "Year 4–5 onwards; hollow sound when tapped signals ripe fruit.",
+      "mandiMarket": "Panruti / Thrissur Mandi",
+      "mandiPricePerQuintal": 2800,
+      "previousPrice": 2600,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 110.0
+    },
+    {
+      "id": "marigold",
+      "nameEn": "Marigold (Genda)",
+      "nameHi": "गेंदा",
+      "nameTe": "బంతి పువ్వు",
+      "emoji": "🌼",
+      "category": "Flower",
+      "season": "All-Season (Peak Festivals)",
+      "accentHex": "#FF9800",
+      "soilIds": [
+        "red_loamy",
+        "alluvial"
+      ],
+      "soilRequirement": "Well-drained loamy soil; also great nematode-repellent trap crop.",
+      "minPh": 6.0,
+      "maxPh": 7.5,
+      "minTempC": 16.0,
+      "maxTempC": 32.0,
+      "minMoisturePct": 50,
+      "maxMoisturePct": 72,
+      "seedRatePerAcre": "400 – 600 g seed/acre",
+      "npkSchedule": [
+        "Basal: 8 tons FYM + 30 kg DAP + 20 kg MOP",
+        "Day 30: 20 kg Urea + pinch tips"
+      ],
+      "irrigationStages": [
+        "Every 5–7 days; avoid wetting blooms during peak afternoon"
+      ],
+      "harvestTimeline": "60 – 65 days after transplanting; pick full blossoms in cool morning.",
+      "mandiMarket": "Ghazipur / Gudimalkapur Mandi",
+      "mandiPricePerQuintal": 5500,
+      "previousPrice": 4800,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 55.0
+    },
+    {
+      "id": "rose",
+      "nameEn": "Rose (Desi/Dutch)",
+      "nameHi": "गुलाब",
+      "nameTe": "గులాబీ",
+      "emoji": "🌹",
+      "category": "Flower",
+      "season": "Perennial (Year-Round)",
+      "accentHex": "#D81B60",
+      "soilIds": [
+        "red_loamy",
+        "alluvial"
+      ],
+      "soilRequirement": "Rich loamy soil with 6+ hours sunlight and good aeration.",
+      "minPh": 6.0,
+      "maxPh": 7.0,
+      "minTempC": 15.0,
+      "maxTempC": 28.0,
+      "minMoisturePct": 55,
+      "maxMoisturePct": 75,
+      "seedRatePerAcre": "2,000 – 2,500 plants/acre (Open field)",
+      "npkSchedule": [
+        "Basal: 10 tons FYM + Bone meal; monthly NPK + Micronutrients post-pruning"
+      ],
+      "irrigationStages": [
+        "Drip 2–3 L/plant/day; avoid wetting foliage at night"
+      ],
+      "harvestTimeline": "Starts flowering 3 months after planting; harvest buds at tight color show.",
+      "mandiMarket": "Bengaluru / Pushkar Mandi",
+      "mandiPricePerQuintal": 9500,
+      "previousPrice": 8800,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 35.0
+    },
+    {
+      "id": "jasmine",
+      "nameEn": "Jasmine (Mogra/Malli)",
+      "nameHi": "चमेली (मोगरा)",
+      "nameTe": "మల్లెపువ్వు",
+      "emoji": "🌼",
+      "category": "Flower",
+      "season": "Perennial (Peak Mar–Oct)",
+      "accentHex": "#8E24AA",
+      "soilIds": [
+        "red_loamy",
+        "sandy"
+      ],
+      "soilRequirement": "Well-drained sandy loam with bright warm sunshine.",
+      "minPh": 6.0,
+      "maxPh": 7.5,
+      "minTempC": 22.0,
+      "maxTempC": 35.0,
+      "minMoisturePct": 50,
+      "maxMoisturePct": 72,
+      "seedRatePerAcre": "1,600 – 1,800 rooted plants/acre",
+      "npkSchedule": [
+        "10 kg FYM + 60 g N : 120 g P2O5 : 120 g K2O per bush twice yearly"
+      ],
+      "irrigationStages": [
+        "Weekly in summer; prune hard in Nov–Dec for heavy spring flush"
+      ],
+      "harvestTimeline": "Yields from Month 8–10; hand-pick unopened white buds early morning.",
+      "mandiMarket": "Madurai / Hyderabad Mandi",
+      "mandiPricePerQuintal": 18000,
+      "previousPrice": 16500,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 18.0
+    },
+    {
+      "id": "napier_grass",
+      "nameEn": "Super Napier (Fodder)",
+      "nameHi": "नेपियर घास",
+      "nameTe": "నేపియర్ గడ్డి",
+      "emoji": "🌿",
+      "category": "Fodder",
+      "season": "Perennial (Year-Round)",
+      "accentHex": "#33691E",
+      "soilIds": [
+        "alluvial",
+        "black_cotton",
+        "red_loamy"
+      ],
+      "soilRequirement": "Any fertile irrigated soil; top high-protein dairy fodder crop.",
+      "minPh": 5.5,
+      "maxPh": 8.0,
+      "minTempC": 20.0,
+      "maxTempC": 38.0,
+      "minMoisturePct": 60,
+      "maxMoisturePct": 88,
+      "seedRatePerAcre": "12,000 – 14,000 stem cuttings/acre",
+      "npkSchedule": [
+        "Basal: 10 tons FYM + 25 kg DAP",
+        "After every cut: 20 kg Urea + slurry"
+      ],
+      "irrigationStages": [
+        "Every 7–10 days in summer; tolerates short wet spells"
+      ],
+      "harvestTimeline": "First cut at 60–70 days; subsequent cuts every 45 days for 4–5 years.",
+      "mandiMarket": "Local Dairy Direct",
+      "mandiPricePerQuintal": 350,
+      "previousPrice": 320,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 450.0
+    },
+    {
+      "id": "berseem",
+      "nameEn": "Berseem Clover (Fodder)",
+      "nameHi": "बरसीम",
+      "nameTe": "బర్సీమ్",
+      "emoji": "☘️",
+      "category": "Fodder",
+      "season": "Rabi",
+      "accentHex": "#2E7D32",
+      "soilIds": [
+        "alluvial",
+        "black_cotton"
+      ],
+      "soilRequirement": "Moist fertile clay loam; king of winter dairy fodder in North India.",
+      "minPh": 6.5,
+      "maxPh": 7.8,
+      "minTempC": 12.0,
+      "maxTempC": 24.0,
+      "minMoisturePct": 60,
+      "maxMoisturePct": 85,
+      "seedRatePerAcre": "10 – 12 kg/acre",
+      "npkSchedule": [
+        "Inoculate seed with Rhizobium trifolii",
+        "Basal: 40 kg DAP + 10 kg Urea"
+      ],
+      "irrigationStages": [
+        "Every 12–15 days after first cutting"
+      ],
+      "harvestTimeline": "First cut 50–55 days; 5–6 cuts through April.",
+      "mandiMarket": "Local Dairy Direct",
+      "mandiPricePerQuintal": 300,
+      "previousPrice": 280,
+      "trend": "STABLE",
+      "avgYieldQuintalsPerAcre": 280.0
+    },
+    {
+      "id": "aloe_vera",
+      "nameEn": "Aloe Vera",
+      "nameHi": "एलोवेरा",
+      "nameTe": "కలబంద",
+      "emoji": "🪴",
+      "category": "Medicinal",
+      "season": "Perennial (Year-Round)",
+      "accentHex": "#00897B",
+      "soilIds": [
+        "sandy",
+        "red_loamy"
+      ],
+      "soilRequirement": "Arid sandy loam with zero waterlogging; thrives in semi-arid India.",
+      "minPh": 6.0,
+      "maxPh": 8.2,
+      "minTempC": 20.0,
+      "maxTempC": 38.0,
+      "minMoisturePct": 25,
+      "maxMoisturePct": 50,
+      "seedRatePerAcre": "4,500 – 5,000 suckers/acre",
+      "npkSchedule": [
+        "Basal: 4 tons FYM / Vermicompost (organic preferred by buyers)"
+      ],
+      "irrigationStages": [
+        "Light irrigation every 15–20 days in dry summer only"
+      ],
+      "harvestTimeline": "First harvest 8–10 months; harvest 3–4 thick outer leaves quarterly.",
+      "mandiMarket": "Neemuch / Haridwar Herbal Mandi",
+      "mandiPricePerQuintal": 1100,
+      "previousPrice": 1000,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 150.0
+    },
+    {
+      "id": "ashwagandha",
+      "nameEn": "Ashwagandha",
+      "nameHi": "अश्वगंधा",
+      "nameTe": "అశ్వగంధ",
+      "emoji": "🌱",
+      "category": "Medicinal",
+      "season": "Kharif (Late Aug–Jan)",
+      "accentHex": "#6D4C41",
+      "soilIds": [
+        "red_loamy",
+        "sandy"
+      ],
+      "soilRequirement": "Dry well-drained sandy loam or light red soil (MP, Rajasthan).",
+      "minPh": 6.8,
+      "maxPh": 8.2,
+      "minTempC": 18.0,
+      "maxTempC": 34.0,
+      "minMoisturePct": 25,
+      "maxMoisturePct": 50,
+      "seedRatePerAcre": "4 – 5 kg/acre",
+      "npkSchedule": [
+        "Organic preferred: 3 tons FYM + 100 kg Neem cake/acre"
+      ],
+      "irrigationStages": [
+        "Rainfed; 1–2 protective irrigations if dry"
+      ],
+      "harvestTimeline": "150 – 170 days when leaves dry and berries turn orange-red.",
+      "mandiMarket": "Neemuch Mandi",
+      "mandiPricePerQuintal": 18500,
+      "previousPrice": 17500,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 3.5
+    },
+    {
+      "id": "tulsi",
+      "nameEn": "Tulsi (Holy Basil)",
+      "nameHi": "तुलसी",
+      "nameTe": "తులసి",
+      "emoji": "🌿",
+      "category": "Medicinal",
+      "season": "Kharif / All-Season",
+      "accentHex": "#1B5E20",
+      "soilIds": [
+        "red_loamy",
+        "alluvial"
+      ],
+      "soilRequirement": "Well-drained loamy soil; easy medicinal/aromatic cash crop.",
+      "minPh": 6.0,
+      "maxPh": 7.5,
+      "minTempC": 20.0,
+      "maxTempC": 35.0,
+      "minMoisturePct": 45,
+      "maxMoisturePct": 70,
+      "seedRatePerAcre": "150 – 200 g seed/acre (nursery)",
+      "npkSchedule": [
+        "Basal: 5 tons vermicompost; avoid harsh synthetic pesticides"
+      ],
+      "irrigationStages": [
+        "Every 7–10 days in dry weather"
+      ],
+      "harvestTimeline": "First cut at 75–90 days at full bloom; 3 harvests per year.",
+      "mandiMarket": "Neemuch / Kannauj Mandi",
+      "mandiPricePerQuintal": 11500,
+      "previousPrice": 10800,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 4.5
+    },
+    {
+      "id": "lemongrass",
+      "nameEn": "Lemongrass",
+      "nameHi": "लेमनग्रास",
+      "nameTe": "నిమ్మగడ్డి",
+      "emoji": "🌿",
+      "category": "Medicinal",
+      "season": "Perennial (Year-Round)",
+      "accentHex": "#558B2F",
+      "soilIds": [
+        "red_loamy",
+        "sandy"
+      ],
+      "soilRequirement": "Sunlit well-drained sandy loam; repels pests and survives drought.",
+      "minPh": 5.5,
+      "maxPh": 7.5,
+      "minTempC": 20.0,
+      "maxTempC": 36.0,
+      "minMoisturePct": 35,
+      "maxMoisturePct": 65,
+      "seedRatePerAcre": "18,000 – 20,000 slips/acre",
+      "npkSchedule": [
+        "Basal: 4 tons FYM + 20 kg DAP; top-dress 20 kg Urea after cuts"
+      ],
+      "irrigationStages": [
+        "Every 12–15 days in summer for high essential oil yield"
+      ],
+      "harvestTimeline": "First cut 90 days; distill fresh herbage every 60–75 days.",
+      "mandiMarket": "Kannauj / Kochi Oil Trade",
+      "mandiPricePerQuintal": 125000,
+      "previousPrice": 120000,
+      "trend": "UP",
+      "avgYieldQuintalsPerAcre": 0.4
     }
   ],
   "diseases": [
@@ -1177,7 +3419,8 @@
         "Avoid excess nitrogen (urea) top-dressing.",
         "Use blast-resistant seed varieties and treat seeds with Carbendazim 2 g/kg.",
         "Keep bunds weed-free and avoid drying the field during cool, dewy nights."
-      ]
+      ],
+      "pathogenType": "Fungal"
     },
     {
       "id": "tomato_early_blight",
@@ -1193,7 +3436,8 @@
         "Stake tomato plants so lower leaves stay off wet soil.",
         "Water via drip irrigation instead of overhead splashing.",
         "Rotate crops away from potato, brinjal, and chilli for 2 seasons."
-      ]
+      ],
+      "pathogenType": "Fungal"
     },
     {
       "id": "chilli_leaf_curl",
@@ -1209,7 +3453,8 @@
         "Raise seedlings under 40-mesh insect-proof nylon net.",
         "Plant 2 border rows of maize around chilli fields to block thrips.",
         "Remove and destroy severely virus-curled plants immediately."
-      ]
+      ],
+      "pathogenType": "Viral"
     },
     {
       "id": "cotton_bollworm",
@@ -1225,7 +3470,8 @@
         "Complete crop harvest by December and avoid extending ratoon cotton.",
         "Deep summer ploughing exposes pupae to sunlight and birds.",
         "Destroy old cotton stalks and fallen bolls after final picking."
-      ]
+      ],
+      "pathogenType": "Insect / Pest"
     },
     {
       "id": "groundnut_tikka",
@@ -1241,7 +3487,8 @@
         "Intercrop groundnut with pearl millet (bajra) or pigeon pea (4:1).",
         "Remove volunteer groundnut plants and buried crop debris.",
         "Ensure timely sowing with recommended spacing for airflow."
-      ]
+      ],
+      "pathogenType": "Fungal"
     },
     {
       "id": "maize_faw",
@@ -1257,7 +3504,8 @@
         "Scout fields twice weekly starting 10 days after germination.",
         "Install 4 FAW pheromone traps per acre immediately after sowing.",
         "Intercrop maize with cowpea or black gram to attract natural wasps."
-      ]
+      ],
+      "pathogenType": "Insect / Pest"
     },
     {
       "id": "sugarcane_red_rot",
@@ -1273,7 +3521,8 @@
         "Always select certified disease-free seed setts from healthy nurseries.",
         "Avoid ratooning infected fields and uproot diseased clumps promptly.",
         "Provide field drainage channels so water does not flow from infected to healthy plots."
-      ]
+      ],
+      "pathogenType": "Fungal"
     },
     {
       "id": "tur_wilt",
@@ -1289,7 +3538,8 @@
         "Intercrop Tur Dal with sorghum (jowar) which naturally suppresses Fusarium fungi.",
         "Use wilt-resistant varieties like ICPL 87119 (Asha) or Maruti.",
         "Practice 3-year crop rotation with cereals."
-      ]
+      ],
+      "pathogenType": "Fungal"
     },
     {
       "id": "onion_purple_blotch",
@@ -1305,7 +3555,8 @@
         "Grow on raised beds with good airflow and avoid overhead evening watering.",
         "Rotate onion with maize or pulses for 2 seasons.",
         "Control onion thrips early so wounds do not invite fungus."
-      ]
+      ],
+      "pathogenType": "Fungal"
     },
     {
       "id": "potato_late_blight",
@@ -1321,7 +3572,8 @@
         "Plant certified disease-free seed tubers from reliable sources.",
         "Ensure high earthing-up so tubers stay protected from washed spores.",
         "Avoid excess nitrogen and harvest promptly when foliage dies."
-      ]
+      ],
+      "pathogenType": "Fungal"
     },
     {
       "id": "brinjal_shoot_borer",
@@ -1337,7 +3589,8 @@
         "Install nylon insect-proof netting over nursery beds.",
         "Intercrop brinjal with coriander or marigold.",
         "Never leave bored fallen fruits lying in the field."
-      ]
+      ],
+      "pathogenType": "Insect / Pest"
     },
     {
       "id": "okra_yellow_vein",
@@ -1353,7 +3606,8 @@
         "Choose YVMV-tolerant hybrids like Arka Anamika or Mahyco Hybrid.",
         "Uproot and bury first infected plants immediately.",
         "Avoid continuous okra cropping in the same plot."
-      ]
+      ],
+      "pathogenType": "Viral"
     },
     {
       "id": "cabbage_diamondback",
@@ -1369,7 +3623,8 @@
         "Use overhead sprinkler misting late afternoon to disrupt moth egg-laying.",
         "Release egg parasitoid Trichogramma early.",
         "Destroy harvest stalks right after cutting heads."
-      ]
+      ],
+      "pathogenType": "Insect / Pest"
     },
     {
       "id": "mango_anthracnose",
@@ -1385,7 +3640,8 @@
         "Remove dead twigs and fallen diseased leaves after harvest.",
         "Avoid spraying synthetic pesticides during peak bee pollination hours.",
         "Keep orchard floor clean and well-drained."
-      ]
+      ],
+      "pathogenType": "Fungal"
     },
     {
       "id": "banana_sigatoka",
@@ -1401,7 +3657,8 @@
         "Maintain proper plant spacing (1.8 x 1.8 m) for wind movement.",
         "Drain stagnant monsoon rainwater promptly.",
         "Supply balanced potash to strengthen leaf cell walls."
-      ]
+      ],
+      "pathogenType": "Fungal"
     },
     {
       "id": "pomegranate_bacterial_blight",
@@ -1417,7 +3674,8 @@
         "Sanitize pruning shears in disinfectant between trees.",
         "Choose dry low-humidity flowering season (Hasta bahar).",
         "Avoid overhead irrigation; use drip only."
-      ]
+      ],
+      "pathogenType": "Bacterial"
     },
     {
       "id": "watermelon_downy_mildew",
@@ -1433,7 +3691,8 @@
         "Space vines widely so morning dew dries fast.",
         "Never water foliage directly in late evening.",
         "Rotate away from cucurbits (gourds/melons) for 2 seasons."
-      ]
+      ],
+      "pathogenType": "Fungal"
     },
     {
       "id": "grapes_downy_mildew",
@@ -1449,6 +3708,718 @@
         "Maintain open canopy training for airflow and sunlight.",
         "Monitor morning leaf wetness after pruning.",
         "Alternate fungicide groups to stop resistance buildup."
+      ],
+      "pathogenType": "Fungal"
+    },
+    {
+      "id": "wheat_yellow_rust",
+      "cropId": "wheat",
+      "nameEn": "Wheat Yellow (Stripe) Rust",
+      "nameHi": "गेहूं का पीला रतुआ",
+      "nameTe": "గోధుమ పసుపు తుప్పు",
+      "severity": "High",
+      "pathogenType": "Fungal",
+      "symptoms": "Yellow-orange powdery pustules arranged in parallel stripes on leaves; blows off onto fingers.",
+      "organicRemedy": "Grow rust-resistant varieties (HD-3086, PBW-826) and avoid excess nitrogen.",
+      "chemicalTreatment": "Propiconazole 25% EC @ 1 ml/L (200 ml/acre) or Tebuconazole 25.9% EC @ 1 ml/L at first stripe sign.",
+      "preventionSteps": [
+        "Inspect fields weekly in cool humid Jan–Feb weather.",
+        "Destroy volunteer wheat plants.",
+        "Use balanced NPK."
+      ]
+    },
+    {
+      "id": "wheat_loose_smut",
+      "cropId": "wheat",
+      "nameEn": "Wheat Loose Smut",
+      "nameHi": "गेहूं का अनावृत कंडवा",
+      "nameTe": "గోధుమ వదులు కాటుక",
+      "severity": "Medium",
+      "pathogenType": "Fungal",
+      "symptoms": "Entire earhead replaced by black powdery fungal spores blowing away leaving bare stalk.",
+      "organicRemedy": "Solar seed treatment (soak 4 hrs morning, dry in hot May sun).",
+      "chemicalTreatment": "Carboxin 37.5% + Thiram 37.5% DS @ 2.5 g/kg seed before sowing.",
+      "preventionSteps": [
+        "Always use certified disease-free seed.",
+        "Rogue out blackened earheads in sealed bags."
+      ]
+    },
+    {
+      "id": "paddy_blb",
+      "cropId": "paddy",
+      "nameEn": "Bacterial Leaf Blight (BLB)",
+      "nameHi": "धान का जीवाणु झुलसा",
+      "nameTe": "వరి బ్యాక్టీరియా ఎండాకు",
+      "severity": "High",
+      "pathogenType": "Bacterial",
+      "symptoms": "Water-soaked yellow-to-straw wavy lesions moving downward from leaf tips with bacterial ooze.",
+      "organicRemedy": "Drain standing water temporarily and spray Pseudomonas fluorescens @ 5 g/L.",
+      "chemicalTreatment": "Copper Oxychloride 50% WP @ 2.5 g/L + Streptocycline @ 0.1 g/L (15 g/acre) as emergency spray.",
+      "preventionSteps": [
+        "Avoid excessive urea during cloudy wet spells.",
+        "Apply Potash @ 15–20 kg/acre.",
+        "Grow resistant varieties."
+      ]
+    },
+    {
+      "id": "paddy_sheath_blight",
+      "cropId": "paddy",
+      "nameEn": "Paddy Sheath Blight",
+      "nameHi": "धान का शीथ ब्लाइट",
+      "nameTe": "వరి పొడ తెగులు",
+      "severity": "High",
+      "pathogenType": "Fungal",
+      "symptoms": "Greenish-grey oval lesions with brown borders on lower leaf sheaths just above waterline.",
+      "organicRemedy": "Apply Trichoderma viride @ 5 g/L at base of tillers.",
+      "chemicalTreatment": "Hexaconazole 5% EC @ 2 ml/L or Validamycin 3% L @ 2.5 ml/L directed at lower canopy.",
+      "preventionSteps": [
+        "Maintain wider spacing for airflow.",
+        "Avoid excess nitrogen.",
+        "Control grassy weeds on bunds."
+      ]
+    },
+    {
+      "id": "paddy_brown_planthopper",
+      "cropId": "paddy",
+      "nameEn": "Brown Planthopper (Hopper Burn)",
+      "nameHi": "भूरा फुदका (बीपीएच)",
+      "nameTe": "వరి సుడిదోమ",
+      "severity": "High",
+      "pathogenType": "Insect / Pest",
+      "symptoms": "Circular patches of yellowing and burnt/dried plants inside dense paddy canopy.",
+      "organicRemedy": "Drain field for 3–4 days; spray Neem oil 3000 ppm @ 3 ml/L toward stem base.",
+      "chemicalTreatment": "Pymetrozine 50% WG @ 0.6 g/L or Dinotefuran 20% SG @ 0.4 g/L directed at base.",
+      "preventionSteps": [
+        "Make 30 cm alleyways every 2 m.",
+        "Avoid broad-spectrum synthetic pyrethroids.",
+        "Conserve spiders & mirid bugs."
+      ]
+    },
+    {
+      "id": "tomato_bacterial_wilt",
+      "cropId": "tomato",
+      "nameEn": "Tomato Bacterial Wilt",
+      "nameHi": "टमाटर का जीवाणु उकठा",
+      "nameTe": "టమాట బ్యాక్టీరియా ఎండు",
+      "severity": "High",
+      "pathogenType": "Bacterial",
+      "symptoms": "Sudden green wilting of whole plant during daytime without yellowing; white milky ooze from cut stem in water.",
+      "organicRemedy": "Drench root zone with Pseudomonas fluorescens @ 10 g/L + apply Neem cake @ 100 kg/acre.",
+      "chemicalTreatment": "No curative chemical; Copper Oxychloride @ 3 g/L + Streptocycline @ 0.15 g/L drench slows spread.",
+      "preventionSteps": [
+        "Rotate with non-solanaceous crops (maize/marigold) for 3 years.",
+        "Use grafted bacterial-wilt-resistant seedlings."
+      ]
+    },
+    {
+      "id": "tomato_tylcv",
+      "cropId": "tomato",
+      "nameEn": "Tomato Leaf Curl Virus",
+      "nameHi": "टमाटर पर्ण कुंचन वायरस",
+      "nameTe": "టమాట ఆకు ముడత వైరస్",
+      "severity": "High",
+      "pathogenType": "Viral",
+      "symptoms": "Upward curling, crinkling, yellowing margins, severe stunting and flower drop (whitefly-transmitted).",
+      "organicRemedy": "Install yellow sticky traps (20/acre); spray Neem oil 1500 ppm @ 3 ml/L for whitefly.",
+      "chemicalTreatment": "Control whitefly vector with Diafenthiuron 50% WP @ 1.2 g/L or Thiamethoxam 25% WG @ 0.4 g/L.",
+      "preventionSteps": [
+        "Raise nursery under 40-mesh insect-proof net.",
+        "Use resistant hybrids like Arka Rakshak.",
+        "Rogue infected plants early."
+      ]
+    },
+    {
+      "id": "tomato_blossom_end_rot",
+      "cropId": "tomato",
+      "nameEn": "Blossom End Rot (Calcium Deficiency)",
+      "nameHi": "ब्लॉसम एंड रॉट",
+      "nameTe": "టమాట అడుగు కుళ్లు",
+      "severity": "Medium",
+      "pathogenType": "Physiological / Deficiency",
+      "symptoms": "Dark sunken leathery patch at the bottom (blossom end) of developing tomato fruits.",
+      "organicRemedy": "Keep soil moisture even with straw mulch; foliar spray seaweed + humic acid.",
+      "chemicalTreatment": "Spray Calcium Nitrate @ 2–3 g/L on foliage & young fruits every 10 days.",
+      "preventionSteps": [
+        "Avoid sudden dry-to-flood irrigation swings.",
+        "Maintain soil pH 6.2–6.8.",
+        "Avoid excess urea."
+      ]
+    },
+    {
+      "id": "cotton_pink_bollworm",
+      "cropId": "cotton",
+      "nameEn": "Pink Bollworm (PBW)",
+      "nameHi": "गुलाबी सुंडी",
+      "nameTe": "పత్తి గులాబీ రంగు పురుగు",
+      "severity": "High",
+      "pathogenType": "Insect / Pest",
+      "symptoms": "Rosetted unopened flowers, entry holes in green bolls, pink larvae eating cotton seeds & lint.",
+      "organicRemedy": "Install pheromone traps (8/acre) & release Trichogramma egg parasitoids.",
+      "chemicalTreatment": "Profenofos 50% EC @ 2 ml/L or Emamectin Benzoate 5% SG @ 0.4 g/L at ETL threshold.",
+      "preventionSteps": [
+        "Complete crop termination by Dec–Jan.",
+        "Avoid ratooning cotton.",
+        "Destroy stalks promptly."
+      ]
+    },
+    {
+      "id": "cotton_whitefly",
+      "cropId": "cotton",
+      "nameEn": "Cotton Whitefly & Sooty Mold",
+      "nameHi": "कपास की सफेद मक्खी",
+      "nameTe": "పత్తి తెల్లదోమ",
+      "severity": "High",
+      "pathogenType": "Insect / Pest",
+      "symptoms": "Tiny white flies underneath leaves; sticky honeydew leading to black sooty mold & leaf curl.",
+      "organicRemedy": "Yellow sticky traps (15/acre) + Neem oil @ 3 ml/L + fish oil rosin soap.",
+      "chemicalTreatment": "Pyriproxyfen 10% EC @ 2 ml/L or Flonicamid 50% WG @ 0.3 g/L (rotate actives).",
+      "preventionSteps": [
+        "Never spray synthetic pyrethroids repeatedly.",
+        "Keep weeds around bunds clean."
+      ]
+    },
+    {
+      "id": "cotton_wilt",
+      "cropId": "cotton",
+      "nameEn": "Cotton Fusarium Wilt",
+      "nameHi": "कपास का उकठा रोग",
+      "nameTe": "పత్తి ఎండు తెగులు",
+      "severity": "High",
+      "pathogenType": "Fungal",
+      "symptoms": "Yellowing and browning from leaf margin inward; black vascular streaks inside split stem.",
+      "organicRemedy": "Treat seed & drench root zone with Trichoderma viride @ 10 g/L.",
+      "chemicalTreatment": "Carbendazim 50% WP @ 1.5 g/L root drench around affected patches.",
+      "preventionSteps": [
+        "Rotate cotton with sorghum/pulses.",
+        "Add 4 tons FYM + 100 kg Neem cake/acre."
+      ]
+    },
+    {
+      "id": "chilli_anthracnose",
+      "cropId": "chilli",
+      "nameEn": "Chilli Anthracnose / Dieback",
+      "nameHi": "मिर्च का एन्थ्रेक्नोज (डाईबैक)",
+      "nameTe": "మిరప కాయకుళ్లు / కొమ్మ ఎండు",
+      "severity": "High",
+      "pathogenType": "Fungal",
+      "symptoms": "Sunken circular dark spots with concentric rings on red/green pods; drying from shoot tips downward.",
+      "organicRemedy": "Spray Neem oil + Trichoderma or baking soda solution lightly on early fruit stage.",
+      "chemicalTreatment": "Azoxystrobin 23% SC @ 1 ml/L or Difenoconazole 25% EC @ 0.5 ml/L alternating with Mancozeb @ 2.5 g/L.",
+      "preventionSteps": [
+        "Use hot-water/Captan treated seeds.",
+        "Avoid overhead irrigation during fruit ripening."
+      ]
+    },
+    {
+      "id": "chilli_powdery_mildew",
+      "cropId": "chilli",
+      "nameEn": "Powdery Mildew",
+      "nameHi": "चूर्णिल आसिता (सफेद चूर्ण)",
+      "nameTe": "బూడిద తెగులు",
+      "severity": "Medium",
+      "pathogenType": "Fungal",
+      "symptoms": "White powdery dusty coating on underside of leaves causing premature leaf drop.",
+      "organicRemedy": "Spray Wettable Sulphur 80% WP @ 2 g/L or potassium bicarbonate early morning.",
+      "chemicalTreatment": "Myclobutanil 10% WP @ 0.5 g/L or Azoxystrobin + Tebuconazole @ 1 ml/L.",
+      "preventionSteps": [
+        "Avoid shaded dense planting.",
+        "Spray early during dry cool mornings & warm days."
+      ]
+    },
+    {
+      "id": "soybean_yvm",
+      "cropId": "soybean",
+      "nameEn": "Soybean Yellow Mosaic Virus",
+      "nameHi": "सोयाबीन पीला मोज़ेक",
+      "nameTe": "సోయా పసుపు మొజాయిక్",
+      "severity": "High",
+      "pathogenType": "Viral",
+      "symptoms": "Bright yellow-green irregular mottling across leaves, stunted pods, empty seeds.",
+      "organicRemedy": "Yellow sticky traps + Neem seed kernel extract 5% against whitefly vector.",
+      "chemicalTreatment": "Thiamethoxam 25% WG @ 0.4 g/L or Acetamiprid 20% SP @ 0.2 g/L for vector control.",
+      "preventionSteps": [
+        "Use resistant varieties (JS-20-29, NRC-138).",
+        "Rogue infected plants immediately."
+      ]
+    },
+    {
+      "id": "soybean_rust",
+      "cropId": "soybean",
+      "nameEn": "Soybean Asian Rust",
+      "nameHi": "सोयाबीन रतुआ",
+      "nameTe": "సోయా తుప్పు తెగులు",
+      "severity": "High",
+      "pathogenType": "Fungal",
+      "symptoms": "Tiny tan-to-reddish-brown pustules on leaf undersides leading to premature defoliation.",
+      "organicRemedy": "Ensure good spacing & airflow; apply Neem oil early as preventive.",
+      "chemicalTreatment": "Hexaconazole 5% EC @ 1 ml/L or Pyraclostrobin + Epoxiconazole @ 1 ml/L at pod initiation.",
+      "preventionSteps": [
+        "Scout lower canopy leaves after 30 days.",
+        "Avoid continuous soybean monoculture."
+      ]
+    },
+    {
+      "id": "chickpea_wilt",
+      "cropId": "chickpea",
+      "nameEn": "Chickpea Fusarium Wilt",
+      "nameHi": "चना उकठा",
+      "nameTe": "శనగ ఎండు తెగులు",
+      "severity": "High",
+      "pathogenType": "Fungal",
+      "symptoms": "Sudden drooping of twigs with dull green leaves; black internal root discoloration.",
+      "organicRemedy": "Seed treatment with Trichoderma viride @ 6 g/kg + soil drenching.",
+      "chemicalTreatment": "Carbendazim + Mancozeb @ 2.5 g/kg seed treatment before sowing.",
+      "preventionSteps": [
+        "Deep summer ploughing.",
+        "Avoid early warm-weather sowing.",
+        "Grow JG-11 / wilt-tolerant lines."
+      ]
+    },
+    {
+      "id": "mustard_white_rust",
+      "cropId": "mustard",
+      "nameEn": "Mustard White Rust",
+      "nameHi": "सरसों का सफेद रतुआ",
+      "nameTe": "ఆవాల తెల్ల తుప్పు",
+      "severity": "Medium",
+      "pathogenType": "Fungal",
+      "symptoms": "Chalky white raised blisters on lower leaves and swollen twisted staghead flower stalks.",
+      "organicRemedy": "Remove affected lower leaves; spray Trichoderma/Neem preventive.",
+      "chemicalTreatment": "Metalaxyl-M + Mancozeb (Ridomil Gold) @ 2 g/L or Mancozeb @ 2.5 g/L.",
+      "preventionSteps": [
+        "Sow on time (Oct) with recommended spacing.",
+        "Treat seed with Metalaxyl @ 3 g/kg."
+      ]
+    },
+    {
+      "id": "mustard_aphid",
+      "cropId": "mustard",
+      "nameEn": "Mustard Aphids (Mahoo)",
+      "nameHi": "सरसों का माहू (चेपा)",
+      "nameTe": "ఆవాల పేనుబంక",
+      "severity": "High",
+      "pathogenType": "Insect / Pest",
+      "symptoms": "Dense greenish-yellow clusters sucking sap from tender shoots & flower stalks; sticky honeydew.",
+      "organicRemedy": "Spray Neem oil @ 3 ml/L + soap or conserve ladybird beetles.",
+      "chemicalTreatment": "Imidacloprid 17.8% SL @ 0.3 ml/L or Thiamethoxam 25% WG @ 0.25 g/L (spray evening to spare bees).",
+      "preventionSteps": [
+        "Install yellow sticky traps.",
+        "Avoid excess urea.",
+        "Never spray at midday flowering."
+      ]
+    },
+    {
+      "id": "banana_panama_wilt",
+      "cropId": "banana",
+      "nameEn": "Banana Panama Wilt",
+      "nameHi": "केले का पनामा उकठा",
+      "nameTe": "అరటి పనామా ఎండు",
+      "severity": "High",
+      "pathogenType": "Fungal",
+      "symptoms": "Yellowing of outer older leaves buckling downward like a skirt; reddish-brown corm streaks.",
+      "organicRemedy": "Use tissue-culture disease-free suckers; drench with Trichoderma + Pseudomonas @ 20 g/L.",
+      "chemicalTreatment": "Carbendazim 50% WP @ 2 g/L soil drench (quarantine infected mats immediately).",
+      "preventionSteps": [
+        "Improve drainage immediately.",
+        "Apply lime in acidic soils.",
+        "Never share cutting knives between plants."
+      ]
+    },
+    {
+      "id": "banana_bunchy_top",
+      "cropId": "banana",
+      "nameEn": "Banana Bunchy Top Virus",
+      "nameHi": "केले का बंची टॉप वायरस",
+      "nameTe": "అరటి బంచి టాప్ వైరస్",
+      "severity": "High",
+      "pathogenType": "Viral",
+      "symptoms": "Narrow upright clustered leaves at top (rosette), dark green Morse-code streaks on petioles.",
+      "organicRemedy": "Control banana aphid vector with Neem oil + soap; remove infected clumps completely.",
+      "chemicalTreatment": "Imidacloprid 17.8% SL @ 0.5 ml/L for aphid control; inject/destroy virus-positive mats.",
+      "preventionSteps": [
+        "Source ONLY certified virus-indexed tissue culture plants.",
+        "Keep perimeter weed-free."
+      ]
+    },
+    {
+      "id": "citrus_canker",
+      "cropId": "lemon",
+      "nameEn": "Citrus Canker",
+      "nameHi": "नींबू का कैंकर रोग",
+      "nameTe": "నిమ్మ క్యాంకర్ తెగులు",
+      "severity": "High",
+      "pathogenType": "Bacterial",
+      "symptoms": "Raised corky brown scabby craters surrounded by bright yellow halos on leaves, twigs, and fruits.",
+      "organicRemedy": "Prune & burn infected twigs; spray Neem oil @ 3 ml/L to curb leaf miner entry wounds.",
+      "chemicalTreatment": "Copper Oxychloride 50% WP @ 3 g/L + Streptocycline @ 0.1 g/L after new flushes & rains.",
+      "preventionSteps": [
+        "Control citrus leaf miner promptly.",
+        "Provide windbreaks around orchards."
+      ]
+    },
+    {
+      "id": "citrus_greening",
+      "cropId": "sweet_orange",
+      "nameEn": "Citrus Greening (HLB)",
+      "nameHi": "सिट्रस ग్రీनिंग",
+      "nameTe": "నిమ్మ పచ్చదనం వైరస్",
+      "severity": "High",
+      "pathogenType": "Bacterial",
+      "symptoms": "Asymmetric blotchy yellow mottling on leaves, lopsided small bitter fruits remaining green at base.",
+      "organicRemedy": "Control Asian citrus psyllid vector with Neem oil & beneficial predators; optimize micronutrients.",
+      "chemicalTreatment": "Thiamethoxam 25% WG @ 0.4 g/L or Imidacloprid @ 0.5 ml/L on new flushes against psyllid.",
+      "preventionSteps": [
+        "Plant certified budwood nurseries.",
+        "Apply foliar Zn + Fe + B chelates to sustain tree vigor."
+      ]
+    },
+    {
+      "id": "papaya_ring_spot",
+      "cropId": "papaya",
+      "nameEn": "Papaya Ring Spot Virus (PRSV)",
+      "nameHi": "पपीता रिंग स्पॉट वायरस",
+      "nameTe": "బొప్పాయి రింగ్ స్పాట్ వైరస్",
+      "severity": "High",
+      "pathogenType": "Viral",
+      "symptoms": "Oily dark green concentric rings on fruits, mottled mosaic leaves, shoestring distortion.",
+      "organicRemedy": "Intercrop maize border as barrier; spray mineral/Neem oil for aphids.",
+      "chemicalTreatment": "No cure for virus; Dimethoate/Imidacloprid against aphid vectors on nearby crops.",
+      "preventionSteps": [
+        "Grow inside insect-proof net initially.",
+        "Rogue diseased trees immediately.",
+        "Choose tolerant hybrids (Red Lady)."
+      ]
+    },
+    {
+      "id": "apple_scab",
+      "cropId": "apple",
+      "nameEn": "Apple Scab",
+      "nameHi": "सेब का स्कैब रोग",
+      "nameTe": "ఆపిల్ స్కాబ్ తెగులు",
+      "severity": "High",
+      "pathogenType": "Fungal",
+      "symptoms": "Velvety olive-green to black corky scab spots on leaves and fruits causing deformation.",
+      "organicRemedy": "Collect & compost/burn fallen infected autumn leaves to break spore cycle.",
+      "chemicalTreatment": "Dodine 65% WP @ 0.6 g/L or Captan 50% WP @ 2 g/L from green tip through petal fall.",
+      "preventionSteps": [
+        "Prune canopy for rapid drying.",
+        "Spray 5% urea on fallen leaves after harvest."
+      ]
+    },
+    {
+      "id": "root_knot_nematode",
+      "cropId": "tomato",
+      "nameEn": "Root-Knot Nematode",
+      "nameHi": "जड़ गांठ सूत्रकृमि (नेमाटोड)",
+      "nameTe": "వేరు కణుపు నెమటోడ్",
+      "severity": "High",
+      "pathogenType": "Nematode",
+      "symptoms": "Stunted yellowing plants wilting in afternoon sun; swollen beads/galls/knots on pulled roots.",
+      "organicRemedy": "Apply Neem cake @ 200 kg/acre + Paecilomyces lilacinus bio-nematicide + intercrop Marigold.",
+      "chemicalTreatment": "Fluopyram 34.48% SC @ 0.5 ml/L drip drench or Velum Prime per label dose.",
+      "preventionSteps": [
+        "Solarize nursery beds with clear polythene for 4 weeks.",
+        "Rotate with cereal/marigold crops."
+      ]
+    },
+    {
+      "id": "iron_chlorosis",
+      "cropId": "groundnut",
+      "nameEn": "Iron Deficiency Chlorosis",
+      "nameHi": "लौह तत्व की कमी (पीलापन)",
+      "nameTe": "ఇనుపధాతు లోపం",
+      "severity": "Medium",
+      "pathogenType": "Physiological / Deficiency",
+      "symptoms": "Youngest upper leaves turn bright pale yellow while veins stay sharply green (interveinal chlorosis).",
+      "organicRemedy": "Add well-rotted FYM + green manure; reduce excess soil alkalinity with Gypsum.",
+      "chemicalTreatment": "Foliar spray Ferrous Sulphate (FeSO4) @ 5 g/L + Citric Acid @ 1 g/L twice at 10-day gap.",
+      "preventionSteps": [
+        "Test soil pH (high pH >7.8 locks iron).",
+        "Avoid waterlogging."
+      ]
+    },
+    {
+      "id": "zinc_deficiency",
+      "cropId": "paddy",
+      "nameEn": "Zinc Deficiency (Khaira Disease)",
+      "nameHi": "खैरा रोग (जिंक की कमी)",
+      "nameTe": "వరి ఖైరా (జింక్ లోపం)",
+      "severity": "Medium",
+      "pathogenType": "Physiological / Deficiency",
+      "symptoms": "Rusty reddish-brown speckles on middle leaves starting 2–3 weeks after transplanting; stunted hills.",
+      "organicRemedy": "Apply organic compost and green manure (Dhaincha) before puddling.",
+      "chemicalTreatment": "Foliar spray Zinc Sulphate (21%) @ 5 g/L + 2.5 g slaked lime, or basal 10 kg ZnSO4/acre.",
+      "preventionSteps": [
+        "Avoid combining Zinc Sulphate directly with DAP in the same tank."
+      ]
+    },
+    {
+      "id": "damping_off",
+      "cropId": "brinjal",
+      "nameEn": "Nursery Damping-Off",
+      "nameHi": "नर्सरी गलन (डैम्पिंग ऑफ)",
+      "nameTe": "నారు కుళ్లు తెగులు",
+      "severity": "High",
+      "pathogenType": "Fungal",
+      "symptoms": "Emerging tender seedlings rot at soil line, collapse, and die in circular wet patches.",
+      "organicRemedy": "Solarize raised nursery beds + mix Trichoderma viride @ 50 g per sq.m.",
+      "chemicalTreatment": "Metalaxyl + Mancozeb @ 2 g/L gentle soil drench around seedlings.",
+      "preventionSteps": [
+        "Never overwater nursery trays.",
+        "Ensure bright sunlight & airflow."
+      ]
+    },
+    {
+      "id": "turmeric_rhizome_rot",
+      "cropId": "turmeric",
+      "nameEn": "Turmeric Rhizome Rot",
+      "nameHi": "हल्दी का प्रकंद सड़न",
+      "nameTe": "పసుపు దుంప కుళ్లు",
+      "severity": "High",
+      "pathogenType": "Fungal",
+      "symptoms": "Yellowing of leaf tips progressing downward; soft foul-smelling rotting rhizomes underground.",
+      "organicRemedy": "Dip seed rhizomes in Trichoderma viride + Pseudomonas @ 10 g/L for 30 min before planting.",
+      "chemicalTreatment": "Metalaxyl-M + Mancozeb @ 2.5 g/L soil drench around infected beds.",
+      "preventionSteps": [
+        "Grow strictly on raised beds with drainage channels.",
+        "Rotate with maize/pulses."
+      ]
+    },
+    {
+      "id": "rose_black_spot",
+      "cropId": "rose",
+      "nameEn": "Rose Black Spot",
+      "nameHi": "गुलाब का काला धब्बा",
+      "nameTe": "గులాబీ నల్ల మచ్చ తెగులు",
+      "severity": "Medium",
+      "pathogenType": "Fungal",
+      "symptoms": "Circular black spots with feathery margins surrounded by yellow halos; rapid leaf fall.",
+      "organicRemedy": "Spray Neem oil @ 3 ml/L + baking soda @ 2 g/L in cool morning; remove fallen leaves.",
+      "chemicalTreatment": "Azoxystrobin @ 1 ml/L or Mancozeb @ 2 g/L every 12 days in humid season.",
+      "preventionSteps": [
+        "Water only soil base—never wet leaves at dusk.",
+        "Prune inner crossing stems."
+      ]
+    },
+    {
+      "id": "coconut_bud_rot",
+      "cropId": "coconut",
+      "nameEn": "Coconut Bud Rot & Rhinoceros Beetle",
+      "nameHi": "नारियल बड रॉट / गैंडा भृंग",
+      "nameTe": "కొబ్బరి మొవ్వు కుళ్లు",
+      "severity": "High",
+      "pathogenType": "Fungal",
+      "symptoms": "Heart spindle leaf turns pale yellow, droops, and pulls out easily with foul rot smell.",
+      "organicRemedy": "Clean crown debris; fill leaf axils with sand + Neem cake + Trichoderma mixture.",
+      "chemicalTreatment": "Apply Copper Oxychloride paste on cleaned bud + Mancozeb sachet in leaf axil.",
+      "preventionSteps": [
+        "Destroy decaying dead trunks (beetle breeding sites).",
+        "Avoid standing water at base."
+      ]
+    },
+    {
+      "id": "ginger_bacterial_wilt",
+      "cropId": "ginger",
+      "nameEn": "Ginger Bacterial Wilt",
+      "nameHi": "अदरक का जीवाणु उकठा",
+      "nameTe": "అల్లం బ్యాక్టీరియా ఎండు",
+      "severity": "High",
+      "pathogenType": "Bacterial",
+      "symptoms": "Rapid green rolling and yellowing of lower leaves progressing upward; oozing milky paste from cut stem.",
+      "organicRemedy": "Solarize soil & treat rhizomes with Pseudomonas fluorescens; rogue entire infected clump.",
+      "chemicalTreatment": "Drench with Copper Oxychloride @ 3 g/L + Streptocycline @ 0.15 g/L around healthy neighbors.",
+      "preventionSteps": [
+        "Use certified hill-grown disease-free seed rhizomes.",
+        "Avoid planting ginger after tomato/potato."
+      ]
+    },
+    {
+      "id": "jowar_shoot_fly",
+      "cropId": "jowar",
+      "nameEn": "Sorghum Shoot Fly",
+      "nameHi": "ज्वार की तना मक्खी",
+      "nameTe": "జొన్న మొవ్వ తొలుచు ఈగ",
+      "severity": "High",
+      "pathogenType": "Insect / Pest",
+      "symptoms": "Central shoot of 1–4 week seedling withers and dries ('dead heart') pulling out easily.",
+      "organicRemedy": "Sow early at monsoon onset; place fishmeal-baited traps.",
+      "chemicalTreatment": "Seed treatment with Imidacloprid 48% FS @ 10 ml/kg or spray Lambda-Cyhalothrin at early ETL.",
+      "preventionSteps": [
+        "Higher seed rate + thin out dead hearts at Day 14."
+      ]
+    },
+    {
+      "id": "ragi_blast",
+      "cropId": "ragi",
+      "nameEn": "Finger Millet (Ragi) Blast",
+      "nameHi": "रागी ब्लास्ट",
+      "nameTe": "రాగి అగ్గి తెగులు",
+      "severity": "High",
+      "pathogenType": "Fungal",
+      "symptoms": "Spindle-shaped brown spots with grey centers on leaves; neck turns black causing chaffy ears.",
+      "organicRemedy": "Treat seed with Pseudomonas fluorescens @ 10 g/kg.",
+      "chemicalTreatment": "Tricyclazole 75% WP @ 0.6 g/L or Carbendazim @ 1 g/L at boot leaf & flowering.",
+      "preventionSteps": [
+        "Use resistant cultivars (GPU-28, Indaf-5).",
+        "Avoid excess nitrogen."
+      ]
+    },
+    {
+      "id": "groundnut_stem_rot",
+      "cropId": "groundnut",
+      "nameEn": "Groundnut Stem Rot (Collar Rot)",
+      "nameHi": "मूंगफली का तना गलन",
+      "nameTe": "వేరుశనగ కాండం కుళ్లు",
+      "severity": "High",
+      "pathogenType": "Fungal",
+      "symptoms": "White cottony fungal mat with mustard-like brown sclerotia at stem base causing sudden wilt.",
+      "organicRemedy": "Soil application of Trichoderma viride @ 2 kg mixed in 100 kg FYM/acre.",
+      "chemicalTreatment": "Tebuconazole 25.9% EC @ 1 ml/L directed at soil collar region.",
+      "preventionSteps": [
+        "Deep summer ploughing.",
+        "Avoid burying crop residue shallowly.",
+        "Rotate with pearl millet/maize."
+      ]
+    },
+    {
+      "id": "sugarcane_smut",
+      "cropId": "sugarcane",
+      "nameEn": "Sugarcane Whip Smut",
+      "nameHi": "गन्ने का कंडवा रोग",
+      "nameTe": "చెరకు కాటుక తెగులు",
+      "severity": "Medium",
+      "pathogenType": "Fungal",
+      "symptoms": "Central growing tip converts into a long curved black whip-like structure releasing spores.",
+      "organicRemedy": "Rouge out whips wrapped in wet cloth bags before spores burst.",
+      "chemicalTreatment": "Hot-water treat setts (52°C for 30 min) + Propiconazole 25% EC @ 1 ml/L sett dip.",
+      "preventionSteps": [
+        "Do not ratoon heavily infected fields.",
+        "Plant smut-resistant varieties."
+      ]
+    },
+    {
+      "id": "cucumber_mosaic",
+      "cropId": "cucumber",
+      "nameEn": "Cucumber Mosaic Virus (CMV)",
+      "nameHi": "खीरा मोज़ेक वायरस",
+      "nameTe": "దోస మొజాయిక్ వైరస్",
+      "severity": "High",
+      "pathogenType": "Viral",
+      "symptoms": "Yellow-green mosaic patches, severely distorted cupped leaves, mottled bumpy small fruits.",
+      "organicRemedy": "Control aphid vectors using Neem oil @ 3 ml/L + silver reflective mulch.",
+      "chemicalTreatment": "Acetamiprid 20% SP @ 0.3 g/L for early aphid knockdown.",
+      "preventionSteps": [
+        "Remove nearby cucurbit/nightshade weeds.",
+        "Disinfect pruning tools with milk or dilute bleach."
+      ]
+    },
+    {
+      "id": "mango_powdery_mildew",
+      "cropId": "mango",
+      "nameEn": "Mango Powdery Mildew & Hopper",
+      "nameHi": "आम का चूर्णिल आसिता",
+      "nameTe": "మామిడి బూడిద తెగులు",
+      "severity": "High",
+      "pathogenType": "Fungal",
+      "symptoms": "White dusty fungal growth coating flowers & pea-sized fruitlets causing heavy blossom drop.",
+      "organicRemedy": "Spray Wettable Sulphur 80% WP @ 2 g/L during cool morning.",
+      "chemicalTreatment": "Hexaconazole 5% EC @ 1 ml/L + Imidacloprid 17.8% SL @ 0.3 ml/L (for hoppers) pre-bloom.",
+      "preventionSteps": [
+        "Prune dense canopy for morning sunlight.",
+        "Avoid spraying during midday peak pollination."
+      ]
+    },
+    {
+      "id": "onion_thrips",
+      "cropId": "onion",
+      "nameEn": "Onion Thrips & Twister",
+      "nameHi": "प्याज के थ्रिप्स",
+      "nameTe": "ఉల్లి పేను / తామర పురుగు",
+      "severity": "High",
+      "pathogenType": "Insect / Pest",
+      "symptoms": "Silvery-white streaks and curled brown tips on onion leaves; small undersized bulbs.",
+      "organicRemedy": "Blue sticky traps (15/acre) + Neem oil @ 3 ml/L + Spinosad bio-spray.",
+      "chemicalTreatment": "Fipronil 5% SC @ 1.5 ml/L or Spinetoram 11.7% SC @ 0.8 ml/L in rotation.",
+      "preventionSteps": [
+        "Use sprinkler irrigation periodically to wash thrips.",
+        "Avoid planting onion next to garlic."
+      ]
+    },
+    {
+      "id": "coffee_leaf_rust",
+      "cropId": "coffee",
+      "nameEn": "Coffee Leaf Rust",
+      "nameHi": "कॉफी का पर्ण रतुआ",
+      "nameTe": "కాఫీ ఆకు తుప్పు",
+      "severity": "High",
+      "pathogenType": "Fungal",
+      "symptoms": "Bright orange powdery pustules on underside of leaves with pale yellow spots on upper surface.",
+      "organicRemedy": "Maintain optimal shade tree canopy + spray Bordeaux mixture 0.5% pre-monsoon.",
+      "chemicalTreatment": "Hexaconazole 5% EC @ 1 ml/L or Oxycarboxin 20% EC @ 1.5 ml/L.",
+      "preventionSteps": [
+        "Balanced nutrition and timely pruning after harvest."
+      ]
+    },
+    {
+      "id": "pepper_quick_wilt",
+      "cropId": "black_pepper",
+      "nameEn": "Black Pepper Quick Wilt",
+      "nameHi": "काली मिर्च का त्वरित उकठा",
+      "nameTe": "మిరియాల త్వరిత ఎండు",
+      "severity": "High",
+      "pathogenType": "Fungal",
+      "symptoms": "Sudden water-soaked black leaf lesions, rapid defoliation, and black rotting collar roots during monsoon.",
+      "organicRemedy": "Apply Trichoderma harzianum + Neem cake at vine base; maintain mulch & shade drainage.",
+      "chemicalTreatment": "Potassium Phosphonate @ 3 ml/L spray + Copper Oxychloride @ 3 g/L soil drench.",
+      "preventionSteps": [
+        "Raise drainage channels before southwest monsoon.",
+        "Prune lower runners touching soil."
+      ]
+    },
+    {
+      "id": "marigold_botrytis",
+      "cropId": "marigold",
+      "nameEn": "Marigold Flower Blight (Botrytis)",
+      "nameHi": "गेंदा पुष्प झुलसा",
+      "nameTe": "బంతి పువ్వు కుళ్లు",
+      "severity": "Medium",
+      "pathogenType": "Fungal",
+      "symptoms": "Brown water-soaked fading petals covered with grey fuzzy mold in cool wet mornings.",
+      "organicRemedy": "Space plants properly for breeze; remove spent wet flowers immediately.",
+      "chemicalTreatment": "Carbendazim @ 1 g/L or Iprodione + Carbendazim @ 1.5 g/L at bud stage.",
+      "preventionSteps": [
+        "Water soil base early morning; never overhead-mist flowers."
+      ]
+    },
+    {
+      "id": "aloe_leaf_rot",
+      "cropId": "aloe_vera",
+      "nameEn": "Aloe Vera Soft Base Rot",
+      "nameHi": "एलोवेरा जड़ गलन",
+      "nameTe": "కలబంద మొదలు కుళ్లు",
+      "severity": "Medium",
+      "pathogenType": "Fungal",
+      "symptoms": "Translucent mushy brown base spreading into thick gel leaves due to overwatering.",
+      "organicRemedy": "Stop watering, lift and trim rot, dust cut ends with Cinnamon/Trichoderma powder.",
+      "chemicalTreatment": "Copper Oxychloride @ 2 g/L light collar drench only if severe.",
+      "preventionSteps": [
+        "Plant strictly in fast-draining sandy raised beds.",
+        "Allow soil to dry between waterings."
+      ]
+    },
+    {
+      "id": "grape_powdery_mildew",
+      "cropId": "grapes",
+      "nameEn": "Grapevine Powdery Mildew",
+      "nameHi": "अंगूर का चूर्णिल आसिता",
+      "nameTe": "ద్రాక్ష బూడిద తెగులు",
+      "severity": "High",
+      "pathogenType": "Fungal",
+      "symptoms": "Ash-grey powdery veil on young berries and shoots causing cracked rusty berry skin.",
+      "organicRemedy": "Spray Wettable Sulphur 80% WP @ 2 g/L or Potassium Bicarbonate early.",
+      "chemicalTreatment": "Azoxystrobin @ 0.8 ml/L or Myclobutanil @ 0.4 g/L alternating with Sulphur.",
+      "preventionSteps": [
+        "Ensure open trellis ventilation & timely canopy thinning."
       ]
     }
   ],
@@ -1596,7 +4567,7 @@
       "name": "East Godavari (Rajahmundry), AP",
       "state": "Andhra Pradesh",
       "latitude": 17.0005,
-      "longitude": 81.8040,
+      "longitude": 81.804,
       "fallbackTempC": 30.6,
       "fallbackHumidity": 70,
       "fallbackWindKmh": 10.6,
@@ -1662,7 +4633,7 @@
       "name": "NTR (Vijayawada), AP",
       "state": "Andhra Pradesh",
       "latitude": 16.5062,
-      "longitude": 80.6480,
+      "longitude": 80.648,
       "fallbackTempC": 31.3,
       "fallbackHumidity": 65,
       "fallbackWindKmh": 10.8,
@@ -1716,8 +4687,8 @@
       "id": "sri_sathya_sai",
       "name": "Sri Sathya Sai (Puttaparthi), AP",
       "state": "Andhra Pradesh",
-      "latitude": 14.1670,
-      "longitude": 77.8090,
+      "latitude": 14.167,
+      "longitude": 77.809,
       "fallbackTempC": 29.8,
       "fallbackHumidity": 52,
       "fallbackWindKmh": 10.5,
@@ -1894,7 +4865,7 @@
       "type": "Mandi",
       "cityState": "Kurnool, Andhra Pradesh",
       "latitude": 15.6279,
-      "longitude": 77.2750,
+      "longitude": 77.275,
       "services": "Cotton lint, Groundnut pods, Bengal gram & Red gram auctions",
       "openHours": "6:30 AM – 6:00 PM"
     },
@@ -1904,7 +4875,7 @@
       "type": "Mandi",
       "cityState": "Anantapur, Andhra Pradesh",
       "latitude": 14.6856,
-      "longitude": 77.5950,
+      "longitude": 77.595,
       "services": "Groundnut, Banana, Pomegranate & Sweet Lime trading hub",
       "openHours": "6:00 AM – 6:00 PM"
     },

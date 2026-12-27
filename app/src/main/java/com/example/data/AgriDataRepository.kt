@@ -81,6 +81,7 @@ class AgriDataRepository(private val context: Context) {
                 nameHi = obj.getString("nameHi"),
                 nameTe = obj.getString("nameTe"),
                 severity = obj.getString("severity"),
+                pathogenType = obj.optString("pathogenType", "Fungal"),
                 symptoms = obj.getString("symptoms"),
                 organicRemedy = obj.getString("organicRemedy"),
                 chemicalTreatment = obj.getString("chemicalTreatment"),
@@ -182,7 +183,105 @@ class AgriDataRepository(private val context: Context) {
             emptyList()
         }
 
-        return AgriDataset(soils, crops, diseases, tips, districts, landmarks, seeds, chemicals)
+        val mergedDistricts = loadAllIndiaDistricts(districts)
+        val qaItems = loadQaItems()
+
+        return AgriDataset(soils, crops, diseases, tips, mergedDistricts, landmarks, seeds, chemicals, qaItems)
+    }
+
+    private fun loadAllIndiaDistricts(curatedDistricts: List<AgriDistrict>): List<AgriDistrict> {
+        return try {
+            val raw = context.assets.open("india_states_districts.json").bufferedReader().use { it.readText() }
+            val statesArray = JSONArray(raw)
+            val curatedByKey = curatedDistricts.associateBy { d ->
+                normalizeDistrictKey(d.name, d.state)
+            }
+            val result = mutableListOf<AgriDistrict>()
+            val seenIds = mutableSetOf<String>()
+
+            for (i in 0 until statesArray.length()) {
+                val stateObj = statesArray.getJSONObject(i)
+                val stateName = stateObj.getString("state")
+                val stateLat = stateObj.getDouble("lat")
+                val stateLon = stateObj.getDouble("lon")
+                val fallbackTemp = stateObj.optDouble("temp", 29.0)
+                val fallbackHum = stateObj.optInt("hum", 60)
+                val fallbackWind = stateObj.optDouble("wind", 10.0)
+                val fallbackRain = stateObj.optInt("rain", 20)
+                val distArray = stateObj.getJSONArray("districts")
+
+                for (j in 0 until distArray.length()) {
+                    val distName = distArray.getString(j).trim()
+                    val key = normalizeDistrictKey(distName, stateName)
+                    val curated = curatedByKey[key]
+                    val slug = "${stateName}_${distName}"
+                        .lowercase()
+                        .replace(Regex("[^a-z0-9]+"), "_")
+                        .trim('_')
+                    val uniqueId = if (slug in seenIds) "${slug}_$j" else slug
+                    seenIds.add(uniqueId)
+
+                    if (curated != null) {
+                        result.add(
+                            curated.copy(
+                                id = curated.id,
+                                name = distName,
+                                state = stateName,
+                                needsGeocoding = false
+                            )
+                        )
+                    } else {
+                        result.add(
+                            AgriDistrict(
+                                id = uniqueId,
+                                name = distName,
+                                state = stateName,
+                                latitude = stateLat,
+                                longitude = stateLon,
+                                fallbackTempC = fallbackTemp,
+                                fallbackHumidity = fallbackHum,
+                                fallbackWindKmh = fallbackWind,
+                                fallbackRainProb = fallbackRain,
+                                needsGeocoding = true
+                            )
+                        )
+                    }
+                }
+            }
+            if (result.isNotEmpty()) result else curatedDistricts
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to load india_states_districts.json; keeping curated districts", e)
+            curatedDistricts
+        }
+    }
+
+    private fun normalizeDistrictKey(districtName: String, stateName: String): String {
+        val cleanDist = districtName
+            .substringBefore(",")
+            .substringBefore("(")
+            .lowercase()
+            .replace(Regex("[^a-z0-9]"), "")
+        val cleanState = stateName.lowercase().replace(Regex("[^a-z0-9]"), "")
+        return "${cleanState}_$cleanDist"
+    }
+
+    private fun loadQaItems(): List<AgriQaItem> {
+        return try {
+            val raw = context.assets.open("agri_qa.json").bufferedReader().use { it.readText() }
+            val arr = JSONArray(raw)
+            arr.toObjectList().map { obj ->
+                AgriQaItem(
+                    id = obj.getString("id"),
+                    category = obj.getString("category"),
+                    question = obj.getString("question"),
+                    answer = obj.getString("answer"),
+                    keywords = obj.optString("keywords", "")
+                )
+            }
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to load agri_qa.json", e)
+            emptyList()
+        }
     }
 
     fun analyzeSoil(

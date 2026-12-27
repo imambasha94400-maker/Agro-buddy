@@ -1,0 +1,527 @@
+[
+  {
+    "id": "q01",
+    "category": "Soil & Fertility",
+    "question": "What is the ideal soil pH for most crops and vegetables?",
+    "answer": "Most cereals, pulses, and vegetables grow best in slightly acidic to neutral soil (pH 6.0–7.2). At this range, nitrogen, phosphorus, potash, and micronutrients stay available to roots. If pH drops below 5.5, apply agricultural lime; if above 8.0, apply gypsum and organic compost.",
+    "keywords": "soil, ph, acidic, alkaline, lime, gypsum, vegetables"
+  },
+  {
+    "id": "q02",
+    "category": "Soil & Fertility",
+    "question": "How do I test my farm soil for free or low cost?",
+    "answer": "Collect 8–10 soil subsamples in a V-shape (15 cm deep) across your plot, mix in a clean bucket, shade-dry 500 g, and submit to your nearest Krishi Vigyan Kendra (KVK) or State Soil Testing Lab under the Soil Health Card scheme.",
+    "keywords": "soil test, soil health card, kvk, lab, sample"
+  },
+  {
+    "id": "q03",
+    "category": "Soil & Fertility",
+    "question": "How can I fix hard, compacted clay soil naturally?",
+    "answer": "Incorporate 4–5 tons/acre well-rotted FYM or vermicompost, grow deep-rooted green manure crops (Dhaincha or Sunhemp), plough at optimum moisture, and add gypsum @ 400 kg/acre for sodic clay soils.",
+    "keywords": "clay soil, compact, drainage, green manure, dhaincha, compost"
+  },
+  {
+    "id": "q04",
+    "category": "Soil & Fertility",
+    "question": "What is the difference between FYM, Vermicompost, and Neem Cake?",
+    "answer": "FYM (farmyard manure) adds bulk humus slowly over a season. Vermicompost is richer in beneficial microbes and faster-acting nutrients. Neem cake supplies slow nitrogen and naturally suppresses soil nematodes, root grubs, and fungi.",
+    "keywords": "fym, vermicompost, neem cake, organic manure"
+  },
+  {
+    "id": "q05",
+    "category": "Soil & Fertility",
+    "question": "How do I identify Nitrogen, Phosphorus, and Potassium deficiency?",
+    "answer": "Nitrogen (N): pale yellowing of older lower leaves starting at tips. Phosphorus (P): dark purplish-green older leaves and weak roots. Potassium (K): scorching/browning along outer leaf margins and weak stems.",
+    "keywords": "deficiency, nitrogen, phosphorus, potassium, yellowing, purple leaves"
+  },
+  {
+    "id": "q06",
+    "category": "Soil & Fertility",
+    "question": "Why are my plant's youngest top leaves yellow with green veins?",
+    "answer": "That classic pattern (interveinal chlorosis on new leaves) signals Iron (Fe) or Manganese deficiency—very common in alkaline soil (pH >7.8) or waterlogged fields. Spray Ferrous Sulphate 5 g/L + Citric Acid 1 g/L.",
+    "keywords": "iron deficiency, chlorosis, yellow new leaves, green veins"
+  },
+  {
+    "id": "q07",
+    "category": "Soil & Fertility",
+    "question": "What is green manuring and which crops are best?",
+    "answer": "Growing fast legumes like Dhaincha (Sesbania), Sunhemp, or Cowpea and ploughing them into soil at flowering (40–45 days) adds 25–40 kg natural nitrogen per acre plus rich organic carbon.",
+    "keywords": "green manure, dhaincha, sunhemp, organic carbon"
+  },
+  {
+    "id": "q08",
+    "category": "Soil & Fertility",
+    "question": "How can I reduce soil salinity in irrigated fields?",
+    "answer": "Build strong bunds and flush excess salts downward with good-quality irrigation water, add 500–800 kg gypsum/acre, apply organic mulch to stop salt rising by evaporation, and grow salt-tolerant barley/cotton/beet.",
+    "keywords": "saline soil, salinity, salt, gypsum, reclamation"
+  },
+  {
+    "id": "q09",
+    "category": "Seeds & Sowing",
+    "question": "How do I test seed germination at home before sowing?",
+    "answer": "Place 100 seeds between two moist paper towels or cotton cloth inside a warm container. Keep damp for 5–7 days and count sprouted seeds. Good certified seed should show ≥80–85% germination.",
+    "keywords": "germination test, seed quality, viability, sprouting"
+  },
+  {
+    "id": "q10",
+    "category": "Seeds & Sowing",
+    "question": "Why is seed treatment mandatory before sowing?",
+    "answer": "Seed treatment protects tender emerging seedlings against soil-borne wilt, damping-off, smut, and early sucking pests for 20–30 days—reducing pesticide sprays later by up to 50%. Use Trichoderma (5–10 g/kg) organically or Carbendazim/Thiram per label.",
+    "keywords": "seed treatment, trichoderma, carbendazim, germination"
+  },
+  {
+    "id": "q11",
+    "category": "Seeds & Sowing",
+    "question": "What is the difference between Hybrid (F1), Open-Pollinated (OPV), and Desi seeds?",
+    "answer": "F1 Hybrids offer higher yield and uniform maturity but lose vigor if replanted next season. OPV and Desi/heirloom varieties can be safely saved and re-sown across seasons with better flavor and local climate resilience.",
+    "keywords": "hybrid, f1, opv, desi, heirloom, save seeds"
+  },
+  {
+    "id": "q12",
+    "category": "Seeds & Sowing",
+    "question": "How deep should I sow seeds?",
+    "answer": "Rule of thumb: sow seeds at a depth equal to 2 to 3 times their thickness. Tiny seeds (tomato, chilli, mustard, onion) go 0.5–1 cm deep; medium (wheat, paddy) 3–4 cm; large seeds (maize, groundnut, beans) 4–6 cm.",
+    "keywords": "sowing depth, planting depth, seeds"
+  },
+  {
+    "id": "q13",
+    "category": "Seeds & Sowing",
+    "question": "How do I prepare a healthy raised nursery bed for vegetables?",
+    "answer": "Make 15 cm raised beds (1 m wide) with fine soil + 3 kg vermicompost/sq.m + Trichoderma + Neem cake. Solarize with clear polythene for 3 weeks in summer or use clean cocopeat protrays under 40-mesh insect net.",
+    "keywords": "nursery bed, protray, cocopeat, vegetable seedlings"
+  },
+  {
+    "id": "q14",
+    "category": "Seeds & Sowing",
+    "question": "Why do seedlings grow tall, thin, and fall over (leggy)?",
+    "answer": "Insufficient sunlight, overcrowded sowing, excess nitrogen, or warm night heat cause weak etiolated stems. Provide 6+ hours bright sun, thin out crowded plants, and gently brush seedlings for sturdy stems.",
+    "keywords": "leggy seedlings, nursery, sunlight, weak stem"
+  },
+  {
+    "id": "q15",
+    "category": "Seeds & Sowing",
+    "question": "When should I transplant seedlings into the main field?",
+    "answer": "Transplant in the cool late afternoon (after 4 PM) or cloudy weather when seedlings have 4–5 true leaves (21–30 days for tomato/chilli/brinjal, 45 days for onion). Water immediately after transplanting to prevent shock.",
+    "keywords": "transplanting, seedlings, shock, evening"
+  },
+  {
+    "id": "q16",
+    "category": "Seasons & Planning",
+    "question": "What are the three main cropping seasons in India?",
+    "answer": "1. Kharif (Monsoon: June–Oct) — paddy, cotton, maize, soybean, bajra, jowar, tur dal, groundnut.\n2. Rabi (Winter: Nov–Apr) — wheat, mustard, chickpea, barley, potato, onion, coriander.\n3. Zaid (Summer: Mar–Jun) — watermelon, muskmelon, cucumber, bottle gourd, moong, fodder.",
+    "keywords": "kharif, rabi, zaid, seasons, india, monsoon, winter, summer"
+  },
+  {
+    "id": "q17",
+    "category": "Seasons & Planning",
+    "question": "Which crops are best for low-rainfall or drought-prone areas?",
+    "answer": "Millets (Bajra, Jowar, Ragi, Foxtail/Kodo millet), Horse gram, Moong, Moth bean, Castor, Sesame, Sunflower, Custard apple, Ber, Dragon fruit, and Aloe vera thrive reliably on minimal water.",
+    "keywords": "drought, low rainfall, dryland, millets, rainfed"
+  },
+  {
+    "id": "q18",
+    "category": "Seasons & Planning",
+    "question": "Which short-duration crops give quick income in 45–65 days?",
+    "answer": "Spinach, Coriander leaves, Radish, Fenugreek, Cucumber, Ridge gourd, Bush beans, Green Moong, Baby corn, and Marigold generate fast cash flow between main seasons.",
+    "keywords": "short duration, quick profit, fast crops, 60 days"
+  },
+  {
+    "id": "q19",
+    "category": "Seasons & Planning",
+    "question": "What is crop rotation and why does it double soil life?",
+    "answer": "Alternating unrelated crop families (e.g., Cereal → Legume → Oilseed/Vegetable) breaks pest and wilt disease cycles, naturally restores nitrogen via pulses, and prevents nutrient exhaustion.",
+    "keywords": "crop rotation, legumes, pest cycle, soil fertility"
+  },
+  {
+    "id": "q20",
+    "category": "Seasons & Planning",
+    "question": "What is intercropping and give profitable Indian examples?",
+    "answer": "Growing two complementary crops together boosts total yield and insurance against weather. Examples: Cotton + Moong/Soybean, Sugarcane + Onion/Garlic, Maize + Cowpea, Mango/Orchard + Turmeric/Ginger, Tomato + Marigold (nematode trap).",
+    "keywords": "intercropping, mixed cropping, companion planting"
+  },
+  {
+    "id": "q21",
+    "category": "Seasons & Planning",
+    "question": "Which crops grow best in heavy Black Cotton soil?",
+    "answer": "Cotton, Soybean, Tur Dal, Chickpea, Jowar, Wheat, Sugarcane, Chilli, Onion, Sunflower, and Safflower excel in moisture-retaining Black Cotton soils. Use raised beds during heavy monsoon.",
+    "keywords": "black cotton soil, vertisol, crops"
+  },
+  {
+    "id": "q22",
+    "category": "Seasons & Planning",
+    "question": "Which crops grow best in Red Loamy soil?",
+    "answer": "Groundnut, Ragi, Maize, Red gram, Mango, Cashew, Pomegranate, Guava, Tomato, Potato, Ginger, Turmeric, and Jasmine thrive in well-drained Red Loamy soil.",
+    "keywords": "red soil, red loamy, crops"
+  },
+  {
+    "id": "q23",
+    "category": "Irrigation & Water",
+    "question": "How much water does drip irrigation save compared to flood irrigation?",
+    "answer": "Drip irrigation saves 40–60% water, cuts weed growth by 50%, lowers electricity costs, and increases yields 20–40% because moisture and water-soluble fertilizers reach roots directly.",
+    "keywords": "drip irrigation, water saving, micro irrigation, yield"
+  },
+  {
+    "id": "q24",
+    "category": "Irrigation & Water",
+    "question": "What is the best time of day to water crops and plants?",
+    "answer": "Early morning (5–9 AM) is best: evaporation is low and wet leaves dry quickly before midday, sharply lowering fungal blight and mildew risk. Avoid overhead watering late at night.",
+    "keywords": "watering time, morning, evening, fungal"
+  },
+  {
+    "id": "q25",
+    "category": "Irrigation & Water",
+    "question": "What is mulching and which materials work best?",
+    "answer": "Covering soil around stems with paddy straw, dry leaves, sugarcane trash, or 25–30 micron silver-black plastic film cuts soil evaporation by 35–45%, blocks weeds, and stabilizes root temperature.",
+    "keywords": "mulching, straw, plastic mulch, moisture"
+  },
+  {
+    "id": "q26",
+    "category": "Irrigation & Water",
+    "question": "What are the most critical irrigation stages for Wheat and Paddy?",
+    "answer": "Wheat: Crown Root Initiation (Day 21) is most critical, followed by flowering and milk stage. Paddy: Transplanting, active tillering, panicle initiation, and flowering.",
+    "keywords": "wheat irrigation, cri stage, paddy water"
+  },
+  {
+    "id": "q27",
+    "category": "Irrigation & Water",
+    "question": "How do I know if my potted or field plant is overwatered vs underwatered?",
+    "answer": "Overwatered plants droop with soft yellow lower leaves and soggy foul-smelling roots. Underwatered plants droop crisply with dry pale soil and brown crispy leaf edges. Check 5 cm deep with your finger before watering.",
+    "keywords": "overwatering, underwatering, wilting, root rot"
+  },
+  {
+    "id": "q28",
+    "category": "Irrigation & Water",
+    "question": "What is fertigation and how do I use it safely?",
+    "answer": "Fertigation injects water-soluble fertilizers (19:19:19, Urea, Calcium Nitrate, 0:0:50) directly through drip lines. Always run clean water first (15 min), inject fertilizer (30 min), and flush with clean water (15 min) so emitters never clog.",
+    "keywords": "fertigation, drip, clogging, water soluble fertilizer"
+  },
+  {
+    "id": "q29",
+    "category": "Fertilizers & Nutrition",
+    "question": "What do the three numbers on NPK fertilizer bags mean?",
+    "answer": "They show the percentage by weight of Nitrogen (N — leafy green growth), Phosphorus (P — roots & flowers), and Potassium (K — fruit size, sweetness, immunity & water balance). E.g., 19:19:19 contains 19% of each.",
+    "keywords": "npk, fertilizer numbers, urea, dap, mop"
+  },
+  {
+    "id": "q30",
+    "category": "Fertilizers & Nutrition",
+    "question": "Why should I never mix Urea or DAP directly with Zinc Sulphate?",
+    "answer": "Phosphorus (DAP/SSP) reacts chemically with Zinc to form insoluble zinc phosphate that crops cannot absorb. Apply Zinc Sulphate separately or 7–10 days apart.",
+    "keywords": "dap, zinc sulphate, mixing, incompatibility"
+  },
+  {
+    "id": "q31",
+    "category": "Fertilizers & Nutrition",
+    "question": "How does split application of Urea boost yield and save money?",
+    "answer": "Applying all Urea at sowing causes heavy leaching and excess weak leaves that attract aphids. Splitting into 2–3 doses (basal, vegetative, flowering/panicle initiation) boosts nitrogen uptake by 25–35%.",
+    "keywords": "urea, split dose, leaching, nitrogen efficiency"
+  },
+  {
+    "id": "q32",
+    "category": "Fertilizers & Nutrition",
+    "question": "When should I spray Boron and Calcium on fruiting crops?",
+    "answer": "Spray Boron (1 g/L) right before flowering to improve pollen fertility and prevent fruit cracking. Spray Calcium Nitrate (2–3 g/L) during young fruit set to stop blossom end rot and boost shelf life.",
+    "keywords": "boron, calcium, fruit cracking, blossom end rot, flower drop"
+  },
+  {
+    "id": "q33",
+    "category": "Fertilizers & Nutrition",
+    "question": "Why are flowers dropping from my tomato, chilli, or mango plant?",
+    "answer": "Common causes: sudden heat (>36°C), irregular watering, low boron/potash, excess nitrogen causing leafy growth over flowers, or thrips/hoppers feeding on buds. Fix moisture, spray Planofix/NAA only if recommended, or Boron + 0:52:34.",
+    "keywords": "flower drop, bud drop, tomato, chilli, mango, pollination"
+  },
+  {
+    "id": "q34",
+    "category": "Fertilizers & Nutrition",
+    "question": "What is Nano Urea and how is it applied?",
+    "answer": "Nano Urea is liquid nitrogen nanoparticles sprayed foliarly (2–4 ml/L) at active tillering/branching stage to supplement top-dress urea, cutting bulk bag usage while improving leaf absorption.",
+    "keywords": "nano urea, foliar spray, nitrogen"
+  },
+  {
+    "id": "q35",
+    "category": "Pests & Diseases",
+    "question": "How can I tell Fungal, Bacterial, and Viral plant diseases apart?",
+    "answer": "Fungal: powdery mildew, fuzzy mold, concentric rings, rust pustules. Bacterial: water-soaked oily spots with yellow halos and foul ooze/slime. Viral: curled, crinkled, bright yellow mosaic mottled leaves transmitted by whiteflies/aphids/thrips.",
+    "keywords": "fungal, bacterial, viral, identify disease, symptoms"
+  },
+  {
+    "id": "q36",
+    "category": "Pests & Diseases",
+    "question": "What is the safest way to stop leaf curl in chilli and tomato?",
+    "answer": "Leaf curl is usually caused by thrips, mites, or whitefly-borne virus. Hang yellow/blue sticky traps (15–20/acre), remove severely curled viral plants, spray Neem oil 1500 ppm @ 3 ml/L, and rotate selective sucking-pest controls.",
+    "keywords": "leaf curl, chilli, tomato, whitefly, thrips, mites"
+  },
+  {
+    "id": "q37",
+    "category": "Pests & Diseases",
+    "question": "How do I control Fall Armyworm (FAW) in maize early?",
+    "answer": "Scout inside the central whorl in morning. Drop sand + lime/Neem cake into whorls, set pheromone traps (4/acre), or spray Emamectin Benzoate 5% SG @ 0.4 g/L or Chlorantraniliprole directed straight into the funnel.",
+    "keywords": "fall armyworm, maize, caterpillar, whorl"
+  },
+  {
+    "id": "q38",
+    "category": "Pests & Diseases",
+    "question": "What do yellow and blue sticky traps catch?",
+    "answer": "Yellow sticky traps attract whiteflies, aphids, leaf miners, and fungus gnats. Blue sticky traps specifically target thrips. Place them 15 cm above the crop canopy at 15–20 traps per acre.",
+    "keywords": "sticky traps, yellow, blue, thrips, whitefly"
+  },
+  {
+    "id": "q39",
+    "category": "Pests & Diseases",
+    "question": "What is the jar test before mixing two farm chemicals?",
+    "answer": "Mix proportional small amounts of both products in a transparent glass jar with farm water, shake gently, and wait 30 minutes. If curdling, oil separation, heavy sediment, or heat occurs—DO NOT tank-mix them.",
+    "keywords": "jar test, tank mix, pesticide compatibility"
+  },
+  {
+    "id": "q40",
+    "category": "Pests & Diseases",
+    "question": "What is the correct WALES order for mixing chemicals in a spray tank?",
+    "answer": "Fill tank half with water, then add in order: W (Wettable powders / WDG), A (Agitate), L (Liquid flowables / SC), E (Emulsifiable concentrates / EC), S (Soluble liquids / Surfactants / Foliar salts), then top off water.",
+    "keywords": "wales, tank mix order, spraying, wp, ec, sc"
+  },
+  {
+    "id": "q41",
+    "category": "Pests & Diseases",
+    "question": "Why must I observe the Pre-Harvest Interval (PHI) after spraying?",
+    "answer": "PHI is the mandatory number of waiting days between the last pesticide spray and harvesting, ensuring toxic residues break down safely for consumers and market exports.",
+    "keywords": "phi, pre harvest interval, waiting period, safety"
+  },
+  {
+    "id": "q42",
+    "category": "Pests & Diseases",
+    "question": "How do I protect honeybees when spraying orchards or vegetables?",
+    "answer": "Never spray insecticides during midday peak flowering. Spray only in late evening after 5 PM when bees return to hives, choose safer bio-sprays like Neem/Spinosad when blooming, and warn nearby beekeepers.",
+    "keywords": "honeybees, pollinators, spray safety, flowering"
+  },
+  {
+    "id": "q43",
+    "category": "Pests & Diseases",
+    "question": "How do I stop root-knot nematodes naturally without harsh chemicals?",
+    "answer": "Solarize soil before planting, apply Neem cake @ 200 kg/acre + Paecilomyces lilacinus bio-nematicide, and intercrop French Marigold whose roots repel/trap nematodes.",
+    "keywords": "nematodes, root knot, galls, marigold, neem cake"
+  },
+  {
+    "id": "q44",
+    "category": "Pests & Diseases",
+    "question": "How do I control mealybugs on hibiscus, guava, papaya, and cotton?",
+    "answer": "Spray a mix of Neem oil (3 ml/L) + mild liquid soap (1 ml/L) or fish-oil rosin soap to dissolve their white waxy armor, and encourage ladybird beetles and lacewings. Prune heavily encrusted twigs.",
+    "keywords": "mealybug, white cottony pest, neem oil, soap"
+  },
+  {
+    "id": "q45",
+    "category": "Organic Farming",
+    "question": "What is Jeevamrut and how do I prepare it for 1 acre?",
+    "answer": "Mix 10 kg fresh desi cow dung, 5–10 L cow urine, 2 kg jaggery, 2 kg pulse flour (besan), and a handful of live bund soil in 200 L water. Stir clockwise twice daily in shade for 5–7 days, then apply with irrigation water.",
+    "keywords": "jeevamrut, natural farming, zero budget, cow dung, microbes"
+  },
+  {
+    "id": "q46",
+    "category": "Organic Farming",
+    "question": "What is Panchagavya and how does it help crops?",
+    "answer": "Panchagavya is a fermented organic bio-enhancer made from 5 cow products (dung, urine, milk, curd, ghee) plus jaggery/banana/coconut water. Diluted at 3% (30 ml/L), it boosts flowering, root growth, and plant immunity.",
+    "keywords": "panchagavya, organic booster, bio fertilizer"
+  },
+  {
+    "id": "q47",
+    "category": "Organic Farming",
+    "question": "How do I make Neem Seed Kernel Extract (NSKE 5%) at home?",
+    "answer": "Crush 5 kg dried neem seeds, tie in cloth, soak overnight in 10 L water, squeeze thoroughly to get milky extract, strain, add 100 g soap powder, and dilute to 100 L for spraying against 200+ pests.",
+    "keywords": "nske, neem spray, organic pesticide, home made"
+  },
+  {
+    "id": "q48",
+    "category": "Organic Farming",
+    "question": "How does Trichoderma viride protect plants?",
+    "answer": "Trichoderma is a beneficial soil fungus that wraps around roots, outcompetes and destroys harmful Fusarium/Pythium/Rhizoctonia wilt fungi, and triggers natural plant immunity. Never mix it with chemical fungicides.",
+    "keywords": "trichoderma, bio fungicide, wilt, organic"
+  },
+  {
+    "id": "q49",
+    "category": "Organic Farming",
+    "question": "What is vermicomposting and how fast is compost ready?",
+    "answer": "Earthworms (Eisenia fetida) convert shaded damp cow dung + chopped crop waste into crumbly nutrient-rich black gold in 45–60 days. Keep moisture like a wrung sponge (50–60%) and shade from hot sun.",
+    "keywords": "vermicompost, earthworms, organic compost"
+  },
+  {
+    "id": "q50",
+    "category": "Organic Farming",
+    "question": "How can I make sticky compost faster with kitchen/farm waste?",
+    "answer": "Layer 3 parts dry 'browns' (straw, dry leaves) with 1 part moist 'greens' (vegetable peels, dung), keep lightly damp, and turn pile every 7 days for airflow. Ready in 60–90 days.",
+    "keywords": "compost, farm waste, browns and greens, decompose"
+  },
+  {
+    "id": "q51",
+    "category": "Weed Management",
+    "question": "What is the difference between Pre-Emergence and Post-Emergence herbicides?",
+    "answer": "Pre-emergence (e.g., Pendimethalin) is sprayed onto moist bare soil within 24–48 hours of sowing to stop weed seeds sprouting. Post-emergence is sprayed after weeds emerge—either selective (safe on crop) or non-selective (kills all green plants).",
+    "keywords": "herbicide, pre emergence, post emergence, pendimethalin, weeds"
+  },
+  {
+    "id": "q52",
+    "category": "Weed Management",
+    "question": "How can I control weeds organically without herbicides?",
+    "answer": "Stale seedbed technique (irrigate before sowing to sprout weeds, then shallow-till), organic straw/plastic mulching, dense cover crops like cowpea, and manual wheel-hoe weeding between lines.",
+    "keywords": "organic weed control, stale seedbed, mulch, wheel hoe"
+  },
+  {
+    "id": "q53",
+    "category": "Weed Management",
+    "question": "Why shouldn't I let weeds set seed along field bunds?",
+    "answer": "A single mature weed like Parthenium or Amaranthus can drop 10,000–50,000 viable seeds that survive in soil for years, plus bund weeds harbor whiteflies, viruses, and hoppers during off-season.",
+    "keywords": "parthenium, bund weeds, weed seeds, pests"
+  },
+  {
+    "id": "q54",
+    "category": "Post-Harvest & Storage",
+    "question": "What moisture level is safe for storing wheat, paddy, pulses, and oilseeds?",
+    "answer": "Dry grains cleanly in sun before bagging: Cereals (wheat/paddy/maize) ≤12–13%; Pulses ≤10–11%; Oilseeds (groundnut/soybean/mustard) ≤8–9%. Higher moisture causes aflatoxin mold and heating.",
+    "keywords": "grain moisture, storage, aflatoxin, drying"
+  },
+  {
+    "id": "q55",
+    "category": "Post-Harvest & Storage",
+    "question": "How do I protect stored grains from weevils and pulse beetles naturally?",
+    "answer": "Use airtight hermetic PICS/SuperGrain bags, dry neem leaves (2% by weight), turmeric powder, or diatomaceous earth. Keep sacks off concrete floors using wooden pallets and 30 cm away from walls.",
+    "keywords": "grain storage, weevils, pulse beetle, hermetic bags, neem leaves"
+  },
+  {
+    "id": "q56",
+    "category": "Post-Harvest & Storage",
+    "question": "How can farmers prevent post-harvest spoilage in fruits and vegetables?",
+    "answer": "Harvest during cool morning hours, avoid bruising, pre-cool in shade, sort/grade damaged items immediately, pack in ventilated crates (never tight poly sacks), and keep cold-chain crops near optimal temp.",
+    "keywords": "post harvest, fruits, vegetables, grading, crates, cold storage"
+  },
+  {
+    "id": "q57",
+    "category": "Weather & Climate",
+    "question": "When is it unsafe to spray pesticides because of weather?",
+    "answer": "Avoid spraying when: rain probability ≥45% (washout), wind speed >15–18 km/h (drift onto other crops/face), temperature >36–37°C (leaf scorch & evaporation), or very low humidity <30%.",
+    "keywords": "spray weather, wind, rain, heat, drift"
+  },
+  {
+    "id": "q58",
+    "category": "Weather & Climate",
+    "question": "How do I protect crops from winter frost and cold wave?",
+    "answer": "Give light evening irrigation before frost nights (wet soil releases stored warmth), burn damp straw smudges upwind for mild smoke cover, cover nurseries with shade/low poly tunnels, and spray 0.1% Thiourea or Potassium Nitrate.",
+    "keywords": "frost, cold wave, winter, potato, mustard, tomato"
+  },
+  {
+    "id": "q59",
+    "category": "Weather & Climate",
+    "question": "How can crops survive extreme summer heatwaves (>40°C)?",
+    "answer": "Apply thick straw mulch, run short evening sprinkler/mist cooling cycles, spray Kaolin clay (3%) or potassium silicate as sunblock, shade young nurseries with 50% green shade-net, and avoid pruning or heavy urea.",
+    "keywords": "heatwave, extreme heat, summer, shade net, mulch, kaolin"
+  },
+  {
+    "id": "q60",
+    "category": "Weather & Climate",
+    "question": "What should I do right after heavy unseasonal rain or waterlogging?",
+    "answer": "Cut immediate surface drainage trenches so roots regain oxygen within 24 hours. Avoid walking in muddy beds, hold off urea until drained, and apply preventive fungicide (Carbendazim/COC) if foliage stayed wet >18 hours.",
+    "keywords": "flood, waterlogging, heavy rain, drainage, root rot"
+  },
+  {
+    "id": "q61",
+    "category": "Schemes & Market",
+    "question": "What is PM-KISAN and who gets the ₹6,000/year benefit?",
+    "answer": "PM-KISAN provides ₹6,000 per year directly to eligible landholding farmer families in three ₹2,000 installments via Direct Benefit Transfer (DBT). Complete e-KYC on pmkisan.gov.in with linked Aadhaar & bank account.",
+    "keywords": "pm kisan, 6000, subsidy, dbt, ekyc"
+  },
+  {
+    "id": "q62",
+    "category": "Schemes & Market",
+    "question": "How does PMFBY crop insurance protect farmers?",
+    "answer": "Pradhan Mantri Fasal Bima Yojana covers yield losses from drought, flood, hailstorm, cyclone, and pests at tiny premiums: ~2% for Kharif, ~1.5% for Rabi, and ~5% for commercial/horticultural crops. Report localized damage within 72 hours.",
+    "keywords": "pmfby, crop insurance, premium, hailstorm, claim"
+  },
+  {
+    "id": "q63",
+    "category": "Schemes & Market",
+    "question": "What is the Kisan Credit Card (KCC) interest rate benefit?",
+    "answer": "KCC provides short-term crop loans up to ₹3 lakh at 7% interest—reduced to an effective 4% annual rate when repaid promptly (3% prompt repayment incentive). Covers dairy & fisheries too.",
+    "keywords": "kcc, kisan credit card, loan, 4 percent interest"
+  },
+  {
+    "id": "q64",
+    "category": "Schemes & Market",
+    "question": "How can I sell my produce directly for better prices?",
+    "answer": "Register on e-NAM (National Agriculture Market) for transparent online mandi bidding across India, join/form an FPO (Farmer Producer Organization) for bulk input savings & buyers, or grade/pack vegetables for direct retail/apartments.",
+    "keywords": "enam, fpo, direct selling, mandi price, msp"
+  },
+  {
+    "id": "q65",
+    "category": "Schemes & Market",
+    "question": "What subsidy is available for drip/sprinkler irrigation (PMKSY)?",
+    "answer": "Under Per Drop More Crop (PMKSY), small and marginal farmers receive up to 55% subsidy (and other farmers 45%, higher top-ups in several states) on certified drip and sprinkler systems.",
+    "keywords": "pmksy, drip subsidy, sprinkler subsidy, per drop more crop"
+  },
+  {
+    "id": "q66",
+    "category": "Gardening & Modern Tech",
+    "question": "How do I start a productive kitchen or terrace vegetable garden?",
+    "answer": "Pick containers 12–16 inches deep with drainage holes, fill with 40% garden soil + 30% cocopeat + 30% vermicompost + 1 handful neem cake, place in 6+ hours sunlight, and start with tomatoes, chillies, palak, coriander, brinjal, and mint.",
+    "keywords": "terrace garden, kitchen garden, pots, potting mix, balcony"
+  },
+  {
+    "id": "q67",
+    "category": "Gardening & Modern Tech",
+    "question": "What is hydroponics and which crops are easiest for beginners?",
+    "answer": "Hydroponics grows plants in nutrient-rich water without soil (using NFT channels or Kratky buckets), cutting water use by 85–90%. Lettuce, basil, mint, spinach, kale, and cherry tomatoes are easiest to start with.",
+    "keywords": "hydroponics, soilless, lettuce, basil, kratky, nft"
+  },
+  {
+    "id": "q68",
+    "category": "Gardening & Modern Tech",
+    "question": "Are agricultural drones useful for small Indian farmers?",
+    "answer": "Yes—drone spraying covers 1 acre in 8–10 minutes using 90% less water and protecting farmers from chemical inhalation. Custom Hiring Centers (CHCs) and FPOs rent drone service per acre affordably.",
+    "keywords": "drone, kisan drone, precision farming, spraying"
+  },
+  {
+    "id": "q69",
+    "category": "Gardening & Modern Tech",
+    "question": "How does polyhouse/shade-net farming increase farmer profits?",
+    "answer": "Protected cultivation shields high-value capsicum, cucumber, tomato, gerbera, and roses from hail, heatwaves, and virus-carrying insects—enabling year-round harvests with 3–5× higher yield per sq.m.",
+    "keywords": "polyhouse, shade net, protected cultivation, capsicum"
+  },
+  {
+    "id": "q70",
+    "category": "Gardening & Modern Tech",
+    "question": "What is the best potting soil mix for flowering plants and roses?",
+    "answer": "Mix 40% loamy soil, 30% vermicompost, 20% cocopeat/leaf mold, 10% coarse river sand or perlite, plus 1 tbsp bone meal and neem cake per pot for strong roots and abundant blooms.",
+    "keywords": "potting mix, flowers, roses, soil ratio"
+  },
+  {
+    "id": "q71",
+    "category": "Livestock & Dairy",
+    "question": "What is Integrated Farming System (IFS)?",
+    "answer": "Combining crops with dairy cattle, poultry, goats, fish ponds, vermicompost, or beekeeping turns farm waste into feed/manure, reduces chemical bills by 40%, and delivers steady monthly income.",
+    "keywords": "ifs, integrated farming, dairy, poultry, compost"
+  },
+  {
+    "id": "q72",
+    "category": "Livestock & Dairy",
+    "question": "Which green fodder crops give highest milk yield for dairy cows & buffaloes?",
+    "answer": "Super Napier (year-round high yield), Berseem clover (winter high protein), Lucerne (alfalfa), Maize/Jowar fodder, and Azolla fern (floating high-protein supplement) sharply improve milk fat & yield.",
+    "keywords": "fodder, dairy, super napier, berseem, azolla, milk yield"
+  },
+  {
+    "id": "q73",
+    "category": "Livestock & Dairy",
+    "question": "How do I prevent Mastitis and FMD in dairy cattle?",
+    "answer": "Vaccinate regularly against FMD (Foot & Mouth Disease), HS, and BQ twice yearly. Prevent mastitis with clean dry bedding, washing udders with warm dilute potassium permanganate before milking, and teat dipping afterward.",
+    "keywords": "mastitis, fmd, cattle vaccination, dairy health"
+  },
+  {
+    "id": "q74",
+    "category": "Livestock & Dairy",
+    "question": "What is Azolla and how much can I feed livestock daily?",
+    "answer": "Azolla is a fast-growing aquatic fern containing 25–30% protein and minerals. Grown in shallow shaded pits, harvest and wash 1–1.5 kg fresh Azolla daily per cow/buffalo (or 150 g per goat/poultry bird).",
+    "keywords": "azolla, livestock feed, protein, dairy"
+  },
+  {
+    "id": "q75",
+    "category": "Livestock & Dairy",
+    "question": "How can beekeeping boost orchard and oilseed harvests?",
+    "answer": "Honeybee pollination boosts yields of mustard, sunflower, mango, litchi, apple, and cucumber by 20–40% while earning extra income from raw honey, beeswax, and propolis.",
+    "keywords": "beekeeping, honey, pollination, mustard, orchard"
+  }
+]

@@ -395,6 +395,106 @@ fun WeatherAdvisoryScreen(
                             }
                         }
                     }
+
+                    if (data.irrigationTip.isNotBlank() || data.feelsLikeC != null) {
+                        item {
+                            Card(
+                                shape = RoundedCornerShape(20.dp),
+                                colors = CardDefaults.cardColors(containerColor = SkyContainer.copy(alpha = 0.55f)),
+                                border = BorderStroke(1.dp, SkyBlue.copy(alpha = 0.3f))
+                            ) {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(14.dp),
+                                    verticalAlignment = Alignment.Top
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.WaterDrop,
+                                        contentDescription = "Irrigation advice",
+                                        tint = SkyBlue,
+                                        modifier = Modifier.size(22.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(10.dp))
+                                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                        Text(
+                                            text = buildString {
+                                                append("Irrigation & Field Tip")
+                                                data.feelsLikeC?.let { append(" • Feels like ${"%.1f".format(it)}°C") }
+                                            },
+                                            style = MaterialTheme.typography.titleSmall,
+                                            color = SkyBlue,
+                                            fontWeight = FontWeight.Bold
+                                        )
+                                        Text(
+                                            text = data.irrigationTip.ifBlank { "Water crops early morning for optimal absorption." },
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            color = MaterialTheme.colorScheme.onSurface
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    if (data.forecastDays.isNotEmpty()) {
+                        item {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                SectionHeadingRow(
+                                    icon = Icons.Default.Cloud,
+                                    title = "7-Day District Forecast",
+                                    tint = ForestGreen
+                                )
+                                LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    items(data.forecastDays) { day ->
+                                        Card(
+                                            shape = RoundedCornerShape(18.dp),
+                                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+                                        ) {
+                                            Column(
+                                                modifier = Modifier
+                                                    .width(126.dp)
+                                                    .padding(12.dp),
+                                                horizontalAlignment = Alignment.CenterHorizontally,
+                                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                                            ) {
+                                                Text(
+                                                    text = day.dateLabel,
+                                                    style = MaterialTheme.typography.labelLarge,
+                                                    fontWeight = FontWeight.Bold
+                                                )
+                                                Text(
+                                                    text = day.conditionLabel,
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                    maxLines = 1
+                                                )
+                                                Text(
+                                                    text = "${day.maxTempC.toInt()}° / ${day.minTempC.toInt()}°C",
+                                                    style = MaterialTheme.typography.titleSmall,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = WarmAmberDark
+                                                )
+                                                Surface(
+                                                    shape = RoundedCornerShape(50),
+                                                    color = if (day.rainProbabilityPercent >= 40) DangerContainer else SkyContainer
+                                                ) {
+                                                    Text(
+                                                        text = "Rain ${day.rainProbabilityPercent}%",
+                                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                                                        style = MaterialTheme.typography.labelSmall,
+                                                        color = if (day.rainProbabilityPercent >= 40) TerracottaRed else SkyBlue,
+                                                        fontWeight = FontWeight.Bold
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
 
                 // Spraying Best Practices Card

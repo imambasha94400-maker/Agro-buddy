@@ -407,4 +407,166 @@ class AgriSearchAiService {
             )
         }
     }
+
+    suspend fun chatWithoutGoogleStreaming(
+        history: List<Pair<String, String>>,
+        question: String,
+        regionHint: String,
+        language: AppLanguage,
+        onPartialText: (String) -> Unit
+    ): String {
+        val apiKey = readValidatedApiKey()
+        val langLabel = when (language) {
+            AppLanguage.ENGLISH -> "English"
+            AppLanguage.HINDI -> "Hindi (Devanagari script)"
+            AppLanguage.TELUGU -> "Telugu"
+        }
+        val chatSystemPrompt =
+            "You are Agro Buddy Chat, a helpful agricultural expert for Indian farmers and gardeners. " +
+                "Answer directly using your knowledge WITHOUT calling web search. " +
+                "Give practical steps, numbers, organic & chemical options, and safety tips in simple farmer-friendly $langLabel. " +
+                "If the user asks for today's live market price, real-time news, exact current weather, or latest 2026 policy dates that require live web search, " +
+                "still give the best general guidance and end with a single short line: 'Tip: Tap Search Google below for live verified updates.'"
+
+        val contentsArray = JSONArray()
+        history.takeLast(8).forEach { (role, text) ->
+            if (text.isNotBlank()) {
+                contentsArray.put(
+                    JSONObject()
+                        .put("role", if (role == "assistant") "model" else "user")
+                        .put("parts", JSONArray().put(JSONObject().put("text", text)))
+                )
+            }
+        }
+        contentsArray.put(
+            JSONObject()
+                .put("role", "user")
+                .put(
+                    "parts",
+                    JSONArray().put(
+                        JSONObject().put(
+                            "text",
+                            "Farmer Region: $regionHint. Answer in $langLabel.\nQuestion: $question"
+                        )
+                    )
+                )
+        )
+
+        val attempt = ModelAttempt(PRIMARY_MODEL, "LOW", PRIMARY_TIMEOUT_MS)
+        val fallbackAttempt = ModelAttempt(FALLBACK_MODEL, "MINIMAL", FALLBACK_TIMEOUT_MS)
+
+        return try {
+            withTimeout(attempt.timeoutMs) {
+                executeChatStream(apiKey, attempt, chatSystemPrompt, contentsArray, onPartialText)
+            }
+        } catch (e: TimeoutCancellationException) {
+            currentCoroutineContext().ensureActive()
+            withTimeout(fallbackAttempt.timeoutMs) {
+                executeChatStream(apiKey, fallbackAttempt, chatSystemPrompt, contentsArray, onPartialText)
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            if (!isTransientHttpFailure(e)) throw e
+            withTimeout(fallbackAttempt.timeoutMs) {
+                executeChatStream(apiKey, fallbackAttempt, chatSystemPrompt, contentsArray, onPartialText)
+            }
+        }
+    }
+
+    private suspend fun executeChatStream(
+        apiKey: String,
+        attempt: ModelAttempt,
+        systemPrompt: String,
+        contentsArray: JSONArray,
+        onPartialText: (String) -> Unit
+    ): String = withContext(Dispatchers.IO) {
+        val root = JSONObject()
+            .put(
+                "system_instruction",
+                JSONObject().put("parts", JSONArray().put(JSONObject().put("text", systemPrompt)))
+            )
+            .put("contents", contentsArray)
+            .put(
+                "generationConfig",
+                JSONObject().put(
+                    "thinkingConfig",
+                    JSONObject().put("thinkingLevel", attempt.thinkingLevel)
+                )
+            )
+
+        val request = Request.Builder()
+            .url("$GEMINI_API_BASE_URL/${attempt.modelName}:streamGenerateContent?alt=sse")
+            .addHeader("Content-Type", "application/json")
+            .addHeader("Accept", "text/event-stream")
+            .addHeader("x-goog-api-key", apiKey)
+            .post(root.toString().toRequestBody(JSON_MEDIA_TYPE))
+            .build()
+
+        val call = httpClient.newCall(request)
+        val accumulated = StringBuilder()
+
+        try {
+            call.execute().use { response ->
+                if (!response.isSuccessful) {
+                    val errorBody = response.body?.string().orEmpty()
+                    throw parseApiError(response.code, errorBody)
+                }
+                val source = response.body?.source() ?: throw IOException("Empty response body.")
+                while (true) {
+                    currentCoroutineContext().ensureActive()
+                    val line = source.readUtf8Line() ?: break
+                    if (!line.startsWith("data:")) continue
+                    val jsonPayload = line.removePrefix("data:").trim()
+                    if (jsonPayload.isEmpty() || jsonPayload == "[DONE]") continue
+                    runCatching {
+                        val obj = JSONObject(jsonPayload)
+                        val parts = obj.optJSONArray("candidates")
+                            ?.optJSONObject(0)
+                            ?.optJSONObject("content")
+                            ?.optJSONArray("parts")
+                        if (parts != null) {
+                            var appended = false
+                            for (i in 0 until parts.length()) {
+                                val p = parts.optJSONObject(i) ?: continue
+                                if (p.optBoolean("thought", false)) continue
+                                val delta = p.optString("text", "")
+                                if (delta.isNotEmpty()) {
+                                    accumulated.append(delta)
+                                    appended = true
+                                }
+                            }
+                            if (appended) onPartialText(accumulated.toString())
+                        }
+                    }
+                }
+            }
+        } catch (e: CancellationException) {
+            call.cancel()
+            throw e
+        }
+
+        val finalText = accumulated.toString().trim()
+        if (finalText.isBlank()) {
+            throw IllegalStateException("Chat returned an empty reply. Please try rephrasing.")
+        }
+        finalText
+    }
+
+    companion object {
+        private val LIVE_INFO_KEYWORDS = listOf(
+            "today", "latest", "current", "news", "rate", "price", "msp",
+            "installment", "status", "2025", "2026", "2027", "live", "update",
+            "subsidy amount", "deadline", "scheme date", "outbreak", "forecast"
+        )
+
+        fun shouldSuggestWebSearch(question: String, answer: String = ""): Boolean {
+            val q = question.lowercase()
+            val a = answer.lowercase()
+            return LIVE_INFO_KEYWORDS.any { it in q } ||
+                "search google" in a ||
+                "live update" in a ||
+                "real-time" in a
+        }
+    }
 }

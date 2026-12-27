@@ -68,6 +68,7 @@ data class DiseaseReference(
     val nameHi: String,
     val nameTe: String,
     val severity: String,
+    val pathogenType: String = "Fungal",
     val symptoms: String,
     val organicRemedy: String,
     val chemicalTreatment: String,
@@ -79,6 +80,14 @@ data class DiseaseReference(
         AppLanguage.TELUGU -> nameTe
     }
 }
+
+data class AgriQaItem(
+    val id: String,
+    val category: String,
+    val question: String,
+    val answer: String,
+    val keywords: String = ""
+)
 
 data class FarmingTip(
     val id: String,
@@ -104,7 +113,8 @@ data class AgriDistrict(
     val fallbackTempC: Double,
     val fallbackHumidity: Int,
     val fallbackWindKmh: Double,
-    val fallbackRainProb: Int
+    val fallbackRainProb: Int,
+    val needsGeocoding: Boolean = false
 )
 
 data class AgriLandmark(
@@ -175,7 +185,8 @@ data class AgriDataset(
     val districts: List<AgriDistrict>,
     val landmarks: List<AgriLandmark> = emptyList(),
     val seeds: List<SeedInfo> = emptyList(),
-    val chemicals: List<ChemicalInfo> = emptyList()
+    val chemicals: List<ChemicalInfo> = emptyList(),
+    val qaItems: List<AgriQaItem> = emptyList()
 )
 
 data class CropDiagnosisResult(
@@ -219,8 +230,17 @@ data class SoilAnalysisResult(
 
 enum class SpraySafetyLevel { SAFE, CAUTION, AVOID }
 
+data class DailyForecastDay(
+    val dateLabel: String,
+    val maxTempC: Double,
+    val minTempC: Double,
+    val rainProbabilityPercent: Int,
+    val conditionLabel: String
+)
+
 data class WeatherAdvisoryData(
     val districtName: String,
+    val stateName: String = "",
     val temperatureC: Double,
     val humidityPercent: Int,
     val windSpeedKmh: Double,
@@ -231,7 +251,10 @@ data class WeatherAdvisoryData(
     val advisoryDetail: String,
     val bestSprayWindow: String,
     val isLiveNetwork: Boolean,
-    val lastUpdatedLabel: String
+    val lastUpdatedLabel: String,
+    val feelsLikeC: Double? = null,
+    val irrigationTip: String = "",
+    val forecastDays: List<DailyForecastDay> = emptyList()
 )
 
 data class TankMixResult(

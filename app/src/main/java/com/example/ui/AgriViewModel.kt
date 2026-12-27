@@ -25,12 +25,16 @@ import com.example.data.AgriDataset
 import com.example.data.AgriDistrict
 import com.example.data.AppLanguage
 import com.example.data.CropDiagnosisResult
+import com.example.data.OfflineAgriResponder
 import com.example.data.PlantSeedScanResult
 import com.example.data.SoilAnalysisResult
 import com.example.data.TankMixResult
 import com.example.data.WeatherAdvisoryData
 import com.example.network.WeatherRepository
+import com.example.ui.screens.AgriChatMessage
+import com.example.ui.screens.ChatSourceBadge
 import com.example.util.TtsManager
+import java.util.UUID
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.TimeoutCancellationException
@@ -161,6 +165,16 @@ class AgriViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _recentLiveSearches = MutableStateFlow<List<String>>(emptyList())
     val recentLiveSearches: StateFlow<List<String>> = _recentLiveSearches.asStateFlow()
+
+    // Live Agri Chat State (No Google Search unless user taps it)
+    private val _liveChatMessages = MutableStateFlow<List<AgriChatMessage>>(emptyList())
+    val liveChatMessages: StateFlow<List<AgriChatMessage>> = _liveChatMessages.asStateFlow()
+
+    private val _liveChatStreamingText = MutableStateFlow<String?>(null)
+    val liveChatStreamingText: StateFlow<String?> = _liveChatStreamingText.asStateFlow()
+
+    private val _isLiveChatBusy = MutableStateFlow(false)
+    val isLiveChatBusy: StateFlow<Boolean> = _isLiveChatBusy.asStateFlow()
 
     // Optional User GPS Location for Google Maps
     private val _userGpsLocation = MutableStateFlow<Pair<Double, Double>?>(null)
@@ -473,6 +487,69 @@ class AgriViewModel(application: Application) : AndroidViewModel(application) {
                 )
             }
         }
+    }
+
+    // Live Agri Chat actions (Direct Gemini / Offline Library — NO Google Search unless requested)
+    fun sendLiveChatMessage(rawQuestion: String) {
+        val question = rawQuestion.trim()
+        if (question.isBlank() || _isLiveChatBusy.value) return
+        ttsManager.stop()
+
+        val historySnapshot = _liveChatMessages.value.map { msg ->
+            (if (msg.isUser) "user" else "assistant") to msg.text
+        }
+        val userMsg = AgriChatMessage(
+            id = UUID.randomUUID().toString(),
+            isUser = true,
+            text = question
+        )
+        _liveChatMessages.value = _liveChatMessages.value + userMsg
+        _isLiveChatBusy.value = true
+        _liveChatStreamingText.value = ""
+
+        viewModelScope.launch {
+            try {
+                val aiReply = searchAiService.chatWithoutGoogleStreaming(
+                    history = historySnapshot,
+                    question = question,
+                    regionHint = "${_selectedDistrict.value.name}, ${_selectedDistrict.value.state}",
+                    language = _language.value,
+                    onPartialText = { partial -> _liveChatStreamingText.value = partial }
+                )
+                val suggestSearch = AgriSearchAiService.shouldSuggestWebSearch(question, aiReply)
+                _liveChatMessages.value = _liveChatMessages.value + AgriChatMessage(
+                    id = UUID.randomUUID().toString(),
+                    isUser = false,
+                    text = aiReply,
+                    source = ChatSourceBadge.DIRECT_AI,
+                    originalQuery = question,
+                    suggestGoogleSearch = suggestSearch
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Direct chat unavailable; answering from offline Agro Buddy library", e)
+                val offline = OfflineAgriResponder.answerFromDataset(question, dataset)
+                _liveChatMessages.value = _liveChatMessages.value + AgriChatMessage(
+                    id = UUID.randomUUID().toString(),
+                    isUser = false,
+                    text = offline.text,
+                    source = ChatSourceBadge.OFFLINE_LIBRARY,
+                    originalQuery = question,
+                    suggestGoogleSearch = offline.suggestGoogleSearch
+                )
+            } finally {
+                _liveChatStreamingText.value = null
+                _isLiveChatBusy.value = false
+            }
+        }
+    }
+
+    fun clearLiveChat() {
+        _liveChatMessages.value = emptyList()
+        _liveChatStreamingText.value = null
+        _isLiveChatBusy.value = false
+        ttsManager.stop()
     }
 
     // Optional Coarse GPS location for Google Maps Locator

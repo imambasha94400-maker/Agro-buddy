@@ -32,8 +32,10 @@ import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Grass
 import androidx.compose.material.icons.filled.Groups
+import androidx.compose.material.icons.filled.HelpOutline
 import androidx.compose.material.icons.filled.HistoryEdu
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.LocationOn
@@ -157,7 +159,11 @@ fun HomeDashboardScreen(
     onOpenCropRotation: () -> Unit = {},
     onOpenFieldJournal: () -> Unit = {},
     onOpenCommunityBoard: () -> Unit = {},
-    onOpenLivestockCare: () -> Unit = {}
+    onOpenLivestockCare: () -> Unit = {},
+    onOpenLiveChat: (String?) -> Unit = {},
+    onOpenSeasonalCrops: () -> Unit = {},
+    onOpenAgriQa: () -> Unit = {},
+    onOpenDiseaseLibrary: () -> Unit = {}
 ) {
     var expandedDisease by remember { mutableStateOf<DiseaseReference?>(null) }
     var selectedSection by remember { mutableStateOf(HomeFeatureSection.ALL) }
@@ -627,9 +633,9 @@ fun HomeDashboardScreen(
                 item {
                     SectionHeadingRow(
                         icon = Icons.Default.AutoAwesome,
-                        title = "AI Scanners & Voice Lab",
-                        subtitle = "Leaf diagnosis, seed/plant, tank-mix, voice & web AI",
-                        badge = "5 AI Tools",
+                        title = "AI Scanners, Chat & Voice Lab",
+                        subtitle = "Direct chat (no Google), leaf/seed scan, tank-mix & voice",
+                        badge = "6 AI Tools",
                         tint = EmeraldPrimary
                     )
                 }
@@ -667,6 +673,20 @@ fun HomeDashboardScreen(
                         onClick = { onOpenGoogleSearch(null) }
                     )
                 }
+
+                item {
+                    SmartToolBentoCard(
+                        icon = Icons.Default.Forum,
+                        title = "Live Agri Chat (No Google)",
+                        subtitle = "Direct answers & offline library • Search Google only when needed",
+                        badge = "Direct",
+                        accentColor = EmeraldPrimary,
+                        containerColor = MaterialTheme.colorScheme.surface,
+                        testTag = "home_tile_live_chat",
+                        onClick = { onOpenLiveChat(null) },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
             }
 
             // =========================================================================
@@ -679,9 +699,9 @@ fun HomeDashboardScreen(
                 item {
                     SectionHeadingRow(
                         icon = Icons.Default.Grass,
-                        title = "Crops, Soil & Field Planners",
-                        subtitle = "Weather, maps, soil pH, dosage, irrigation & rotation",
-                        badge = "7 Tools",
+                        title = "Crops, Seasons & Knowledge Hub",
+                        subtitle = "93 crops, 62 diseases, 75 Q&As & 793 districts weather",
+                        badge = "10 Tools",
                         tint = SkyBlue
                     )
                 }
@@ -700,6 +720,50 @@ fun HomeDashboardScreen(
                         language = language,
                         onOpenSoil = onOpenSoilAnalyzer,
                         onOpenCropGuide = { onOpenEncyclopedia(null) }
+                    )
+                }
+
+                item {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        SmartToolBentoCard(
+                            icon = Icons.Default.CalendarMonth,
+                            title = "Crops by Season",
+                            subtitle = "Kharif, Rabi, Zaid & Year-round",
+                            badge = "93 Crops",
+                            accentColor = ForestGreen,
+                            containerColor = MaterialTheme.colorScheme.surface,
+                            testTag = "home_tile_seasonal_crops",
+                            onClick = onOpenSeasonalCrops,
+                            modifier = Modifier.weight(1f)
+                        )
+                        SmartToolBentoCard(
+                            icon = Icons.Default.HelpOutline,
+                            title = "Agri Q&A Guide",
+                            subtitle = "75+ questions & answers",
+                            badge = "13 Topics",
+                            accentColor = SkyBlue,
+                            containerColor = MaterialTheme.colorScheme.surface,
+                            testTag = "home_tile_agri_qa",
+                            onClick = onOpenAgriQa,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
+
+                item {
+                    SmartToolBentoCard(
+                        icon = Icons.Default.BugReport,
+                        title = "All Plant & Crop Diseases",
+                        subtitle = "62 fungal, bacterial, viral, pest, nematode & deficiency guides",
+                        badge = "6 Types",
+                        accentColor = TerracottaRed,
+                        containerColor = MaterialTheme.colorScheme.surface,
+                        testTag = "home_tile_disease_library",
+                        onClick = onOpenDiseaseLibrary,
+                        modifier = Modifier.fillMaxWidth()
                     )
                 }
 
